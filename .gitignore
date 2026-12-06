@@ -26,3 +26,7 @@ build/
 *.db
 *.sqlite
 *.sqlite3
+
+# Pilot runtime artifacts
+runtime/
+runs/

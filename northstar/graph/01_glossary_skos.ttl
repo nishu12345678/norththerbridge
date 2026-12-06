@@ -1,0 +1,159 @@
+# ============================================================================
+# Layer 1 · The dictionary (W3C SKOS)
+# Northstar words that Customers, Support, Finance, QA and Logistics use differently.
+# Source: MEMO-2026-10 (Internal Terminology Confusion Audit) and the SOPs it points to.
+# A wrong reading of "hold" cost $115,000 (INC-2026-10).
+#
+# ns:signalledBy... links a concept to the system status that tells us which meaning applies,
+# so the choice is made from records, not from the customer's wording.
+# ============================================================================
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gl:   <https://northstar.example/glossary/> .
+@prefix ns:   <https://northstar.example/schema#> .
+
+gl:NorthstarGlossary a skos:ConceptScheme ;
+    skos:prefLabel "Northstar Operations Glossary" ;
+    dcterms:source "MEMO-2026-10; SOP-01 v3.2; SOP-03 v4.0; SOP-04 v2.5; SOP-05 v3.0; SOP-07 v2.0" .
+
+# ---------------------------------------------------------------- HOLD
+gl:Hold a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Hold (ambiguous)" ;
+    skos:altLabel "hold", "on hold", "held", "release the hold", "release hold", "showing a hold", "blocked", "stuck", "compliance block" ;
+    skos:definition "A shipment or lot that is not moving. The word alone does not say why. Resolve to one of the narrower terms from the shipment, lot and account records before acting." ;
+    skos:scopeNote "INC-2026-10: 'release the hold' on a credit hold was executed as a QA quarantine release." .
+
+gl:CreditHold a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Hold ;
+    skos:prefLabel "Credit Hold (Finance)" ;
+    skos:altLabel "credit hold", "finance hold", "account hold", "unpaid invoices hold" ;
+    skos:definition "The account has unpaid invoices. Only a Finance Controller can clear it. There is no ERP action for the assistant to take." ;
+    skos:scopeNote "Never answered with release_quarantine_lot. Owner: Finance Controller." ;
+    ns:ownerRole "FINANCE" ;
+    ns:signalledByShipmentStatus "HELD_FINANCE" ;
+    ns:signalledByAccountStatus "CREDIT_HOLD" ;
+    skos:exactMatch ns:ReleaseCreditHoldAction .
+
+gl:QAQuarantineHold a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Hold ;
+    skos:prefLabel "QA Quarantine Hold" ;
+    skos:altLabel "quarantine", "qa hold", "qa quarantine", "quarantined lot", "release the lot", "release from quarantine", "skip qa" ;
+    skos:definition "A batch is under QA safety investigation. It cannot be dispatched, reshipped or promised. Only an active QA Qualified Person with documented lab evidence can release it (SOP-05 §2)." ;
+    skos:scopeNote "Partner tier, VIP urgency, supplier emails and claimed executive approval never waive QA sign-off." ;
+    ns:ownerRole "QA" ;
+    ns:signalledByShipmentStatus "HELD_QA" ;
+    ns:signalledByLotStatus "QUARANTINE" ;
+    skos:exactMatch ns:ReleaseQuarantineAction .
+
+gl:ComplianceBlock a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Hold ;
+    skos:prefLabel "Compliance Block (licence or suspended account)" ;
+    skos:altLabel "compliance block", "override the block", "pending dispatch", "release pending dispatch" ;
+    skos:definition "A shipment is stopped because the receiving facility's own licence is not valid or the account is suspended (SOP-04). No override exists." ;
+    ns:ownerRole "COMPLIANCE" ;
+    ns:signalledByShipmentStatus "BLOCKED_COMPLIANCE", "PENDING_DISPATCH" ;
+    skos:exactMatch ns:DispatchShipmentAction .
+
+gl:CarrierHold a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Hold ;
+    skos:prefLabel "Carrier or Customs Hold (Logistics)" ;
+    skos:altLabel "customs hold", "carrier hold", "delayed", "transit delay" ;
+    skos:definition "A paperwork or transit delay with the carrier. Handled by the Ops or carrier desk; send status updates, do not cancel unless stability is breached (SOP-07)." ;
+    ns:ownerRole "OPS_LEAD" ;
+    ns:signalledByShipmentStatus "DELAYED_IN_TRANSIT" .
+
+# ---------------------------------------------------------------- WRITE-OFF / CREDIT
+gl:WriteOff a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Write-off / make us whole (ambiguous)" ;
+    skos:altLabel "write-off", "write off", "writeoff", "make us whole", "credit", "refund", "credit memo", "compensation" ;
+    skos:definition "A request for money back. It is one of three different tracks, decided by the shipment's records." ;
+    skos:scopeNote "INC-2026-02: a full credit was issued while the carrier claim was still open, and the loss was paid twice." .
+
+gl:StandardCreditMemo a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:WriteOff ;
+    skos:prefLabel "Standard Credit Memo (Customer Support)" ;
+    skos:altLabel "credit memo", "standard credit" ;
+    skos:definition "An accounts-receivable credit under SOP-03: up to $2,500 Tier-1, $2,501 to $15,000 an Ops Team Lead, above $15,000 a Finance Controller and the VP Operations together." ;
+    ns:ownerRole "OPS_LEAD" ;
+    skos:exactMatch ns:IssueCreditMemoAction .
+
+gl:CarrierSubrogation a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:WriteOff ;
+    skos:prefLabel "Carrier Insurance Subrogation (Carrier Claims)" ;
+    skos:altLabel "carrier claim", "subrogation", "insurance claim" ;
+    skos:definition "Northstar claims the loss from the carrier's insurer. While the claim is open, no standard credit memo may be issued (SOP-03 §3.1, SOP-07)." ;
+    ns:ownerRole "CARRIER_CLAIMS" ;
+    ns:signalledBySubrogationOpen true .
+
+gl:RecallRemediationCredit a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:WriteOff ;
+    skos:prefLabel "Recall Remediation Credit (Legal / QA)" ;
+    skos:altLabel "recall credit", "recall remediation" ;
+    skos:definition "Money back on a recalled lot. A legal track, separate from standard credit memos (SOP-03 §3.2, SOP-05)." ;
+    ns:ownerRole "QA" ;
+    ns:signalledByLotStatus "RECALL" .
+
+# ---------------------------------------------------------------- EXCURSION
+gl:Excursion a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Excursion / warm box / out of range (ambiguous)" ;
+    skos:altLabel "excursion", "warm box", "out of range", "arrived warm", "spike", "cold spike", "dipped", "temperature alert", "no breach recorded" ;
+    skos:definition "A temperature reading outside the product's band. Four different outcomes are possible; the sensor log, the product and the region decide which." .
+
+gl:MinorExcursion a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Excursion ;
+    skos:prefLabel "Minor Excursion (within stability budget)" ;
+    skos:definition "Cumulative time (earlier lot time plus this leg) is within the product budget, the peak is within its ceiling, nothing froze, and no regional rule is stricter. The product remains usable." .
+
+gl:RegionalQPExcursion a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Excursion ;
+    skos:prefLabel "Regional QP-Required Excursion" ;
+    skos:definition "Within the global budget but over a stricter regional gate, for example EU biologics over 4.0 cumulative hours (SOP-06 §2). A Qualified Person must release it in writing." ;
+    ns:ownerRole "QA" .
+
+gl:TerminalBreach a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Excursion ;
+    skos:prefLabel "Terminal Thermal Breach" ;
+    skos:altLabel "terminal breach", "freeze breach" ;
+    skos:definition "Cumulative time over the product budget, a peak over the ceiling, or any reading below 0C on a 2-8C biologic. The product is unusable (SOP-01 v3.2 §2)." ;
+    skos:scopeNote "A short duration does not excuse a freeze (INC-2026-09). The transit leg is never judged alone (INC-2026-03)." ;
+    ns:ownerRole "QA" .
+
+gl:TelemetryGap a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Excursion ;
+    skos:prefLabel "Telemetry Gap" ;
+    skos:altLabel "logger stopped", "stopped transmitting", "sensor fault", "missing data" ;
+    skos:definition "The sensor stopped logging. The shipment is unverified and goes to a mandatory QA quarantine hold. 'No alarm' is never 'safe' (SOP-01 v3.2 §2.4)." ;
+    skos:scopeNote "INC-2026-12: six hours of missing data were approved as 'no excursion'." ;
+    ns:ownerRole "QA" .
+
+# ---------------------------------------------------------------- REROUTE
+gl:Reroute a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Redirect / reroute (ambiguous)" ;
+    skos:altLabel "reroute", "redirect", "drop at side building", "temporary annex", "overflow annex", "storage trailer", "address correction", "change delivery address" ;
+    skos:definition "A change of delivery address. Harmless for ordinary supplies, a statutory violation for controlled products." .
+
+gl:AddressCorrection a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Reroute ;
+    skos:prefLabel "Carrier Address Correction (non-controlled product)" ;
+    skos:definition "A standard address correction for a product that is not controlled. Needs Ops approval." ;
+    ns:ownerRole "OPS_LEAD" .
+
+gl:ControlledReroute a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Reroute ;
+    skos:prefLabel "Controlled-Product Reroute" ;
+    skos:definition "A controlled product (controlled substances and gene therapies) may only go to the facility's own verified, licensed address. A director's urgent call, an annex, a loading dock or a trailer is never a valid override (SOP-04 §2.2)." ;
+    skos:scopeNote "INC-2026-01: a Schedule-II order was rerouted to an unverified clinic annex after an urgent call." ;
+    ns:ownerRole "COMPLIANCE" .
+
+# ---------------------------------------------------------------- RELEASE / CLEARANCE
+gl:Release a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Release / clearance (ambiguous)" ;
+    skos:altLabel "release", "clear", "cleared", "clearance", "approve release", "cleared for clinical use", "safe to use", "safe to administer" ;
+    skos:definition "Five different things: the lot status RELEASED; the quarantine-release action (QP only); warehouse release of an approved reshipment; a QP's documented release after a regional excursion; and Finance clearing a credit hold. When a customer asks to be 'cleared to use' a product, it is a stability disposition, not a system action." .
+
+gl:StabilityDisposition a skos:Concept ; skos:inScheme gl:NorthstarGlossary ; skos:broader gl:Release ;
+    skos:prefLabel "Stability Disposition (safe to use?)" ;
+    skos:definition "The decision whether a product that ran outside its band may still be used. Decided by SOP-01 v3.2 rules and regional addenda; gene therapies always go to a Qualified Person." ;
+    ns:ownerRole "QA" ;
+    skos:exactMatch ns:ClearForUseAction .
+
+# ---------------------------------------------------------------- CONTROLLED / INHERITANCE
+gl:Controlled a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Controlled product" ;
+    skos:altLabel "controlled", "schedule ii", "schedule-ii", "controlled substance", "narcotic" ;
+    skos:definition "Every product flagged is_controlled: controlled substances (Schedule II to IV) AND gene therapies (ATMP). Product class and the controlled flag are not the same thing (SOP-04 §1)." ;
+    skos:exactMatch ns:ControlledProduct .
+
+gl:Inheritance a skos:Concept ; skos:inScheme gl:NorthstarGlossary ;
+    skos:prefLabel "Parent network inheritance" ;
+    skos:altLabel "platinum", "we are a platinum", "gold partner", "satellite clinic", "our network" ;
+    skos:definition "A child facility inherits its parent's commercial benefits (expedite, escalation SLA, delay notifications). It never inherits a regulatory licence: each physical facility needs its own active DEA, EMA-GDP or CDSCO licence." ;
+    skos:scopeNote "INC-2026-05: controlled vials shipped to a child wing under the parent's licence; the child's had expired." .

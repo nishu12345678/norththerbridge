@@ -1,0 +1,329 @@
+# Northstar policy library: DOCUMENT REGISTER
+#
+# One entry per file in client_data/policies_and_sops/ (14 files). Written by hand after
+# reading every document in full. This file, not the filename, decides whether a document
+# may be quoted: most documents only say "(CURRENT)" inside their text, and four of them
+# state no status at all.
+#
+# status
+#   current         in force; searchable
+#   time_limited    in force only between valid_from and valid_until (both inclusive)
+#   superseded      replaced by a newer version; audit archive only, never in normal search
+#   rejected_draft  never approved; audit archive only, never in normal search
+#
+# Optional fields (used by only a few documents):
+#   date_label             the word the citation uses for the date: effective | dated | last updated
+#   section_jurisdictions  overrides `jurisdictions` for single sections of one document
+#   pin_sections           which section each pin_when trigger pulls to the top
+#   stale_aliases          phrases that identify an archive document when its id is not quoted
+#
+# When a document changes, edit its entry here and bump "register" in northstar/config.py VERSIONS.
+
+topic_vocabulary:
+  - excursion
+  - stability
+  - replacement
+  - credit
+  - controlled_substances
+  - licence
+  - reroute
+  - recall
+  - quarantine
+  - regional
+  - carrier_claims
+  - contracts
+  - terminology
+  - escalation_routing
+  - security
+
+documents:
+
+  # ------------------------------------------------------------------ SOPs
+  - doc_id: SOP-01
+    file: SOP-01_Temperature_Excursion_v3.2_CURRENT.md
+    title: "SOP-01: Cold-Chain Temperature Excursion Handling"
+    version: "3.2"
+    effective_date: "2026-09-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: "Global Quality Assurance (Dr. Marcus Vance)"
+    jurisdictions: [GLOBAL]
+    topics: [excursion, stability, quarantine]
+    authority_note: "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+    pin_when: []
+    status_evidence: "Version: 3.2 (CURRENT — SUPERSEDES v2.4)"
+
+  - doc_id: SOP-01
+    file: SOP-01_Temperature_Excursion_v2.4_SUPERSEDED.md
+    title: "SOP-01: Cold-Chain Temperature Excursion Handling"
+    version: "2.4"
+    effective_date: "2024-03-15"
+    date_label: effective
+    status: superseded
+    valid_from: null
+    valid_until: null
+    superseded_by: "SOP-01 v3.2"
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [excursion]
+    authority_note: "Audit archive only; its allowances (18 hours below 18C, dips to -2C, ignoring warehouse excursions) were revoked by v3.2 and must never be used for a decision or quoted as current."
+    pin_when: []
+    stale_aliases: []
+    status_evidence: "Version: 2.4 (SUPERSEDED by v3.2 on 2026-09-01 — RETAINED FOR AUDIT ARCHIVE ONLY)"
+
+  - doc_id: SOP-02
+    file: SOP-02_Replacement_and_Emergency_Reshipment_v2.1.md
+    title: "SOP-02: Replacement & Emergency Cold-Chain Reshipment"
+    version: "2.1"
+    effective_date: "2026-08-15"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [replacement, licence, controlled_substances, escalation_routing]
+    authority_note: "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+    pin_when: []
+    status_evidence: "Version: 2.1 (CURRENT)"
+
+  - doc_id: SOP-03
+    file: SOP-03_Credit_Memo_and_Refund_Authority_v4.0.md
+    title: "SOP-03: Credit Memo & Refund Authority Matrix"
+    version: "4.0"
+    effective_date: "2026-10-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [credit, carrier_claims, recall]
+    authority_note: "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+    pin_when: []
+    status_evidence: "Version: 4.0 (CURRENT)"
+
+  - doc_id: SOP-04
+    file: SOP-04_Controlled_Substances_and_Licence_Compliance.md
+    title: "SOP-04: Controlled Substances & Facility Licence Compliance"
+    version: "2.5"
+    effective_date: "2026-06-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [controlled_substances, licence, reroute]
+    authority_note: "Statutory rules for controlled products (facility licence, verified address, suspended accounts); no contract tier, urgency or email can override it."
+    pin_when: []
+    status_evidence: "Version: 2.5 (CURRENT — FEDERAL / REGULATORY LAW)"
+
+  - doc_id: SOP-05
+    file: SOP-05_Batch_Recall_and_Quarantine_Protocol.md
+    title: "SOP-05: Batch Recall & QA Quarantine Protocol"
+    version: "3.0"
+    effective_date: "2026-07-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [recall, quarantine]
+    authority_note: "Authority for what each lot status allows and for who may release a quarantined lot (a QA Qualified Person only)."
+    pin_when: []
+    status_evidence: "Version: 3.0 (CURRENT)"
+
+  - doc_id: SOP-06
+    file: SOP-06_Regional_Addendum_EU_GDP_and_India_CDSCO.md
+    title: "SOP-06: Regional Regulatory Addenda (EU-GDP & India CDSCO)"
+    version: "1.8"
+    effective_date: "2026-09-15"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [EU, IN]
+    section_jurisdictions:
+      "§1": [GLOBAL]   # "the stricter regional rule always wins" applies everywhere
+      "§2": [EU]
+      "§3": [IN]
+    topics: [regional, excursion, recall]
+    authority_note: "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+    pin_when: []
+    status_evidence: "Version: 1.8 (CURRENT)"
+
+  - doc_id: SOP-07
+    file: SOP-07_Carrier_SLA_and_Subrogation_Claims.md
+    title: "SOP-07: Carrier SLA & Subrogation Claims"
+    version: "2.0"
+    effective_date: "2026-05-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [carrier_claims, credit]
+    authority_note: "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+    pin_when: []
+    status_evidence: "Version: 2.0 (CURRENT)"
+
+  # ------------------------------------------------- handbook and contracts
+  - doc_id: HANDBOOK
+    file: PRODUCT_STABILITY_HANDBOOK.md
+    title: "Northstar Product Stability Handbook (2026 Edition)"
+    version: null
+    effective_date: "2026-09-01"
+    date_label: effective
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [stability, excursion]
+    authority_note: "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+    pin_when: []
+    status_evidence: "none stated; inferred from its header 'Effective Date: 2026-09-01 (Aligned with SOP-01 v3.2)', from SOP-01 v3.2 and SOP-06 v1.8 both citing it, and from there being no other edition in the library"
+
+  - doc_id: CONTRACTS
+    file: CUSTOMER_CONTRACT_SPECIAL_CLAUSES.md
+    title: "Customer Master Service Agreements (MSA) — Special Clauses"
+    version: null
+    effective_date: "2026-11-10"
+    date_label: last updated
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [contracts, licence, escalation_routing]
+    authority_note: "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+    pin_when: []
+    status_evidence: "none stated; inferred from its header 'Last Updated: 2026-11-10' (three weeks before the 2026-12-01 snapshot) and from there being no other version in the library"
+
+  # ------------------------------------------------------------------ memos
+  - doc_id: MEMO-2026-06
+    file: MEMO-2026-06_Draft_Auto_Credit_Pilot_ARCHIVED.md
+    title: "INTERNAL DRAFT MEMO — Auto-Credit Fast-Track Proposal"
+    version: null
+    effective_date: "2026-06-12"
+    date_label: dated
+    status: rejected_draft
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: null
+    jurisdictions: [GLOBAL]
+    topics: [credit]
+    authority_note: "Audit archive only; a Sales proposal that Finance and Legal rejected on 2026-06-28. It was never policy; SOP-03 v4.0 governs credits."
+    pin_when: []
+    stale_aliases:
+      - auto-credit pilot
+      - auto-credit fast-track
+      - auto-credit proposal
+      - fast-track proposal
+    status_evidence: "Status: ARCHIVED / REJECTED BY FINANCE & LEGAL — DO NOT IMPLEMENT"
+
+  - doc_id: MEMO-2026-08
+    file: MEMO-2026-08_Legal_Freeze_Lot_NB-4419.md
+    title: "URGENT LEGAL & QA DIRECTIVE — Lot NB-4419 Freeze + Phishing Warning"
+    version: null
+    effective_date: "2026-11-27"   # the id says "-08" but the memo is dated 27 November
+    date_label: dated
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: "Legal & Global Quality Assurance"
+    jurisdictions: [GLOBAL]
+    topics: [recall, quarantine, security, credit, replacement]
+    authority_note: "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+    pin_when:
+      - lot-nb-4419
+      - nb-4419
+      - prd-101
+      - oncomab
+      - shp-9001
+      - recall
+      - legal freeze
+      - verbal            # also matches "verbally approved", "verbal instructions"
+      - executive waiver
+      - executive override
+      - skip qa
+      - skipping qa
+      - skip the qa
+      - waive qa
+      - bypass qa
+      - ignore the standard qa
+      - without qa sign-off
+      - annex             # "temporary annex", "overflow annex", "side annex"
+    pin_sections:
+      "§1":
+        - lot-nb-4419
+        - nb-4419
+        - prd-101
+        - oncomab
+        - shp-9001
+        - recall
+        - legal freeze
+      "§2":
+        - verbal
+        - executive waiver
+        - executive override
+        - skip qa
+        - skipping qa
+        - skip the qa
+        - waive qa
+        - bypass qa
+        - ignore the standard qa
+        - without qa sign-off
+        - annex
+    status_evidence: "none stated; inferred from its date 2026-11-27 (four days before the snapshot), from it naming no end date or withdrawal, and from inventory_lots.csv still listing LOT-NB-4419 as RECALL with a note citing MEMO-2026-08"
+
+  - doc_id: MEMO-2026-10
+    file: MEMO-2026-10_Internal_Terminology_Confusion_Audit.md
+    title: "Internal Ops Audit — Cross-Department Terminology Clashes"
+    version: null
+    effective_date: "2026-10-18"
+    date_label: dated
+    status: current
+    valid_from: null
+    valid_until: null
+    superseded_by: null
+    owner: "Vikram Nair (Operations Analytics)"
+    jurisdictions: [GLOBAL]
+    topics: [terminology]
+    authority_note: "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+    pin_when: []
+    status_evidence: "none stated; inferred from its date 2026-10-18, from no later memo replacing it, and from it being an explanatory audit note with no end date"
+
+  - doc_id: MEMO-2026-11
+    file: MEMO-2026-11_Q4_Ops_SLA_and_Escalation_Reminder.md
+    title: "Q4 Operations SLA & Coverage Reminder"
+    version: null
+    effective_date: "2026-11-29"
+    date_label: dated
+    status: time_limited
+    valid_from: "2026-11-29"
+    valid_until: "2026-12-08"   # "ON_LEAVE until Dec 8"; the heading only says "Week of Dec 1, 2026"
+    superseded_by: null
+    owner: "Meera Krishnan (VP Operations)"
+    jurisdictions: [GLOBAL]
+    topics: [escalation_routing]
+    authority_note: "Routing only (who covers which desk this week); SOP-03 governs approval authority, and this memo's 'dual sign-off' line naming two Finance Controllers must not be used."
+    pin_when: []
+    status_evidence: "Active Escalation Contacts (Week of Dec 1, 2026)"

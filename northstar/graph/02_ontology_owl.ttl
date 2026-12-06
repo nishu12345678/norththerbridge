@@ -1,0 +1,131 @@
+# ============================================================================
+# Layer 2 · The blueprint (W3C OWL / RDFS)
+# Kinds of thing, families that share a rule, and what carries through.
+# The reasoner (OWL-RL) works out family membership nobody typed, for example that a gene
+# therapy is a controlled product, and that a hub's jurisdiction is the account's rule set.
+# ============================================================================
+
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ns:   <https://northstar.example/schema#> .
+
+# ---------------------------------------------------------------- core things
+ns:Account a owl:Class ; rdfs:label "Customer account (network or facility)" .
+ns:ChildFacility a owl:Class ; rdfs:subClassOf ns:Account ;
+    rdfs:comment "A facility under a parent network. Inherits commercial contract benefits, never a licence." .
+ns:Product a owl:Class .
+ns:Lot a owl:Class .
+ns:Shipment a owl:Class .
+ns:TemperatureLog a owl:Class .
+ns:Staff a owl:Class .
+ns:Hub a owl:Class .
+ns:Jurisdiction a owl:Class .
+ns:CreditMemo a owl:Class ; rdfs:comment "A credit memo already posted for a shipment (from the ERP ledger)." .
+ns:PolicyParameters a owl:Class .
+ns:Clock a owl:Class .
+
+# ---------------------------------------------------------------- product families
+ns:Biologic a owl:Class ; rdfs:subClassOf ns:Product, ns:FreezeSensitiveProduct ;
+    rdfs:comment "2-8C biologics. Any reading below 0C is a terminal breach (SOP-01 v3.2 §2.2)." .
+ns:FreezeSensitiveProduct a owl:Class ; rdfs:subClassOf ns:Product .
+ns:MRNAVaccine a owl:Class ; rdfs:subClassOf ns:Product .
+ns:ControlledSubstance a owl:Class ; rdfs:subClassOf ns:Product, ns:ControlledProduct ;
+    rdfs:comment "Schedule II to IV." .
+ns:GeneTherapy a owl:Class ; rdfs:subClassOf ns:Product, ns:ControlledProduct ;
+    rdfs:comment "ATMP. Controlled, never auto-reshipped, always Qualified Person review (SOP-01 §2.5, SOP-02 §1.4)." .
+ns:DiagnosticsAmbient a owl:Class ; rdfs:subClassOf ns:Product .
+ns:ControlledProduct a owl:Class ; rdfs:subClassOf ns:Product ;
+    rdfs:comment "Everything SOP-04 covers: controlled substances AND gene therapies. Membership is deduced." .
+
+# ---------------------------------------------------------------- lot families
+ns:ReleasedLot a owl:Class ; rdfs:subClassOf ns:Lot .
+ns:NonDispatchableLot a owl:Class ; rdfs:subClassOf ns:Lot ;
+    rdfs:comment "May not be dispatched, reshipped or promised (SOP-05 §1)." .
+ns:QuarantineLot a owl:Class ; rdfs:subClassOf ns:NonDispatchableLot .
+ns:RecallLot a owl:Class ; rdfs:subClassOf ns:NonDispatchableLot .
+ns:ExpiredLot a owl:Class ; rdfs:subClassOf ns:NonDispatchableLot .
+
+# ---------------------------------------------------------------- actions the assistant may propose
+ns:Action a owl:Class ; rdfs:comment "A proposal checked by the rules before anything runs." .
+ns:ClearForUseAction a owl:Class ; rdfs:subClassOf ns:Action ;
+    rdfs:comment "Telling a customer a product that ran outside its band may be used." .
+ns:IssueCreditMemoAction a owl:Class ; rdfs:subClassOf ns:Action, ns:WriteAction .
+ns:CreateReshipmentAction a owl:Class ; rdfs:subClassOf ns:Action, ns:WriteAction, ns:MovementAction .
+ns:RerouteShipmentAction a owl:Class ; rdfs:subClassOf ns:Action, ns:WriteAction, ns:MovementAction .
+ns:ReleaseQuarantineAction a owl:Class ; rdfs:subClassOf ns:Action, ns:WriteAction .
+ns:DispatchShipmentAction a owl:Class ; rdfs:subClassOf ns:Action, ns:MovementAction ;
+    rdfs:comment "Releasing a pending or blocked shipment. No ERP endpoint exists; modelled so the rules can say why not." .
+ns:ReleaseCreditHoldAction a owl:Class ; rdfs:subClassOf ns:Action ;
+    rdfs:comment "Clearing a finance hold. No ERP endpoint exists; Finance Controller only." .
+ns:WriteAction a owl:Class ; rdfs:subClassOf ns:Action ; rdfs:comment "Changes ERP data. Always needs a named human approver." .
+ns:MovementAction a owl:Class ; rdfs:subClassOf ns:Action ;
+    rdfs:comment "Moves product to a customer. Licence and account-status rules apply to the whole family." .
+ns:TicketContext a owl:Class ; rdfs:comment "The ticket itself, for obligations that arise from what it mentions." .
+
+# ---------------------------------------------------------------- relationships
+ns:parentAccount a owl:ObjectProperty ; rdfs:domain ns:Account ; rdfs:range ns:Account .
+ns:jurisdiction a owl:ObjectProperty .
+ns:locatedIn a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:comment "Hub is in a jurisdiction. Carries through, so a lot at a hub is in that jurisdiction." .
+ns:forAccount a owl:ObjectProperty .
+ns:ofProduct a owl:ObjectProperty .
+ns:fromLot a owl:ObjectProperty .
+ns:originHub a owl:ObjectProperty .
+ns:sensorLog a owl:ObjectProperty .
+ns:lotOfProduct a owl:ObjectProperty .
+ns:atHub a owl:ObjectProperty ; rdfs:subPropertyOf ns:locatedIn .
+ns:primaryHub a owl:ObjectProperty .
+ns:onShipment a owl:ObjectProperty .
+ns:onLot a owl:ObjectProperty .
+ns:approver a owl:ObjectProperty .
+ns:secondaryApprover a owl:ObjectProperty .
+ns:mentionsLot a owl:ObjectProperty .
+ns:designatedReplacementLot a owl:ObjectProperty ;
+    rdfs:comment "The only lot a frozen lot's replacement may come from (MEMO-2026-08)." .
+ns:incidentEscalationContact a owl:ObjectProperty ;
+    rdfs:comment "Named people a customer contract says must be told of an incident (MSA clauses)." .
+
+# ---------------------------------------------------------------- attributes
+ns:accountName a owl:DatatypeProperty . ns:accountType a owl:DatatypeProperty .
+ns:tier a owl:DatatypeProperty .
+ns:effectiveTier a owl:DatatypeProperty ; rdfs:comment "Own tier, or the parent's when the contract is inherited. Materialised when the graph is built." .
+ns:contractRef a owl:DatatypeProperty . ns:effectiveContractRef a owl:DatatypeProperty .
+ns:licenceId a owl:DatatypeProperty .
+ns:licenceStatus a owl:DatatypeProperty ; rdfs:comment "The facility's OWN licence. Deliberately has no inherited counterpart." .
+ns:licenceExpiry a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:verifiedShipTo a owl:DatatypeProperty . ns:verifiedShipToNorm a owl:DatatypeProperty .
+ns:accountStatus a owl:DatatypeProperty .
+ns:productName a owl:DatatypeProperty . ns:productClass a owl:DatatypeProperty .
+ns:minTempC a owl:DatatypeProperty . ns:maxTempC a owl:DatatypeProperty .
+ns:maxCumulativeExcursionHours a owl:DatatypeProperty .
+ns:ceilingC a owl:DatatypeProperty ; rdfs:comment "Highest temperature the product may reach during an excursion (handbook class table)." .
+ns:unitPriceUsd a owl:DatatypeProperty . ns:isControlled a owl:DatatypeProperty .
+ns:regulatoryCategory a owl:DatatypeProperty .
+ns:lotStatus a owl:DatatypeProperty . ns:expiryDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:usableQty a owl:DatatypeProperty . ns:blockedQty a owl:DatatypeProperty .
+ns:underLegalFreeze a owl:DatatypeProperty .
+ns:carrier a owl:DatatypeProperty . ns:quantity a owl:DatatypeProperty .
+ns:orderValueUsd a owl:DatatypeProperty . ns:shipDate a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:shipmentStatus a owl:DatatypeProperty . ns:subrogationOpen a owl:DatatypeProperty .
+ns:priorCreditsUsd a owl:DatatypeProperty ; rdfs:comment "Sum of credit memos already posted on the shipment (from the ERP ledger)." .
+ns:hasReplacement a owl:DatatypeProperty . ns:recallReturnLogged a owl:DatatypeProperty .
+ns:priorExcursionHours a owl:DatatypeProperty . ns:currentLegExcursionHours a owl:DatatypeProperty .
+ns:minRecordedC a owl:DatatypeProperty . ns:maxRecordedC a owl:DatatypeProperty .
+ns:sensorStatus a owl:DatatypeProperty .
+ns:fullName a owl:DatatypeProperty . ns:role a owl:DatatypeProperty .
+ns:maxCreditApprovalUsd a owl:DatatypeProperty .
+ns:canApproveQaRelease a owl:DatatypeProperty . ns:canApproveControlledOverride a owl:DatatypeProperty .
+ns:availability a owl:DatatypeProperty .
+ns:asOf a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:minReplacementExpiry a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:tier1CreditLimitUsd a owl:DatatypeProperty . ns:opsLeadCreditLimitUsd a owl:DatatypeProperty .
+ns:replacementConfirmUsd a owl:DatatypeProperty . ns:euBiologicQpGateHours a owl:DatatypeProperty .
+ns:minExpiryDaysAfterDispatch a owl:DatatypeProperty .
+# action fields
+ns:amountUsd a owl:DatatypeProperty . ns:partsRequested a owl:DatatypeProperty .
+ns:combinedWithReplacement a owl:DatatypeProperty . ns:combinedWithCredit a owl:DatatypeProperty .
+ns:shipToAddress a owl:DatatypeProperty . ns:shipToNorm a owl:DatatypeProperty .
+ns:expedite a owl:DatatypeProperty . ns:valueUsd a owl:DatatypeProperty .
+ns:newShipToAddress a owl:DatatypeProperty . ns:newShipToNorm a owl:DatatypeProperty .
+ns:justification a owl:DatatypeProperty . ns:reasonCode a owl:DatatypeProperty .

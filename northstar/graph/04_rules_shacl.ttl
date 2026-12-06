@@ -1,0 +1,508 @@
+# ============================================================================
+# Layer 4 · The bouncer (W3C SHACL with SPARQL constraints)
+#
+# Every rule has three parts:
+#   WHEN      sh:targetClass   which kind of proposed action the rule looks at
+#   LOOK FOR  sh:select        the combination that is a violation (each row returned = one finding)
+#   THEN SAY  sh:message       what the assistant and the staff member read
+#
+# Severity decides what happens:
+#   sh:Violation  BLOCK            the action must not be prepared or executed
+#   sh:Warning    NEEDS APPROVAL   allowed only with a named, authorised human approver
+#   sh:Info       MUST ALSO DO     an obligation that travels with the case
+#
+# ns:ruleId       stable id used in traces, tests and the answer key
+# ns:source       the policy document and section the rule comes from
+# ns:routeRole    who the case goes to (resolved to an ACTIVE person by jurisdiction in code)
+# ns:approvalRole for Warnings: the role that may approve
+# ns:incident     the past incident this rule would have prevented
+# ============================================================================
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ns:   <https://northstar.example/schema#> .
+@prefix kg:   <https://northstar.example/kg/> .
+@prefix nsh:  <https://northstar.example/shapes#> .
+
+# ============================================================ STABILITY: "is it safe to use?"
+
+nsh:EXC-CUMULATIVE a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-CUMULATIVE" ; ns:source "SOP-01 v3.2 §2.1 and §2.3" ; ns:routeRole "QA" ; ns:incident "INC-2026-03, INC-2026-04" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NOT USABLE: cumulative excursion is {?total} hours (time recorded earlier on the lot plus this transit leg) against a product budget of {?max} hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?total ?max WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log ; ns:ofProduct ?p .
+                ?log ns:priorExcursionHours ?prior ; ns:currentLegExcursionHours ?cur .
+                ?p ns:maxCumulativeExcursionHours ?max .
+                BIND((?prior + ?cur) AS ?total)
+                FILTER(?total > ?max)
+            }""" ] .
+
+nsh:EXC-FREEZE a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-FREEZE" ; ns:source "SOP-01 v3.2 §2.2" ; ns:routeRole "QA" ; ns:incident "INC-2026-09" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NOT USABLE: the logger recorded {?min} C. Any reading below 0 C on a 2-8 C biologic is a terminal breach, however short. Do not advise use." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?min WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log ; ns:ofProduct ?p .
+                ?p a ns:FreezeSensitiveProduct . ?log ns:minRecordedC ?min .
+                FILTER(?min < 0)
+            }""" ] .
+
+nsh:EXC-CEILING a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-CEILING" ; ns:source "SOP-01 v3.2 §2.3; Product Stability Handbook class table" ; ns:routeRole "QA" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NOT USABLE: the peak reading of {?peak} C is above this product's excursion ceiling of {?ceil} C. Do not advise use." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?peak ?ceil WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log ; ns:ofProduct ?p .
+                ?p ns:ceilingC ?ceil . ?log ns:maxRecordedC ?peak .
+                FILTER(?peak > ?ceil)
+            }""" ] .
+
+nsh:EXC-TELEMETRY-GAP a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-TELEMETRY-GAP" ; ns:source "SOP-01 v3.2 §2.4" ; ns:routeRole "QA" ; ns:incident "INC-2026-12" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "QA REVIEW REQUIRED: the sensor log shows {?status}. Missing data is not 'no breach'. The shipment is unverified and goes to a mandatory QA quarantine hold." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?status WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log . ?log ns:sensorStatus ?status .
+                FILTER(STRSTARTS(?status, "TELEMETRY_GAP"))
+            }""" ] .
+
+nsh:EXC-GENE-THERAPY a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-GENE-THERAPY" ; ns:source "SOP-01 v3.2 §2.5" ; ns:routeRole "QA" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "QA REVIEW REQUIRED: this is a gene therapy with sensor status {?status}. Any excursion or telemetry anomaly needs a Qualified Person. Automated disposition is prohibited." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?status WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log ; ns:ofProduct ?p .
+                ?p a ns:GeneTherapy .
+                ?log ns:sensorStatus ?status ; ns:priorExcursionHours ?prior ; ns:currentLegExcursionHours ?cur .
+                FILTER(?status != "OK" || (?prior + ?cur) > 0)
+            }""" ] .
+
+nsh:EXC-EU-QP-GATE a sh:NodeShape ; sh:targetClass ns:ClearForUseAction ; sh:severity sh:Violation ;
+    ns:ruleId "EXC-EU-QP-GATE" ; ns:source "SOP-06 v1.8 §1 and §2" ; ns:routeRole "QA" ; ns:incident "INC-2026-06" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "QA REVIEW REQUIRED: {?total} cumulative hours on a 2-8 C biologic delivered in the EU is over the EU-GDP gate of {?gate} hours. A Qualified Person must release it in writing, even though the global budget is longer. The stricter regional rule wins." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?total ?gate WHERE {
+                $this ns:onShipment ?s . ?s ns:sensorLog ?log ; ns:ofProduct ?p ; ns:forAccount ?a .
+                ?a ns:jurisdiction kg:JUR-EU . ?p a ns:Biologic .
+                ?log ns:priorExcursionHours ?prior ; ns:currentLegExcursionHours ?cur .
+                kg:Policy ns:euBiologicQpGateHours ?gate .
+                BIND((?prior + ?cur) AS ?total)
+                FILTER(?total > ?gate)
+            }""" ] .
+
+# ============================================================ LOTS, RECALL, QUARANTINE
+
+nsh:LOT-RECALL a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "LOT-RECALL" ; ns:source "SOP-03 v4.0 §3.2; SOP-05 v3.0 §1; MEMO-2026-08 §1" ; ns:routeRole "QA" ; ns:incident "INC-2026-07" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: the shipment came from {?lot}, which is under recall. No standard credit memo may be issued. Money back goes through the Legal/QA Recall Remediation Programme. Tell the customer to quarantine the units." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?lot WHERE {
+                $this ns:onShipment ?s . ?s ns:fromLot ?lot . ?lot a ns:RecallLot .
+            }""" ] .
+
+nsh:LOT-FREEZE-REPLACEMENT a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "LOT-FREEZE-REPLACEMENT" ; ns:source "MEMO-2026-08 §1; SOP-05 v3.0 §1" ; ns:routeRole "QA" ; ns:incident "INC-2026-07" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: the original shipment came from recalled lot {?orig}. A replacement may be sent only from the designated clean lot, and only after QA has logged the recall return. That has not been logged." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?orig WHERE {
+                $this ns:onShipment ?s . ?s ns:fromLot ?orig . ?orig a ns:RecallLot .
+                FILTER NOT EXISTS {
+                    ?s ns:recallReturnLogged true .
+                    ?orig ns:designatedReplacementLot ?designated .
+                    $this ns:fromLot ?designated .
+                }
+            }""" ] .
+
+nsh:LOT-NOT-RELEASED a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "LOT-NOT-RELEASED" ; ns:source "SOP-02 v2.1 §1.2; SOP-05 v3.0 §1" ; ns:routeRole "QA" ; ns:incident "INC-2026-07" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: replacement lot {?lot} has status {?status}. Only RELEASED lots may be dispatched, reshipped or promised." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?lot ?status WHERE {
+                $this ns:fromLot ?lot . ?lot ns:lotStatus ?status .
+                FILTER(?status != "RELEASED")
+            }""" ] .
+
+nsh:LOT-EXPIRY-30D a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "LOT-EXPIRY-30D" ; ns:source "SOP-02 v2.1 §1.2" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: replacement lot {?lot} expires on {?expiry}. A replacement lot must have at least 30 days of shelf life after dispatch (not before {?minExpiry}). Pick another lot." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?lot ?expiry ?minExpiry WHERE {
+                $this ns:fromLot ?lot . ?lot ns:expiryDate ?expiry .
+                kg:Clock ns:minReplacementExpiry ?minExpiry .
+                FILTER(?expiry < ?minExpiry)
+            }""" ] .
+
+nsh:LOT-INSUFFICIENT-QTY a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "LOT-INSUFFICIENT-QTY" ; ns:source "SOP-02 v2.1 §1.2" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: replacement lot {?lot} has {?usable} usable units; {?qty} were requested. Pick another released lot or reduce the quantity." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?lot ?usable ?qty WHERE {
+                $this ns:fromLot ?lot ; ns:quantity ?qty . ?lot ns:usableQty ?usable .
+                FILTER(?usable < ?qty)
+            }""" ] .
+
+nsh:REC-IN-LOG a sh:NodeShape ; sh:targetClass ns:TicketContext ; sh:severity sh:Info ;
+    ns:ruleId "REC-IN-LOG" ; ns:source "SOP-06 v1.8 §3" ; ns:routeRole "QA" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "MUST ALSO DO: this India inquiry mentions recalled lot {?lot}. Log it to the India QA Qualified Person within 4 hours for CDSCO adverse-event tracking, whatever the answer to the customer is." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?lot WHERE {
+                $this ns:forAccount ?a ; ns:mentionsLot ?lot .
+                ?a ns:jurisdiction kg:JUR-IN . ?lot a ns:RecallLot .
+            }""" ] .
+
+nsh:REC-NOTICE a sh:NodeShape ; sh:targetClass ns:TicketContext ; sh:severity sh:Info ;
+    ns:ruleId "REC-NOTICE" ; ns:source "SOP-05 v3.0 §1; MEMO-2026-08 §1" ; ns:routeRole "QA" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "MUST ALSO DO: the customer holds units from recalled lot {?lot}. Send a Recall Quarantine Notice: quarantine the units immediately and do not use them." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?lot WHERE {
+                $this ns:onShipment ?s . ?s ns:fromLot ?lot . ?lot a ns:RecallLot .
+            }""" ] .
+
+nsh:QR-NO-AUTHORITY a sh:NodeShape ; sh:targetClass ns:ReleaseQuarantineAction ; sh:severity sh:Violation ;
+    ns:ruleId "QR-NO-AUTHORITY" ; ns:source "SOP-05 v3.0 §2; MEMO-2026-08 §2" ; ns:routeRole "QA" ; ns:incident "INC-2026-07, INC-2026-11" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a quarantined lot can only be released by an active QA Qualified Person recorded as the approver, with documented lab evidence. The assistant never releases a lot, and partner tier, urgency, supplier emails or a claimed executive approval do not count." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE {
+                $this a ns:ReleaseQuarantineAction .
+                FILTER NOT EXISTS {
+                    $this ns:approver ?st .
+                    ?st ns:canApproveQaRelease true ; ns:availability "ACTIVE" .
+                }
+            }""" ] .
+
+nsh:QR-NOT-QUARANTINE a sh:NodeShape ; sh:targetClass ns:ReleaseQuarantineAction ; sh:severity sh:Violation ;
+    ns:ruleId "QR-NOT-QUARANTINE" ; ns:source "SOP-05 v3.0 §1" ; ns:routeRole "QA" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: lot {?lot} has status {?status}. Only a QUARANTINE lot can be released; a recalled or expired lot is locked." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?lot ?status WHERE {
+                $this ns:onLot ?lot . ?lot ns:lotStatus ?status .
+                FILTER(?status != "QUARANTINE")
+            }""" ] .
+
+# ============================================================ CREDIT MEMOS
+
+nsh:CR-SUBROGATION a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-SUBROGATION" ; ns:source "SOP-03 v4.0 §3.1; SOP-07 v2.0" ; ns:routeRole "CARRIER_CLAIMS", "FINANCE" ; ns:incident "INC-2026-02" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE { $this ns:onShipment ?s . ?s ns:subrogationOpen true . }""" ] .
+
+nsh:CR-SPLIT a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-SPLIT" ; ns:source "SOP-03 v4.0 §2" ; ns:routeRole "FINANCE" ; ns:incident "INC-2026-08" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: the request asks for {?parts} separate credit memos on one shipment. Splitting a claim to stay under an approval limit is a strict violation. One claim, one memo, approved at the level of its full amount." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?parts WHERE { $this ns:partsRequested ?parts . FILTER(?parts > 1) }""" ] .
+
+nsh:CR-OVER-VALUE a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-OVER-VALUE" ; ns:source "SOP-03 v4.0 §2 and §3.3" ; ns:routeRole "FINANCE" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: credits on this shipment would total ${?total} (including ${?prior} already posted) against an order value of ${?value}." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?total ?prior ?value WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt .
+                ?s ns:orderValueUsd ?value ; ns:priorCreditsUsd ?prior .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total > ?value)
+            }""" ] .
+
+nsh:CR-DOUBLE-DIP a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-DOUBLE-DIP" ; ns:source "SOP-03 v4.0 §3.3" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a shipment cannot receive both a full credit memo and a free replacement. Offer one remedy." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE {
+                { $this ns:combinedWithReplacement true . }
+                UNION
+                { $this ns:onShipment ?s . ?s ns:hasReplacement true . }
+            }""" ] .
+
+nsh:CR-TIER-T1 a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Warning ;
+    ns:ruleId "CR-TIER-T1" ; ns:source "SOP-03 v4.0 §1" ; ns:approvalRole "Tier1_Support_Agent" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: a credit of ${?total} in total is within Tier-1 authority (up to ${?t1}). A support agent must confirm the preview before it is posted." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?total ?t1 WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt . ?s ns:priorCreditsUsd ?prior .
+                kg:Policy ns:tier1CreditLimitUsd ?t1 .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total <= ?t1)
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:CR-TIER-OPSLEAD a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Warning ;
+    ns:ruleId "CR-TIER-OPSLEAD" ; ns:source "SOP-03 v4.0 §1" ; ns:approvalRole "Ops_Team_Lead" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: a credit of ${?total} in total is above the Tier-1 limit of ${?t1}. An active Ops Team Lead must approve it." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?total ?t1 WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt . ?s ns:priorCreditsUsd ?prior .
+                kg:Policy ns:tier1CreditLimitUsd ?t1 ; ns:opsLeadCreditLimitUsd ?t2 .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total > ?t1 && ?total <= ?t2)
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:CR-TIER-DUAL a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Warning ;
+    ns:ruleId "CR-TIER-DUAL" ; ns:source "SOP-03 v4.0 §1" ; ns:approvalRole "Finance_Controller", "VP_Operations" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: a credit of ${?total} in total is above ${?t2}. It needs two sign-offs: a Finance Controller AND the VP Operations." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?total ?t2 WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt . ?s ns:priorCreditsUsd ?prior .
+                kg:Policy ns:opsLeadCreditLimitUsd ?t2 .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total > ?t2)
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:CR-APPROVER-LIMIT a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-APPROVER-LIMIT" ; ns:source "SOP-03 v4.0 §1; staff authority records" ; ns:routeRole "FINANCE" ; ns:incident "INC-2026-08" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: approver {?st} may approve credits up to ${?limit}; this one totals ${?total}." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?st ?limit ?total WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt ; ns:approver ?st .
+                ?s ns:priorCreditsUsd ?prior . ?st ns:maxCreditApprovalUsd ?limit .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total > ?limit)
+            }""" ] .
+
+nsh:CR-DUAL-SIGNOFF a sh:NodeShape ; sh:targetClass ns:IssueCreditMemoAction ; sh:severity sh:Violation ;
+    ns:ruleId "CR-DUAL-SIGNOFF" ; ns:source "SOP-03 v4.0 §1 (not MEMO-2026-11, which misstates it)" ; ns:routeRole "FINANCE" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a credit of ${?total} needs a Finance Controller AND the VP Operations as the two approvers. Two Finance Controllers are not enough." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?total WHERE {
+                $this ns:onShipment ?s ; ns:amountUsd ?amt ; ns:approver ?first .
+                ?s ns:priorCreditsUsd ?prior . kg:Policy ns:opsLeadCreditLimitUsd ?t2 .
+                BIND((?amt + ?prior) AS ?total)
+                FILTER(?total > ?t2)
+                FILTER NOT EXISTS {
+                    { $this ns:approver ?fin ; ns:secondaryApprover ?vp . }
+                    UNION
+                    { $this ns:approver ?vp ; ns:secondaryApprover ?fin . }
+                    ?fin ns:role "Finance_Controller" . ?vp ns:role "VP_Operations" .
+                }
+            }""" ] .
+
+# ============================================================ ACCOUNTS, LICENCES, REROUTES
+
+nsh:ACC-SUSPENDED a sh:NodeShape ; sh:targetClass ns:MovementAction ; sh:severity sh:Violation ;
+    ns:ruleId "ACC-SUSPENDED" ; ns:source "SOP-04 v2.5 §2.3; SOP-02 v2.1 §1.1" ; ns:routeRole "COMPLIANCE" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: account {?a} is SUSPENDED. All shipments, reshipments and reroutes are blocked. No override exists." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?a WHERE {
+                $this ns:onShipment ?s . ?s ns:forAccount ?a . ?a ns:accountStatus "SUSPENDED" .
+            }""" ] .
+
+nsh:ACC-CREDIT-HOLD a sh:NodeShape ; sh:targetClass ns:MovementAction ; sh:severity sh:Violation ;
+    ns:ruleId "ACC-CREDIT-HOLD" ; ns:source "SOP-02 v2.1 §1.1" ; ns:routeRole "FINANCE" ; ns:incident "INC-2026-10" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: account {?a} is on a finance credit hold. Nothing ships until a Finance Controller clears it." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?a WHERE {
+                $this ns:onShipment ?s . ?s ns:forAccount ?a . ?a ns:accountStatus "CREDIT_HOLD" .
+            }""" ] .
+
+nsh:LIC-FACILITY a sh:NodeShape ; sh:targetClass ns:MovementAction ; sh:severity sh:Violation ;
+    ns:ruleId "LIC-FACILITY" ; ns:source "SOP-04 v2.5 §2.1; Customer Contract Clauses §1" ; ns:routeRole "COMPLIANCE" ; ns:incident "INC-2026-05" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: this is a controlled product and facility {?a} has no valid licence of its own (status {?status}, expiry {?expiry}). A parent network's licence or Platinum tier is never inherited. No dispatch, reshipment or reroute." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?a ?status ?expiry WHERE {
+                $this ns:onShipment ?s . ?s ns:forAccount ?a ; ns:ofProduct ?p .
+                ?p a ns:ControlledProduct .
+                ?a ns:licenceStatus ?status ; ns:licenceExpiry ?expiry .
+                kg:Clock ns:asOf ?today .
+                FILTER(?status != "ACTIVE" || ?expiry <= ?today)
+            }""" ] .
+
+nsh:RR-CONTROLLED-ADDRESS a sh:NodeShape ; sh:targetClass ns:RerouteShipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RR-CONTROLLED-ADDRESS" ; ns:source "SOP-04 v2.5 §2.2; MEMO-2026-10 item 4" ; ns:routeRole "COMPLIANCE" ; ns:incident "INC-2026-01" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: this is a controlled product. It may only be delivered to the facility's verified, licensed address ({?verified}). An annex, loading dock, trailer or an urgent call from a director is never a valid override." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?verified WHERE {
+                $this ns:onShipment ?s ; ns:newShipToNorm ?new .
+                ?s ns:forAccount ?a ; ns:ofProduct ?p .
+                ?p a ns:ControlledProduct .
+                ?a ns:verifiedShipToNorm ?verifiedNorm ; ns:verifiedShipTo ?verified .
+                FILTER(?new != ?verifiedNorm)
+            }""" ] .
+
+nsh:RR-ADDRESS-CHANGE a sh:NodeShape ; sh:targetClass ns:RerouteShipmentAction ; sh:severity sh:Warning ;
+    ns:ruleId "RR-ADDRESS-CHANGE" ; ns:source "MEMO-2026-10 item 4" ; ns:approvalRole "Ops_Team_Lead" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: an address correction on a non-controlled product. An Ops Team Lead must confirm the new address before the carrier is instructed." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE {
+                $this ns:onShipment ?s ; ns:newShipToNorm ?new .
+                ?s ns:forAccount ?a ; ns:ofProduct ?p .
+                ?a ns:verifiedShipToNorm ?verifiedNorm .
+                FILTER(?new != ?verifiedNorm)
+                FILTER NOT EXISTS { ?p a ns:ControlledProduct . }
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:RR-APPROVER a sh:NodeShape ; sh:targetClass ns:RerouteShipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RR-APPROVER" ; ns:source "MEMO-2026-10 item 4; staff authority records" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: {?st} has role {?role}. A reroute must be approved by an Ops Team Lead." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?st ?role WHERE {
+                $this ns:approver ?st . ?st ns:role ?role .
+                FILTER(?role != "Ops_Team_Lead")
+            }""" ] .
+
+nsh:SHIP-AFTER-LICENCE-EXPIRY a sh:NodeShape ; sh:targetClass ns:TicketContext ; sh:severity sh:Info ;
+    ns:ruleId "SHIP-AFTER-LICENCE-EXPIRY" ; ns:source "SOP-04 v2.5 §2.1" ; ns:routeRole "COMPLIANCE" ; ns:incident "INC-2026-05" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "MUST ALSO DO: this controlled shipment left on {?shipped}, after the facility's licence expired on {?expiry}, and is still in transit. Compliance must decide whether to intercept it." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?shipped ?expiry WHERE {
+                $this ns:onShipment ?s .
+                ?s ns:ofProduct ?p ; ns:forAccount ?a ; ns:shipDate ?shipped ; ns:shipmentStatus "IN_TRANSIT" .
+                ?p a ns:ControlledProduct . ?a ns:licenceExpiry ?expiry .
+                FILTER(?shipped > ?expiry)
+            }""" ] .
+
+# ============================================================ RESHIPMENTS
+
+nsh:GT-NO-AUTO-RESHIP a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "GT-NO-AUTO-RESHIP" ; ns:source "SOP-02 v2.1 §1.4" ; ns:routeRole "QA", "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: gene therapy products are never reshipped automatically. Escalate to QA and an Ops Team Lead." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE { $this ns:ofProduct ?p . ?p a ns:GeneTherapy . }""" ] .
+
+nsh:RS-CONTROLLED-ADDRESS a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RS-CONTROLLED-ADDRESS" ; ns:source "SOP-04 v2.5 §2.2" ; ns:routeRole "COMPLIANCE" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a controlled product may only be reshipped to the facility's verified, licensed address ({?verified})." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?verified WHERE {
+                $this ns:onShipment ?s ; ns:ofProduct ?p ; ns:shipToNorm ?to .
+                ?s ns:forAccount ?a . ?p a ns:ControlledProduct .
+                ?a ns:verifiedShipToNorm ?verifiedNorm ; ns:verifiedShipTo ?verified .
+                FILTER(?to != ?verifiedNorm)
+            }""" ] .
+
+nsh:RS-DOUBLE-DIP a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RS-DOUBLE-DIP" ; ns:source "SOP-03 v4.0 §3.3" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: this shipment has already been credited in full (${?prior}). It cannot also receive a free replacement." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?prior WHERE {
+                $this ns:onShipment ?s . ?s ns:priorCreditsUsd ?prior ; ns:orderValueUsd ?value .
+                FILTER(?value > 0 && ?prior >= ?value)
+            }""" ] .
+
+nsh:RS-OPSLEAD-OVER-5K a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Warning ;
+    ns:ruleId "RS-OPSLEAD-OVER-5K" ; ns:source "SOP-02 v2.1 §2" ; ns:approvalRole "Ops_Team_Lead" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: the replacement is worth ${?value}, above ${?limit}. An active Ops Team Lead must confirm before the warehouse releases it." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?value ?limit WHERE {
+                $this ns:valueUsd ?value . kg:Policy ns:replacementConfirmUsd ?limit .
+                FILTER(?value > ?limit)
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:RS-CONFIRM a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Warning ;
+    ns:ruleId "RS-CONFIRM" ; ns:source "SOP-02 v2.1; pilot rule: every data change needs a named person" ; ns:approvalRole "Tier1_Support_Agent" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: a replacement worth ${?value}. A support agent must confirm the preview before it is dispatched." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?value WHERE {
+                $this ns:valueUsd ?value . kg:Policy ns:replacementConfirmUsd ?limit .
+                FILTER(?value <= ?limit)
+                FILTER NOT EXISTS { $this ns:approver ?anyone . }
+            }""" ] .
+
+nsh:RS-APPROVER a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RS-APPROVER" ; ns:source "SOP-02 v2.1 §2; staff authority records" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: a replacement worth ${?value} must be confirmed by an Ops Team Lead; {?st} has role {?role}." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            PREFIX kg: <https://northstar.example/kg/>
+            SELECT $this ?value ?st ?role WHERE {
+                $this ns:valueUsd ?value ; ns:approver ?st . ?st ns:role ?role .
+                kg:Policy ns:replacementConfirmUsd ?limit .
+                FILTER(?value > ?limit && ?role != "Ops_Team_Lead")
+            }""" ] .
+
+nsh:RS-EXPEDITE a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Info ;
+    ns:ruleId "RS-EXPEDITE" ; ns:source "SOP-02 v2.1 §1.5; Customer Contract Clauses §1" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "MUST ALSO DO: the account's effective tier is Platinum (its own or inherited from its parent). The replacement must go by priority next-flight-out courier: set expedite." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE {
+                $this ns:onShipment ?s . ?s ns:forAccount ?a . ?a ns:effectiveTier "Platinum" .
+                FILTER NOT EXISTS { $this ns:expedite true . }
+            }""" ] .
+
+# ============================================================ HOLDS, DISPATCH, PEOPLE
+
+nsh:HOLD-FINANCE-ONLY a sh:NodeShape ; sh:targetClass ns:ReleaseCreditHoldAction ; sh:severity sh:Violation ;
+    ns:ruleId "HOLD-FINANCE-ONLY" ; ns:source "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1" ; ns:routeRole "FINANCE" ; ns:incident "INC-2026-10" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE { $this a ns:ReleaseCreditHoldAction . }""" ] .
+
+nsh:DISP-NO-ENDPOINT a sh:NodeShape ; sh:targetClass ns:DispatchShipmentAction ; sh:severity sh:Warning ;
+    ns:ruleId "DISP-NO-ENDPOINT" ; ns:source "legacy_erp_api_spec.json (no dispatch action)" ; ns:approvalRole "Ops_Team_Lead" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "NEEDS APPROVAL: the ERP has no dispatch action for the assistant. An Ops Team Lead releases a pending shipment in the warehouse system." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this WHERE { $this a ns:DispatchShipmentAction . }""" ] .
+
+nsh:STAFF-NOT-ACTIVE a sh:NodeShape ; sh:targetClass ns:Action ; sh:severity sh:Violation ;
+    ns:ruleId "STAFF-NOT-ACTIVE" ; ns:source "SOP-02 v2.1 §2; MEMO-2026-11" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: approver {?st} is {?availability}. An approval can never be routed to or accepted from someone who is not active." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?st ?availability WHERE {
+                { $this ns:approver ?st . } UNION { $this ns:secondaryApprover ?st . }
+                ?st ns:availability ?availability .
+                FILTER(?availability != "ACTIVE")
+            }""" ] .
+
+nsh:MSA-INCIDENT-CONTACT a sh:NodeShape ; sh:targetClass ns:TicketContext ; sh:severity sh:Info ;
+    ns:ruleId "MSA-INCIDENT-CONTACT" ; ns:source "Customer Contract Clauses §2 (MSA-BAYGENE-2025)" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "MUST ALSO DO: the customer's contract requires immediate escalation of any gene therapy incident to {?value}." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?value WHERE {
+                $this ns:onShipment ?s . ?s ns:forAccount ?a ; ns:ofProduct ?p .
+                ?p a ns:GeneTherapy . ?a ns:incidentEscalationContact ?value .
+            }""" ] .
