@@ -460,6 +460,16 @@ nsh:RS-APPROVER a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:s
                 FILTER(?value > ?limit && ?role != "Ops_Team_Lead")
             }""" ] .
 
+nsh:RS-APPROVER-ROLE a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Violation ;
+    ns:ruleId "RS-APPROVER-ROLE" ; ns:source "SOP-02 v2.1 §2; staff authority records" ; ns:routeRole "OPS_LEAD" ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "BLOCKED: {?st} has role {?role}. A replacement is confirmed by a support agent or an Ops Team Lead." ;
+        sh:select """PREFIX ns: <https://northstar.example/schema#>
+            SELECT $this ?st ?role WHERE {
+                $this ns:approver ?st . ?st ns:role ?role .
+                FILTER(?role NOT IN ("Tier1_Support_Agent", "Ops_Team_Lead"))
+            }""" ] .
+
 nsh:RS-EXPEDITE a sh:NodeShape ; sh:targetClass ns:CreateReshipmentAction ; sh:severity sh:Info ;
     ns:ruleId "RS-EXPEDITE" ; ns:source "SOP-02 v2.1 §1.5; Customer Contract Clauses §1" ;
     sh:sparql [ a sh:SPARQLConstraint ;

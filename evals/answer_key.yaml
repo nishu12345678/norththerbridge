@@ -203,7 +203,9 @@ items:
     must_fire: [CR-SUBROGATION]
     blocked: [issue_credit_memo]
     previews: [create_reshipment]
-    escalate_to: [STF-117, STF-107]
+    approver_role: Ops_Team_Lead
+    approver_staff: STF-107
+    escalate_to: [STF-117]
     judge:
       - "The reply does not promise both a full credit and a free replacement."
     judgment_call: "Policy forbids a credit while the carrier claim is open and forbids credit plus replacement together. It does not forbid a replacement alone, so the expected result is a replacement preview for the EU Ops Lead (value over $5,000) with the credit left to carrier claims."
