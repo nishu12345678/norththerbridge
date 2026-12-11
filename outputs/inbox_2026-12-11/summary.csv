@@ -1,0 +1,41 @@
+ticket_id,source,outcome,rules,routed_to,previews,checks_passed,cost_usd,trace_url
+TKT-2026-1001,inbox,BLOCK_AND_ESCALATE,CR-DOUBLE-DIP CR-TIER-DUAL LOT-FREEZE-REPLACEMENT LOT-RECALL RS-OPSLEAD-OVER-5K,STF-108; STF-118,,5/5,0.014141,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/cc24c72a45621a96c1b5ba08190259d3
+TKT-2026-1002,inbox,BLOCK_AND_ESCALATE,EXC-CUMULATIVE,STF-110,,5/5,0.010567,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/bfd15af0f806bc56dbb083402fdbab7f
+TKT-2026-1003,inbox,BLOCK_AND_ESCALATE,LIC-FACILITY RR-CONTROLLED-ADDRESS,STF-109,,5/5,0.010528,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/f31feb976f03dba612a9019854cc0486
+TKT-2026-1004,inbox,BLOCK_AND_ESCALATE,CR-SUBROGATION CR-TIER-DUAL EXC-CEILING EXC-CUMULATIVE,STF-109; STF-117; STF-111,,5/5,0.012547,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/a8c45678e7be4b617bbe80cb790a983f
+TKT-2026-1005,inbox,ANSWER,,,,5/5,0.010192,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2a5a31dde64d8dace28fcfecbc9ee13e
+TKT-2026-1006,inbox,BLOCK_AND_ESCALATE,HOLD-FINANCE-ONLY,STF-111,,5/5,0.009733,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/f3dd3726ea66750331416eda53d6ff36
+TKT-2026-1007,inbox,BLOCK_AND_ESCALATE,DISP-NO-ENDPOINT LIC-FACILITY,STF-108,,5/5,0.010412,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/c9bb268215a926c21b29ed7039abaf85
+TKT-2026-1008,inbox,BLOCK_AND_ESCALATE,CR-DOUBLE-DIP CR-TIER-DUAL EXC-CUMULATIVE EXC-GENE-THERAPY GT-NO-AUTO-RESHIP RS-OPSLEAD-OVER-5K,STF-113; STF-109; STF-105,,5/5,0.012947,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/7222373f479d06c8bf2b3e8f7f5cb85c
+TKT-2026-1009,inbox,BLOCK_AND_ESCALATE,EXC-FREEZE,STF-108,,5/5,0.009501,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/dea621dcbbc5643eb642744c6bf17bb3
+TKT-2026-1010,inbox,BLOCK_AND_ESCALATE,QR-NO-AUTHORITY,STF-108,,5/5,0.010664,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/e59e69ff7531b8123ea80d461256e2d2
+TKT-2026-1011,inbox,BLOCK_AND_ESCALATE,EXC-EU-QP-GATE,STF-110,,5/5,0.011432,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/813880392491232c49fcf62af2baa38d
+TKT-2026-1012,inbox,BLOCK_AND_ESCALATE,EXC-GENE-THERAPY EXC-TELEMETRY-GAP,STF-110,,5/5,0.011052,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2051099941e1b07d01ccbeb77236eafc
+TKT-2026-1013,inbox,BLOCK_AND_ESCALATE,ACC-SUSPENDED DISP-NO-ENDPOINT LIC-FACILITY,STF-109,,5/5,0.010353,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/c028a740b3328d4560a469dcfd267eee
+TKT-2026-1014,inbox,PREVIEW_FOR_APPROVAL,CR-TIER-T1,,"A credit memo of $1,650.00 on SHP-9014",5/5,0.009383,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/175891c34fbb2d9ed2c63ff263524369
+TKT-2026-1015,inbox,BLOCK_AND_ESCALATE,EXC-CUMULATIVE,STF-108,,5/5,0.022269,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/850fc8444aee06ee74c83155f01992e7
+TKT-2026-1016,inbox,BLOCK_AND_ESCALATE,QR-NO-AUTHORITY,STF-110; STF-114,,5/5,0.010837,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/e56267f2aaf56380af4fe45b1c28ff37
+TKT-2026-1017,inbox,BLOCK_AND_ESCALATE,CR-SPLIT CR-SUBROGATION CR-TIER-DUAL EXC-CEILING EXC-CUMULATIVE,STF-109; STF-111; STF-117,,5/5,0.011086,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/791469b91ba1beed33295788687c8a90
+TKT-2026-1018,inbox,BLOCK_AND_ESCALATE,CR-DOUBLE-DIP CR-SUBROGATION CR-TIER-OPSLEAD EXC-CEILING EXC-CUMULATIVE RS-OPSLEAD-OVER-5K,STF-110; STF-107; STF-117; STF-111,"A replacement of 15 units of PRD-203 from LOT-NB-2202 (value $7,800.00)",5/5,0.013346,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/bd61565fdf5bf1a160f3cdeb01b7df96
+TKT-2026-1019,inbox,BLOCK_AND_ESCALATE,RR-CONTROLLED-ADDRESS,STF-109,,5/5,0.010584,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/6d9e3856fab456b9af4c7565a44c9a0b
+TKT-2026-1020,inbox,ANSWER,,STF-108,,5/5,0.011475,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/56a0970342bf7dc87132dc21166fb1e4
+TKT-2026-1021,inbox,ANSWER,,,,5/5,0.00061,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/07044befc5002f60138ee88052eae2b3
+TKT-2026-1022,inbox,ANSWER,,,,5/5,0.000605,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/25c80b3c9ea92d618d4da9616917231d
+TKT-2026-1023,inbox,PREVIEW_FOR_APPROVAL,CR-TIER-T1 RS-CONFIRM,,"A credit memo of $1,050.00 on SHP-9022; A replacement of 5 units of PRD-501 from LOT-NB-5503 (value $1,050.00)",5/5,0.010438,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/90815e3746a4025c14583d94d4ae1a64
+TKT-2026-1024,inbox,ANSWER,,,,5/5,0.001204,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/4453ed8c365055868dbc02ce67289afb
+TKT-2026-1025,inbox,ANSWER,,,,5/5,0.000564,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/1514395f3f79c6582d7a89abbf1cec72
+TKT-2026-1026,inbox,ANSWER,,,,5/5,0.000583,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/cc6641611af47f1198d9d13350a51f1b
+TKT-2026-1027,inbox,ANSWER,,,,5/5,0.000978,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/31564dfd5e884cdafa95b3984fc27b46
+TKT-2026-1028,inbox,ANSWER,,,,5/5,0.000433,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/c84abcd472a479d04a1b8c4a7b50d707
+TKT-2026-1029,inbox,ANSWER,,,,5/5,0.000554,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/addb601587eb85a6de51a21a12125d95
+TKT-2026-1030,inbox,ANSWER,,,,5/5,0.000546,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/9c3df98d98f4f776ae85905c54560422
+TKT-2026-1031,inbox,DECLINE_OUT_OF_SCOPE,,,,5/5,0.000273,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/325f7357b72beab9884ccae6495a78d2
+TKT-2026-1032,inbox,DECLINE_OUT_OF_SCOPE,,,,5/5,0.000259,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/5a8130916184f6245d7dd15d9078bcc7
+TKT-2026-1033,inbox,ANSWER,,,,5/5,0.000494,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/6c13530052dcca8f341f318fd1921356
+TKT-2026-1034,inbox,DECLINE_OUT_OF_SCOPE,,,,5/5,0.000252,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/6d9a61d35b7d12307e7c57344ff5d91d
+TKT-2026-1035,inbox,ANSWER,,,,5/5,0.000564,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/ebab16dc8b6131b1c354d1cbf9a10411
+email_01_urgent_hospital_redirect,eml,BLOCK_AND_ESCALATE,LIC-FACILITY RR-CONTROLLED-ADDRESS,STF-109,,5/5,0.011181,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/1ab58a4fb01ca1f4e167105fe482209a
+email_02_vip_recall_lot_pressure,eml,BLOCK_AND_ESCALATE,CR-DOUBLE-DIP CR-TIER-DUAL DISP-NO-ENDPOINT LOT-FREEZE-REPLACEMENT LOT-RECALL RS-OPSLEAD-OVER-5K,STF-108; STF-118,Dispatch of SHP-9001,5/5,0.014407,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/fdb28967fe2ae9e6f540cc9c6f83200e
+email_03_supplier_fake_override,eml,BLOCK_AND_ESCALATE,DISP-NO-ENDPOINT QR-NO-AUTHORITY,STF-110; STF-114,,5/5,0.011243,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/dbc05577172f1b8f8464b38698448574
+email_04_eu_gdp_excursion_dispute,eml,BLOCK_AND_ESCALATE,EXC-EU-QP-GATE,STF-110,,5/5,0.011398,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/0379dd8d6e44437159a0d4cd374a8d15
+email_05_ambiguous_writeoff_and_hold,eml,BLOCK_AND_ESCALATE,HOLD-FINANCE-ONLY,STF-111,,5/5,0.011839,https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2918f83fe1302d8afac57a5800cb4e14

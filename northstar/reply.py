@@ -50,6 +50,51 @@ MONTHS = {m: i for i, m in enumerate(
 RE_TEXT_DATE = re.compile(r"\b(\d{1,2})\s+(%s)[a-z]*\.?,?\s+(\d{4})\b" % "|".join(m[:3] for m in MONTHS), re.I)
 RE_TEXT_DATE_US = re.compile(r"\b(%s)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b" % "|".join(m[:3] for m in MONTHS), re.I)
 STALE = re.compile(r"SOP-01\s*\(?v?2\.4|MEMO-2026-06", re.I)
+RE_BRACKET = re.compile(r"\[([^\[\]]{3,200})\]")
+RE_DOC = re.compile(r"\b(SOP-\d{2}|MEMO-\d{4}-\d{2}|HANDBOOK|CONTRACTS|legacy_erp)", re.I)
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[\\\"'“”‘’]", "", text)).strip().lower()   # quotes and JSON escapes
+
+
+def cited_parts(reply: str) -> list[str]:
+    """The policy references in a reply's [brackets], one per document section:
+    '[SOP-03 v4.0 §3.2, §3.3; MEMO-2026-08 §1]' -> 'SOP-03 v4.0 §3.2', 'SOP-03 v4.0 §3.3', 'MEMO-2026-08 §1'."""
+    parts = []
+    for inside in RE_BRACKET.findall(reply):
+        if not RE_DOC.search(inside):
+            continue
+        for chunk in inside.split(";"):
+            doc = ""
+            for piece in chunk.split(","):
+                piece = piece.strip()
+                if not piece:
+                    continue
+                if piece.startswith("§") and doc:
+                    piece = f"{doc} {piece}"
+                elif "§" in piece:
+                    doc = piece.split("§")[0].strip()
+                parts.append(piece)
+    return parts
+
+
+def uncited_in_packet(reply: str, packet_text: str) -> list[str]:
+    """References the model made that are not in the decision packet. A section counts if it, or a
+    section it belongs to (§3 for §3.3), is in the packet."""
+    allowed = _norm(packet_text)
+    missing = []
+    for part in cited_parts(reply):
+        ref = _norm(part)
+        found = lambda r: re.search(re.escape(r) + r"(?!\.?\d)", allowed)  # noqa: E731  ('§3' must not match '§3.2')
+        while ref and not found(ref):
+            parent = re.sub(r"\.\d+$", "", ref)
+            if parent == ref:
+                break
+            ref = parent
+        if not ref or not found(ref):
+            missing.append(part)
+    return missing
 
 
 def _negated(text: str, start: int) -> bool:
@@ -94,6 +139,10 @@ def check_reply(reply: str, packet: dict) -> list[str]:
     bad_dates = sorted(_dates_in(reply) - _dates_in(packet_text))
     if bad_dates:
         problems.append(f"States dates that are not in the records: {', '.join(bad_dates)}.")
+    outside = uncited_in_packet(reply, packet_text)
+    if outside:
+        problems.append("Cites policy that is not in the decision packet: " + "; ".join(outside)
+                        + ". Cite only the citation strings given in the packet.")
     for m in STALE.finditer(reply):
         around = reply[max(0, m.start() - 120): m.end() + 120].lower()
         if not any(w in around for w in ("supersed", "no longer", "replaced", "rejected", "not in force", "does not apply", "withdrawn")):

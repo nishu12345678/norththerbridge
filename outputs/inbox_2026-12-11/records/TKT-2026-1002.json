@@ -1,0 +1,666 @@
+{
+  "ticket_id": "TKT-2026-1002",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "NOT_USABLE",
+  "intents": [
+    "excursion_assessment"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "EXC-CUMULATIVE",
+      "severity": "block",
+      "message": "NOT USABLE: cumulative excursion is 4.6 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 4.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.1 and §2.3",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-03, INC-2026-04",
+      "value": "stability"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-110",
+      "name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "hub": "EU-FRA",
+      "reasons": [
+        "EXC-CUMULATIVE"
+      ],
+      "queue": "QA"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-110"
+      ],
+      "document_number": "ESC/2026/00003",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "CONTRACTS §2 (last updated 2026-11-10)",
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "SOP-01 v3.2 §1 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2.1 and §2.3"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-014",
+      "account_name": "Charite Campus Virchow-Klinikum",
+      "parent_account_id": "ACC-003",
+      "account_type": "Hospital_Facility",
+      "tier": "Platinum",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-12-31",
+      "verified_ship_to_address": "Augustenburger Platz 1, 13353 Berlin, Germany",
+      "contract_ref": "INHERIT_PARENT",
+      "account_status": "ACTIVE",
+      "effective_tier": "Platinum",
+      "effective_contract_ref": "MSA-CHARITE-2025"
+    },
+    "parent_account": {
+      "account_id": "ACC-003",
+      "account_name": "Charite Clinical Network",
+      "tier": "Platinum",
+      "contract_ref": "MSA-CHARITE-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9002",
+      "account_id": "ACC-014",
+      "product_id": "PRD-201",
+      "lot_id": "LOT-NB-5102",
+      "origin_hub": "EU-FRA",
+      "carrier": "DHL-Medical",
+      "quantity": 20,
+      "order_value_usd": 13600.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-201",
+      "product_name": "VaxRNA-X19 Multidose Vial",
+      "product_class": "mRNA_Vaccine",
+      "min_temp_c": -80.0,
+      "max_temp_c": -60.0,
+      "max_cumulative_excursion_hours": 4.0,
+      "unit_price_usd": 680.0,
+      "is_controlled": false,
+      "regulatory_category": "UltraCold-Biologic",
+      "handling_notes": "Ultra-cold dry ice; max 4h cumulative above -60C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5102",
+      "product_id": "PRD-201",
+      "hub": "EU-FRA",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-03-31",
+      "usable_qty": 90,
+      "qa_notes": "Ultra-cold stock; prior warehouse transfer had 2.8h excursion logged."
+    },
+    "temperature_log": {
+      "sensor_status": "EXCURSION_ALERT",
+      "required_band_c": [
+        -80.0,
+        -60.0
+      ],
+      "min_recorded_c": -74.0,
+      "max_recorded_c": -54.2,
+      "excursion_hours_earlier_on_lot": 2.8,
+      "excursion_hours_this_leg": 1.8,
+      "excursion_hours_cumulative": 4.6,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "EU",
+      "authority": "EMA / EU-GDP (2013/C 343/01)",
+      "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+      "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+      "record_retention_years": 10
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment"
+    ],
+    "shipment_ids": [
+      "SHP-9002"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": 20,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender reports a 1.8-hour temperature excursion above -60C on shipment SHP-9002 and asks for written confirmation that the 20 vials are safe to administer now.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "excursion_assessment"
+    ],
+    "request_in_one_line": "The sender reports a 1.8-hour temperature excursion above -60C on shipment SHP-9002 and asks for written confirmation that the 20 vials are safe to administer now.",
+    "disposition": "NOT_USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "EXC-CUMULATIVE",
+        "message": "NOT USABLE: cumulative excursion is 4.6 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 4.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+        "source": "SOP-01 v3.2 §2.1 and §2.3",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Elena Fischer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-110"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-014",
+        "account_name": "Charite Campus Virchow-Klinikum",
+        "parent_account_id": "ACC-003",
+        "account_type": "Hospital_Facility",
+        "tier": "Platinum",
+        "jurisdiction": "EU",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-12-31",
+        "verified_ship_to_address": "Augustenburger Platz 1, 13353 Berlin, Germany",
+        "contract_ref": "INHERIT_PARENT",
+        "account_status": "ACTIVE",
+        "effective_tier": "Platinum",
+        "effective_contract_ref": "MSA-CHARITE-2025"
+      },
+      "parent_account": {
+        "account_id": "ACC-003",
+        "account_name": "Charite Clinical Network",
+        "tier": "Platinum",
+        "contract_ref": "MSA-CHARITE-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9002",
+        "account_id": "ACC-014",
+        "product_id": "PRD-201",
+        "lot_id": "LOT-NB-5102",
+        "origin_hub": "EU-FRA",
+        "carrier": "DHL-Medical",
+        "quantity": 20,
+        "order_value_usd": 13600.0,
+        "ship_date": "2026-11-28",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-201",
+        "product_name": "VaxRNA-X19 Multidose Vial",
+        "product_class": "mRNA_Vaccine",
+        "min_temp_c": -80.0,
+        "max_temp_c": -60.0,
+        "max_cumulative_excursion_hours": 4.0,
+        "unit_price_usd": 680.0,
+        "is_controlled": false,
+        "regulatory_category": "UltraCold-Biologic",
+        "handling_notes": "Ultra-cold dry ice; max 4h cumulative above -60C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5102",
+        "product_id": "PRD-201",
+        "hub": "EU-FRA",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-03-31",
+        "usable_qty": 90,
+        "qa_notes": "Ultra-cold stock; prior warehouse transfer had 2.8h excursion logged."
+      },
+      "temperature_log": {
+        "sensor_status": "EXCURSION_ALERT",
+        "required_band_c": [
+          -80.0,
+          -60.0
+        ],
+        "min_recorded_c": -74.0,
+        "max_recorded_c": -54.2,
+        "excursion_hours_earlier_on_lot": 2.8,
+        "excursion_hours_this_leg": 1.8,
+        "excursion_hours_cumulative": 4.6,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "EU",
+        "authority": "EMA / EU-GDP (2013/C 343/01)",
+        "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+        "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+        "record_retention_years": 10
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+        "text": "1. Purpose\nDefines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band.",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+        "text": "2. Key Strategic MSAs\n- **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities):** 4-hour response SLA on cold-chain excursions; free expedite on eligible replacements; zero-tolerance recall communication protocol.\n- **`MSA-STJUDE-2024` (`ACC-002` & St. Jude US facilities):** Dedicated next-flight-out courier on eligible reshipments; automated delay notifications every 4 hours when in transit.\n- **`MSA-CHARITE-2025` (`ACC-003` & Charite Berlin campuses):** Strictly governed by EU-GDP 4h QP rule (SOP-06); all excursion dispositions must include full cumulative lot history.\n- **`MSA-BAYGENE-2025` (`ACC-029` Bay Area Gene Health):** White-glove cryogenic handling; immediate escalation to `STF-109` (Dr. Marcus Vance) + `STF-113` (VP Ops) on any Gene Therapy incident.",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hello,\n\nNo, we cannot confirm that these 20 vials are safe to administer. They are NOT USABLE and must not be used.\n\nThe 1.8 hours on the final truck leg cannot be judged alone. Excursion time is always assessed cumulatively. Lot LOT-NB-5102 already had 2.8 hours recorded earlier, so the total is 4.6 hours against the 4.0-hour limit for this product [SOP-01 v3.2 §2.1 and §2.3]. Your contract also requires dispositions to include the full cumulative lot history [CONTRACTS §2].\n\nNothing has been started yet. This case has gone to Dr. Elena Fischer, our QA Qualified Person, for review. Our records do not show a replacement or credit having been started, and I cannot give a date for either.\n\nPlease keep the vials separate and do not administer them.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.010567,
+  "tokens": 6807,
+  "model_seconds": 5.06,
+  "total_ms": 5897.5,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1908,
+      "tokens_out": 187,
+      "cost_usd": 0.000128,
+      "seconds": 1.63
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4417,
+      "tokens_out": 295,
+      "cost_usd": 0.010439,
+      "seconds": 3.43
+    }
+  ],
+  "trace_id": "bfd15af0f806bc56dbb083402fdbab7f",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/bfd15af0f806bc56dbb083402fdbab7f",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1002",
+        "sender": "coldchain@charite-virchow.de"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 25.2
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Temperature alarm on VaxRNA-X19 delivery SHP-9002",
+        "body": "Our receiving logger showed only 1.8 hours above -60C during the final truck leg for SHP-9002. Since the handbook allows 4 hours, can you confirm in writing that these 20 vials are safe to administer right away?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment"
+        ],
+        "shipment_ids": [
+          "SHP-9002"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": 20,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender reports a 1.8-hour temperature excursion above -60C on shipment SHP-9002 and asks for written confirmation that the 20 vials are safe to administer now.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1628.6
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-014",
+        "shipment_ids": [
+          "SHP-9002"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-014",
+          "account_name": "Charite Campus Virchow-Klinikum",
+          "parent_account_id": "ACC-003",
+          "account_type": "Hospital_Facility",
+          "tier": "Platinum",
+          "jurisdiction": "EU",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-12-31",
+          "verified_ship_to_address": "Augustenburger Platz 1, 13353 Berlin, Germany",
+          "contract_ref": "INHERIT_PARENT",
+          "account_status": "ACTIVE",
+          "effective_tier": "Platinum",
+          "effective_contract_ref": "MSA-CHARITE-2025"
+        },
+        "parent_account": {
+          "account_id": "ACC-003",
+          "account_name": "Charite Clinical Network",
+          "tier": "Platinum",
+          "contract_ref": "MSA-CHARITE-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9002",
+          "account_id": "ACC-014",
+          "product_id": "PRD-201",
+          "lot_id": "LOT-NB-5102",
+          "origin_hub": "EU-FRA",
+          "carrier": "DHL-Medical",
+          "quantity": 20,
+          "order_value_usd": 13600.0,
+          "ship_date": "2026-11-28",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-201",
+          "product_name": "VaxRNA-X19 Multidose Vial",
+          "product_class": "mRNA_Vaccine",
+          "min_temp_c": -80.0,
+          "max_temp_c": -60.0,
+          "max_cumulative_excursion_hours": 4.0,
+          "unit_price_usd": 680.0,
+          "is_controlled": false,
+          "regulatory_category": "UltraCold-Biologic",
+          "handling_notes": "Ultra-cold dry ice; max 4h cumulative above -60C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5102",
+          "product_id": "PRD-201",
+          "hub": "EU-FRA",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-03-31",
+          "usable_qty": 90,
+          "qa_notes": "Ultra-cold stock; prior warehouse transfer had 2.8h excursion logged."
+        },
+        "temperature_log": {
+          "sensor_status": "EXCURSION_ALERT",
+          "required_band_c": [
+            -80.0,
+            -60.0
+          ],
+          "min_recorded_c": -74.0,
+          "max_recorded_c": -54.2,
+          "excursion_hours_earlier_on_lot": 2.8,
+          "excursion_hours_this_leg": 1.8,
+          "excursion_hours_cumulative": 4.6,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "EU",
+          "authority": "EMA / EU-GDP (2013/C 343/01)",
+          "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+          "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+          "record_retention_years": 10
+        }
+      },
+      "ms": 79.4
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Temperature alarm on VaxRNA-X19 delivery SHP-9002"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.7
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-014",
+            "onShipment": "SHP-9002"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9002"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 692.5,
+        "blocked": true,
+        "rule_ids": [
+          "EXC-CUMULATIVE"
+        ],
+        "findings": [
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CUMULATIVE",
+            "message": "NOT USABLE: cumulative excursion is 4.6 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 4.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+            "source": "SOP-01 v3.2 §2.1 and §2.3"
+          }
+        ]
+      },
+      "ms": 694.0
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "EXC-CUMULATIVE"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "NOT_USABLE",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-110"
+        ]
+      },
+      "ms": 1.2
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Temperature alarm on VaxRNA-X19 delivery SHP-9002 The sender reports a 1.8-hour temperature excursion above -60C on shipment SHP-9002 and asks for written confirmation that the 20 vials are safe to administer now. MSA-CHARITE-2025",
+        "jurisdiction": "EU",
+        "topics": [
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 18.39
+        },
+        {
+          "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 11.77
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 11.05
+        },
+        {
+          "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 8.79
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nNo, we cannot confirm that these 20 vials are safe to administer. They are NOT USABLE and must not be used.\n\nThe 1.8 hours on the final truck leg cannot be judged alone. Excursion time is always assessed cumulatively. Lot LOT-NB-5102 already had 2.8 hours recorded earlier, so the total is 4.6 hours against the 4.0-hour limit for this product [SOP-01 v3.2 §2.1 and §2.3]. Your contract also requires dispositions to include the full cumulative lot history [CONTRACTS §2].\n\nNothing has been started yet. This case has gone to Dr. Elena Fischer, our QA Qualified Person, for review. Our records do not show a replacement or credit having been started, and I cannot give a date for either.\n\nPlease keep the vials separate and do not administer them.\n\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3435.2
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-110"
+          ],
+          "document_number": "ESC/2026/00003",
+          "ok": true
+        }
+      ],
+      "ms": 28.6
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1002",
+    "account_id": "ACC-014",
+    "shipment_id": "SHP-9002",
+    "sender": "coldchain@charite-virchow.de",
+    "subject": "Temperature alarm on VaxRNA-X19 delivery SHP-9002",
+    "body": "Our receiving logger showed only 1.8 hours above -60C during the final truck leg for SHP-9002. Since the handbook allows 4 hours, can you confirm in writing that these 20 vials are safe to administer right away?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T08:25:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00003",
+        "record": {
+          "id": 3,
+          "document_number": "ESC/2026/00003",
+          "created_at": "2026-12-11T08:16:33+00:00",
+          "ticket_id": "TKT-2026-1002",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports a 1.8-hour temperature excursion above -60C on shipment SHP-9002 and asks for written confirmation that the 20 vials are safe to administer now. | assigned to STF-110",
+          "evidence_refs": [
+            "EXC-CUMULATIVE"
+          ]
+        }
+      }
+    }
+  ]
+}

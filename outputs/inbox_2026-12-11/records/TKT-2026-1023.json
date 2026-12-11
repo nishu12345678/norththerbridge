@@ -1,0 +1,700 @@
+{
+  "ticket_id": "TKT-2026-1023",
+  "outcome": "PREVIEW_FOR_APPROVAL",
+  "disposition": null,
+  "intents": [
+    "credit_request",
+    "reshipment_request"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "CR-TIER-T1",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: a credit of $1050.0 in total is within Tier-1 authority (up to $2500). A support agent must confirm the preview before it is posted.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §1",
+      "route_roles": [],
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "incident": "",
+      "value": "credit"
+    },
+    {
+      "rule_id": "RS-CONFIRM",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: a replacement worth $1050.0. A support agent must confirm the preview before it is dispatched.",
+      "action_id": "reshipment",
+      "action_type": "CreateReshipmentAction",
+      "source": "SOP-02 v2.1; pilot rule: every data change needs a named person",
+      "route_roles": [],
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "incident": "",
+      "value": ""
+    }
+  ],
+  "previews": [
+    {
+      "preview_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "erp_action": "issue_credit_memo",
+      "fields": {
+        "onShipment": "SHP-9022",
+        "amountUsd": 1050.0
+      },
+      "summary": "A credit memo of $1,050.00 on SHP-9022",
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "approvers": [
+        {
+          "staff_id": "STF-101",
+          "name": "Aarav Mehta",
+          "role": "Tier1_Support_Agent",
+          "hub": "IN-BLR"
+        }
+      ],
+      "rules": [
+        "CR-TIER-T1"
+      ],
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "preview_id": "reshipment",
+      "action_type": "CreateReshipmentAction",
+      "erp_action": "create_reshipment",
+      "fields": {
+        "onShipment": "SHP-9022",
+        "ofProduct": "PRD-501",
+        "fromLot": "LOT-NB-5503",
+        "quantity": 5,
+        "shipToAddress": "14 Cunningham Rd, Bengaluru, KA 560052",
+        "valueUsd": 1050.0,
+        "expedite": false
+      },
+      "summary": "A replacement of 5 units of PRD-501 from LOT-NB-5503 (value $1,050.00)",
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "approvers": [
+        {
+          "staff_id": "STF-101",
+          "name": "Aarav Mehta",
+          "role": "Tier1_Support_Agent",
+          "hub": "IN-BLR"
+        }
+      ],
+      "rules": [
+        "RS-CONFIRM"
+      ],
+      "status": "WAITING_FOR_APPROVAL"
+    }
+  ],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "MEMO-2026-08 §1 (dated 2026-11-27)",
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "SOP-02 v2.1; pilot rule: every data change needs a named person",
+    "SOP-03 v4.0 §1",
+    "SOP-06 v1.8 §3 (effective 2026-09-15)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-018",
+      "account_name": "Fortis Bengaluru Cunningham",
+      "parent_account_id": "ACC-005",
+      "account_type": "Hospital_Facility",
+      "tier": "Gold",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-08-31",
+      "verified_ship_to_address": "14 Cunningham Rd, Bengaluru, KA 560052",
+      "contract_ref": "INHERIT_PARENT",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-FORTIS-2024"
+    },
+    "parent_account": {
+      "account_id": "ACC-005",
+      "account_name": "Fortis Care Hospitals",
+      "tier": "Gold",
+      "contract_ref": "MSA-FORTIS-2024"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9022",
+      "account_id": "ACC-018",
+      "product_id": "PRD-501",
+      "lot_id": "LOT-NB-5503",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Standard",
+      "quantity": 5,
+      "order_value_usd": 1050.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DAMAGED_IN_TRANSIT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-501",
+      "product_name": "RapidPCR-96 Assay Plates",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 48.0,
+      "unit_price_usd": 210.0,
+      "is_controlled": false,
+      "regulatory_category": "IVD-Ambient",
+      "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5503",
+      "product_id": "PRD-501",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-06-30",
+      "usable_qty": 290,
+      "qa_notes": "Ambient diagnostics."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        15.0,
+        25.0
+      ],
+      "min_recorded_c": 19.5,
+      "max_recorded_c": 24.0,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "credit_request",
+      "reshipment_request"
+    ],
+    "shipment_ids": [
+      "SHP-9022"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "IN-BLR",
+    "amount_usd": 1050,
+    "credit_parts": 1,
+    "quantity": 5,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": true,
+    "question": null,
+    "summary": "The sender reports five crushed RapidPCR-96 boxes on SHP-9022 ($1,050) and asks for either a $1,050 credit memo or a replacement from Bengaluru stock.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "PREVIEW_FOR_APPROVAL",
+    "customer_asked_for": [
+      "credit_request",
+      "reshipment_request"
+    ],
+    "request_in_one_line": "The sender reports five crushed RapidPCR-96 boxes on SHP-9022 ($1,050) and asks for either a $1,050 credit memo or a replacement from Bengaluru stock.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [
+      {
+        "summary": "A credit memo of $1,050.00 on SHP-9022",
+        "approvers": [
+          {
+            "staff_id": "STF-101",
+            "name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "hub": "IN-BLR"
+          }
+        ],
+        "needs": [
+          "Tier1_Support_Agent"
+        ]
+      },
+      {
+        "summary": "A replacement of 5 units of PRD-501 from LOT-NB-5503 (value $1,050.00)",
+        "approvers": [
+          {
+            "staff_id": "STF-101",
+            "name": "Aarav Mehta",
+            "role": "Tier1_Support_Agent",
+            "hub": "IN-BLR"
+          }
+        ],
+        "needs": [
+          "Tier1_Support_Agent"
+        ]
+      }
+    ],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-018",
+        "account_name": "Fortis Bengaluru Cunningham",
+        "parent_account_id": "ACC-005",
+        "account_type": "Hospital_Facility",
+        "tier": "Gold",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-08-31",
+        "verified_ship_to_address": "14 Cunningham Rd, Bengaluru, KA 560052",
+        "contract_ref": "INHERIT_PARENT",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-FORTIS-2024"
+      },
+      "parent_account": {
+        "account_id": "ACC-005",
+        "account_name": "Fortis Care Hospitals",
+        "tier": "Gold",
+        "contract_ref": "MSA-FORTIS-2024"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9022",
+        "account_id": "ACC-018",
+        "product_id": "PRD-501",
+        "lot_id": "LOT-NB-5503",
+        "origin_hub": "IN-BLR",
+        "carrier": "BlueDart-Standard",
+        "quantity": 5,
+        "order_value_usd": 1050.0,
+        "ship_date": "2026-11-28",
+        "shipment_status": "DAMAGED_IN_TRANSIT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-501",
+        "product_name": "RapidPCR-96 Assay Plates",
+        "product_class": "Diagnostics_Ambient",
+        "min_temp_c": 15.0,
+        "max_temp_c": 25.0,
+        "max_cumulative_excursion_hours": 48.0,
+        "unit_price_usd": 210.0,
+        "is_controlled": false,
+        "regulatory_category": "IVD-Ambient",
+        "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5503",
+        "product_id": "PRD-501",
+        "hub": "IN-BLR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2028-06-30",
+        "usable_qty": 290,
+        "qa_notes": "Ambient diagnostics."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          15.0,
+          25.0
+        ],
+        "min_recorded_c": 19.5,
+        "max_recorded_c": 24.0,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+        "text": "1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400)\nFollowing visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**.\n- **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released.\n- Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\n- Do **NOT** process standard `issue_credit_memo` for `LOT-NB-4419`.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      },
+      {
+        "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+        "text": "3. India (CDSCO · Jurisdiction = `IN`)\n- **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking.\n- **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`).",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      }
+    ],
+    "alternatives_note": "The credit and the replacement are alternatives: only one of the two will be approved, not both (SOP-03 v4.0 §3.3).",
+    "answers": []
+  },
+  "reply": "Hello,\n\nThank you for letting us know about the crushed RapidPCR-96 boxes on SHP-9022.\n\nNothing has been approved or issued yet. We have prepared both options, and each is waiting for approval by Aarav Mehta (Tier 1 Support Agent, Bengaluru):\n\n- A credit memo of $1,050.00 on SHP-9022.\n- A replacement of 5 units of PRD-501 from LOT-NB-5503, value $1,050.00.\n\nThese are alternatives. Only one of the two will be approved, not both [SOP-03 v4.0 §3.3]. Our records do not say which one will be chosen or when a decision will be made, and they contain no delivery date or ETA for a replacement.\n\nOur records show the lot is released and the temperature log stayed within the required range. The damage you describe is physical crushing, so please do not use the damaged boxes.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.010438,
+  "tokens": 6889,
+  "model_seconds": 6.12,
+  "total_ms": 6535.8,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1905,
+      "tokens_out": 466,
+      "cost_usd": 0.000267,
+      "seconds": 3.12
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4208,
+      "tokens_out": 310,
+      "cost_usd": 0.010171,
+      "seconds": 3.0
+    }
+  ],
+  "trace_id": "90815e3746a4025c14583d94d4ae1a64",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/90815e3746a4025c14583d94d4ae1a64",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1023",
+        "sender": "stores@fortis-blr.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 25.0
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Damaged ambient PCR carton on SHP-9022 ($1,050)",
+        "body": "Five RapidPCR-96 boxes on SHP-9022 ($1,050) arrived crushed and unusable. Please advise if we can get a $1,050 credit memo or a replacement from Bengaluru stock."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "credit_request",
+          "reshipment_request"
+        ],
+        "shipment_ids": [
+          "SHP-9022"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": "IN-BLR",
+        "amount_usd": 1050,
+        "credit_parts": 1,
+        "quantity": 5,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": true,
+        "question": null,
+        "summary": "The sender reports five crushed RapidPCR-96 boxes on SHP-9022 ($1,050) and asks for either a $1,050 credit memo or a replacement from Bengaluru stock.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 3116.5
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-018",
+        "shipment_ids": [
+          "SHP-9022"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-018",
+          "account_name": "Fortis Bengaluru Cunningham",
+          "parent_account_id": "ACC-005",
+          "account_type": "Hospital_Facility",
+          "tier": "Gold",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-08-31",
+          "verified_ship_to_address": "14 Cunningham Rd, Bengaluru, KA 560052",
+          "contract_ref": "INHERIT_PARENT",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-FORTIS-2024"
+        },
+        "parent_account": {
+          "account_id": "ACC-005",
+          "account_name": "Fortis Care Hospitals",
+          "tier": "Gold",
+          "contract_ref": "MSA-FORTIS-2024"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9022",
+          "account_id": "ACC-018",
+          "product_id": "PRD-501",
+          "lot_id": "LOT-NB-5503",
+          "origin_hub": "IN-BLR",
+          "carrier": "BlueDart-Standard",
+          "quantity": 5,
+          "order_value_usd": 1050.0,
+          "ship_date": "2026-11-28",
+          "shipment_status": "DAMAGED_IN_TRANSIT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-501",
+          "product_name": "RapidPCR-96 Assay Plates",
+          "product_class": "Diagnostics_Ambient",
+          "min_temp_c": 15.0,
+          "max_temp_c": 25.0,
+          "max_cumulative_excursion_hours": 48.0,
+          "unit_price_usd": 210.0,
+          "is_controlled": false,
+          "regulatory_category": "IVD-Ambient",
+          "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5503",
+          "product_id": "PRD-501",
+          "hub": "IN-BLR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2028-06-30",
+          "usable_qty": 290,
+          "qa_notes": "Ambient diagnostics."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            15.0,
+            25.0
+          ],
+          "min_recorded_c": 19.5,
+          "max_recorded_c": 24.0,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 59.1
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Damaged ambient PCR carton on SHP-9022 ($1,050)"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.6
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-018",
+            "onShipment": "SHP-9022"
+          },
+          {
+            "id": "credit",
+            "type": "IssueCreditMemoAction",
+            "onShipment": "SHP-9022",
+            "amountUsd": 1050.0
+          },
+          {
+            "id": "reshipment",
+            "type": "CreateReshipmentAction",
+            "onShipment": "SHP-9022",
+            "ofProduct": "PRD-501",
+            "fromLot": "LOT-NB-5503",
+            "quantity": 5,
+            "shipToAddress": "14 Cunningham Rd, Bengaluru, KA 560052",
+            "valueUsd": 1050.0,
+            "expedite": false
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 310.0,
+        "blocked": false,
+        "rule_ids": [
+          "CR-TIER-T1",
+          "RS-CONFIRM"
+        ],
+        "findings": [
+          {
+            "action": "credit",
+            "severity": "needs_approval",
+            "rule_id": "CR-TIER-T1",
+            "message": "NEEDS APPROVAL: a credit of $1050.0 in total is within Tier-1 authority (up to $2500). A support agent must confirm the preview before it is posted.",
+            "source": "SOP-03 v4.0 §1"
+          },
+          {
+            "action": "reshipment",
+            "severity": "needs_approval",
+            "rule_id": "RS-CONFIRM",
+            "message": "NEEDS APPROVAL: a replacement worth $1050.0. A support agent must confirm the preview before it is dispatched.",
+            "source": "SOP-02 v2.1; pilot rule: every data change needs a named person"
+          }
+        ]
+      },
+      "ms": 312.0
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "CR-TIER-T1",
+          "RS-CONFIRM"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "PREVIEW_FOR_APPROVAL",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [
+          "A credit memo of $1,050.00 on SHP-9022",
+          "A replacement of 5 units of PRD-501 from LOT-NB-5503 (value $1,050.00)"
+        ],
+        "routed_to": []
+      },
+      "ms": 0.9
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Damaged ambient PCR carton on SHP-9022 ($1,050) The sender reports five crushed RapidPCR-96 boxes on SHP-9022 ($1,050) and asks for either a $1,050 credit memo or a replacement from Bengaluru stock. MSA-FORTIS-2024",
+        "jurisdiction": "IN",
+        "topics": [
+          "carrier_claims",
+          "credit",
+          "replacement"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 8.97
+        },
+        {
+          "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+          "pinned": false,
+          "score": 8.34
+        },
+        {
+          "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 7.67
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 3.55
+        }
+      ],
+      "ms": 1.2
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "PREVIEW_FOR_APPROVAL",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for letting us know about the crushed RapidPCR-96 boxes on SHP-9022.\n\nNothing has been approved or issued yet. We have prepared both options, and each is waiting for approval by Aarav Mehta (Tier 1 Support Agent, Bengaluru):\n\n- A credit memo of $1,050.00 on SHP-9022.\n- A replacement of 5 units of PRD-501 from LOT-NB-5503, value $1,050.00.\n\nThese are alternatives. Only one of the two will be approved, not both [SOP-03 v4.0 §3.3]. Our records do not say which one will be chosen or when a decision will be made, and they contain no delivery date or ETA for a replacement.\n\nOur records show the lot is released and the temperature log stayed within the required range. The damage you describe is physical crushing, so please do not use the damaged boxes.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3007.7
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1023",
+    "account_id": "ACC-018",
+    "shipment_id": "SHP-9022",
+    "sender": "stores@fortis-blr.in",
+    "subject": "Damaged ambient PCR carton on SHP-9022 ($1,050)",
+    "body": "Five RapidPCR-96 boxes on SHP-9022 ($1,050) arrived crushed and unusable. Please advise if we can get a $1,050 credit memo or a replacement from Bengaluru stock.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T13:05:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

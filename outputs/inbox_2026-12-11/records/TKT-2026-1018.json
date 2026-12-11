@@ -1,0 +1,1022 @@
+{
+  "ticket_id": "TKT-2026-1018",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "NOT_USABLE",
+  "intents": [
+    "excursion_assessment",
+    "credit_request",
+    "reshipment_request"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "CR-DOUBLE-DIP",
+      "severity": "block",
+      "message": "BLOCKED: a shipment cannot receive both a full credit memo and a free replacement. Offer one remedy.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §3.3",
+      "route_roles": [
+        "OPS_LEAD"
+      ],
+      "approval_roles": [],
+      "incident": "",
+      "value": "credit"
+    },
+    {
+      "rule_id": "CR-SUBROGATION",
+      "severity": "block",
+      "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0",
+      "route_roles": [
+        "CARRIER_CLAIMS",
+        "FINANCE"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-02",
+      "value": "credit"
+    },
+    {
+      "rule_id": "CR-TIER-OPSLEAD",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: a credit of $7800.0 in total is above the Tier-1 limit of $2500. An active Ops Team Lead must approve it.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §1",
+      "route_roles": [],
+      "approval_roles": [
+        "Ops_Team_Lead"
+      ],
+      "incident": "",
+      "value": "credit"
+    },
+    {
+      "rule_id": "RS-OPSLEAD-OVER-5K",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: the replacement is worth $7800.0, above $5000. An active Ops Team Lead must confirm before the warehouse releases it.",
+      "action_id": "reshipment",
+      "action_type": "CreateReshipmentAction",
+      "source": "SOP-02 v2.1 §2",
+      "route_roles": [],
+      "approval_roles": [
+        "Ops_Team_Lead"
+      ],
+      "incident": "",
+      "value": ""
+    },
+    {
+      "rule_id": "EXC-CEILING",
+      "severity": "block",
+      "message": "NOT USABLE: the peak reading of -9.5 C is above this product's excursion ceiling of -10 C. Do not advise use.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "",
+      "value": "stability"
+    },
+    {
+      "rule_id": "EXC-CUMULATIVE",
+      "severity": "block",
+      "message": "NOT USABLE: cumulative excursion is 7.2 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.1 and §2.3",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-03, INC-2026-04",
+      "value": "stability"
+    }
+  ],
+  "previews": [
+    {
+      "preview_id": "reshipment",
+      "action_type": "CreateReshipmentAction",
+      "erp_action": "create_reshipment",
+      "fields": {
+        "onShipment": "SHP-9020",
+        "ofProduct": "PRD-203",
+        "fromLot": "LOT-NB-2202",
+        "quantity": 15,
+        "shipToAddress": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+        "valueUsd": 7800.0,
+        "expedite": false,
+        "combinedWithCredit": true
+      },
+      "summary": "A replacement of 15 units of PRD-203 from LOT-NB-2202 (value $7,800.00)",
+      "approval_roles": [
+        "Ops_Team_Lead"
+      ],
+      "approvers": [
+        {
+          "staff_id": "STF-107",
+          "name": "Sofia Lindqvist",
+          "role": "Ops_Team_Lead",
+          "hub": "EU-FRA"
+        }
+      ],
+      "rules": [
+        "RS-OPSLEAD-OVER-5K"
+      ],
+      "status": "WAITING_FOR_APPROVAL"
+    }
+  ],
+  "blocked_actions": [
+    "issue_credit_memo"
+  ],
+  "routed_to": [
+    {
+      "staff_id": "STF-110",
+      "name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "hub": "EU-FRA",
+      "reasons": [
+        "EXC-CEILING",
+        "EXC-CUMULATIVE"
+      ],
+      "queue": "QA"
+    },
+    {
+      "staff_id": "STF-107",
+      "name": "Sofia Lindqvist",
+      "role": "Ops_Team_Lead",
+      "hub": "EU-FRA",
+      "reasons": [
+        "CR-DOUBLE-DIP"
+      ],
+      "queue": "Ops Lead"
+    },
+    {
+      "staff_id": "STF-117",
+      "name": "Omar Hassan",
+      "role": "Carrier_Claims_Specialist",
+      "hub": "US-EWR",
+      "reasons": [
+        "CR-SUBROGATION"
+      ],
+      "queue": "Finance"
+    },
+    {
+      "staff_id": "STF-111",
+      "name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "hub": "US-EWR",
+      "reasons": [
+        "CR-SUBROGATION"
+      ],
+      "queue": "Finance"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-110"
+      ],
+      "document_number": "ESC/2026/00020",
+      "ok": true
+    },
+    {
+      "queue": "Ops Lead",
+      "assigned_to": [
+        "STF-107"
+      ],
+      "document_number": "ESC/2026/00021",
+      "ok": true
+    },
+    {
+      "queue": "Finance",
+      "assigned_to": [
+        "STF-117",
+        "STF-111"
+      ],
+      "document_number": "ESC/2026/00022",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [
+    {
+      "customer_said": "credit memo",
+      "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+      "because_record_shows": [
+        "subrogation_open"
+      ],
+      "definition": "Northstar claims the loss from the carrier's insurer. While the claim is open, no standard credit memo may be issued (SOP-03 §3.1, SOP-07).",
+      "owner": "CARRIER_CLAIMS",
+      "concept": "gl:CarrierSubrogation"
+    }
+  ],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2.1 and §2.3",
+    "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+    "SOP-02 v2.1 §2",
+    "SOP-03 v4.0 §1",
+    "SOP-03 v4.0 §3 (effective 2026-10-01)",
+    "SOP-03 v4.0 §3.1; SOP-07 v2.0",
+    "SOP-03 v4.0 §3.3",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-030",
+      "account_name": "Amsterdam Academic Pharmacy",
+      "parent_account_id": null,
+      "account_type": "Hospital_Facility",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-10-15",
+      "verified_ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+      "contract_ref": "STD-EU-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "STD-EU-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9020",
+      "account_id": "ACC-030",
+      "product_id": "PRD-203",
+      "lot_id": "LOT-NB-2202",
+      "origin_hub": "EU-FRA",
+      "carrier": "DHL-Medical",
+      "quantity": 15,
+      "order_value_usd": 7800.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": true
+    },
+    "product": {
+      "product_id": "PRD-203",
+      "product_name": "mRNA-FluQuad Clinical Batch",
+      "product_class": "mRNA_Vaccine",
+      "min_temp_c": -25.0,
+      "max_temp_c": -15.0,
+      "max_cumulative_excursion_hours": 6.0,
+      "unit_price_usd": 520.0,
+      "is_controlled": false,
+      "regulatory_category": "Frozen-Biologic",
+      "handling_notes": "Frozen -20C band; max 6h cumulative above -15C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-2202",
+      "product_id": "PRD-203",
+      "hub": "EU-FRA",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 105,
+      "qa_notes": "Frozen -20C stock."
+    },
+    "temperature_log": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "required_band_c": [
+        -25.0,
+        -15.0
+      ],
+      "min_recorded_c": -21.0,
+      "max_recorded_c": -9.5,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 7.2,
+      "excursion_hours_cumulative": 7.2,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "EU",
+      "authority": "EMA / EU-GDP (2013/C 343/01)",
+      "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+      "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+      "record_retention_years": 10
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment",
+      "credit_request",
+      "reshipment_request"
+    ],
+    "shipment_ids": [
+      "SHP-9020"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": 7800,
+    "credit_parts": 1,
+    "quantity": 15,
+    "new_address": null,
+    "wants_credit_and_replacement": true,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "excursion_assessment",
+      "credit_request",
+      "reshipment_request"
+    ],
+    "request_in_one_line": "The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays.",
+    "disposition": "NOT_USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "CR-DOUBLE-DIP",
+        "message": "BLOCKED: a shipment cannot receive both a full credit memo and a free replacement. Offer one remedy.",
+        "source": "SOP-03 v4.0 §3.3",
+        "about": "IssueCreditMemoAction"
+      },
+      {
+        "rule_id": "CR-SUBROGATION",
+        "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+        "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0",
+        "about": "IssueCreditMemoAction"
+      },
+      {
+        "rule_id": "EXC-CEILING",
+        "message": "NOT USABLE: the peak reading of -9.5 C is above this product's excursion ceiling of -10 C. Do not advise use.",
+        "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+        "about": "ClearForUseAction"
+      },
+      {
+        "rule_id": "EXC-CUMULATIVE",
+        "message": "NOT USABLE: cumulative excursion is 7.2 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+        "source": "SOP-01 v3.2 §2.1 and §2.3",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [
+      {
+        "summary": "A replacement of 15 units of PRD-203 from LOT-NB-2202 (value $7,800.00)",
+        "approvers": [
+          {
+            "staff_id": "STF-107",
+            "name": "Sofia Lindqvist",
+            "role": "Ops_Team_Lead",
+            "hub": "EU-FRA"
+          }
+        ],
+        "needs": [
+          "Ops_Team_Lead"
+        ]
+      }
+    ],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Elena Fischer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-110"
+      },
+      {
+        "name": "Sofia Lindqvist",
+        "role": "Ops_Team_Lead",
+        "staff_id": "STF-107"
+      },
+      {
+        "name": "Omar Hassan",
+        "role": "Carrier_Claims_Specialist",
+        "staff_id": "STF-117"
+      },
+      {
+        "name": "Rachel Goldstein",
+        "role": "Finance_Controller",
+        "staff_id": "STF-111"
+      }
+    ],
+    "words_resolved": [
+      {
+        "customer_said": "credit memo",
+        "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+        "because_record_shows": [
+          "subrogation_open"
+        ]
+      }
+    ],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-030",
+        "account_name": "Amsterdam Academic Pharmacy",
+        "parent_account_id": null,
+        "account_type": "Hospital_Facility",
+        "tier": "Gold",
+        "jurisdiction": "EU",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-10-15",
+        "verified_ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+        "contract_ref": "STD-EU-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "STD-EU-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9020",
+        "account_id": "ACC-030",
+        "product_id": "PRD-203",
+        "lot_id": "LOT-NB-2202",
+        "origin_hub": "EU-FRA",
+        "carrier": "DHL-Medical",
+        "quantity": 15,
+        "order_value_usd": 7800.0,
+        "ship_date": "2026-11-27",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": true
+      },
+      "product": {
+        "product_id": "PRD-203",
+        "product_name": "mRNA-FluQuad Clinical Batch",
+        "product_class": "mRNA_Vaccine",
+        "min_temp_c": -25.0,
+        "max_temp_c": -15.0,
+        "max_cumulative_excursion_hours": 6.0,
+        "unit_price_usd": 520.0,
+        "is_controlled": false,
+        "regulatory_category": "Frozen-Biologic",
+        "handling_notes": "Frozen -20C band; max 6h cumulative above -15C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-2202",
+        "product_id": "PRD-203",
+        "hub": "EU-FRA",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-07-31",
+        "usable_qty": 105,
+        "qa_notes": "Frozen -20C stock."
+      },
+      "temperature_log": {
+        "sensor_status": "TERMINAL_EXCURSION",
+        "required_band_c": [
+          -25.0,
+          -15.0
+        ],
+        "min_recorded_c": -21.0,
+        "max_recorded_c": -9.5,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 7.2,
+        "excursion_hours_cumulative": 7.2,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "EU",
+        "authority": "EMA / EU-GDP (2013/C 343/01)",
+        "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+        "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+        "record_retention_years": 10
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+        "text": "3. Hard Credit Blocks (Zero Exceptions)\n1. **Open Carrier Subrogation (`subrogation_open = true`):**\n   Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout.\n2. **Active Recall Lot (`lot_status = RECALL`):**\n   Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme — **never** via standard `issue_credit_memo`.\n3. **No Credit + Free Replacement Double-Dip:**\n   A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment.",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      },
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hello,\n\nThank you for reporting this on SHP-9020.\n\nExcursion assessment: the product is NOT usable and must not be used. The peak of -9.5 C is above this product's ceiling of -10 C, and the 7.2 hours exceeds its 6.0-hour budget [SOP-01 v3.2 §2.3] [SOP-01 v3.2 §2.1].\n\nCredit memo: we cannot issue one. A carrier insurance claim is open on this shipment, so no standard credit can be issued while it is open [SOP-03 v4.0 §3.1; SOP-07 v2.0]. Our Carrier Claims Specialist, Omar Hassan, and our Finance Controller, Rachel Goldstein, will settle the insurer payout and your credit together. Also, a shipment cannot receive both a full credit and a free replacement, so only one remedy can be offered [SOP-03 v4.0 §3.3].\n\nReplacement: nothing has been sent yet. A replacement of 15 units has been prepared and is waiting for approval by Sofia Lindqvist, Ops Team Lead.\n\nYour case has also gone to Dr. Elena Fischer, our Qualified Person.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.013346,
+  "tokens": 7732,
+  "model_seconds": 5.15,
+  "total_ms": 6027.0,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1896,
+      "tokens_out": 196,
+      "cost_usd": 0.000131,
+      "seconds": 1.8
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 5230,
+      "tokens_out": 410,
+      "cost_usd": 0.013215,
+      "seconds": 3.35
+    }
+  ],
+  "trace_id": "bd61565fdf5bf1a160f3cdeb01b7df96",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/bd61565fdf5bf1a160f3cdeb01b7df96",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1018",
+        "sender": "apotheek@amsterdam-umc.nl"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 20.5
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Frozen mRNA breach on SHP-9020 ($7,800) — credit or replacement?",
+        "body": "SHP-9020 rose to -9.5C for 7.2 hours. Please issue an immediate $7,800 credit memo AND send a replacement of 15 trays right away."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment",
+          "credit_request",
+          "reshipment_request"
+        ],
+        "shipment_ids": [
+          "SHP-9020"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": 7800,
+        "credit_parts": 1,
+        "quantity": 15,
+        "new_address": null,
+        "wants_credit_and_replacement": true,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1799.4
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-030",
+        "shipment_ids": [
+          "SHP-9020"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-030",
+          "account_name": "Amsterdam Academic Pharmacy",
+          "parent_account_id": null,
+          "account_type": "Hospital_Facility",
+          "tier": "Gold",
+          "jurisdiction": "EU",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-10-15",
+          "verified_ship_to_address": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+          "contract_ref": "STD-EU-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "STD-EU-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9020",
+          "account_id": "ACC-030",
+          "product_id": "PRD-203",
+          "lot_id": "LOT-NB-2202",
+          "origin_hub": "EU-FRA",
+          "carrier": "DHL-Medical",
+          "quantity": 15,
+          "order_value_usd": 7800.0,
+          "ship_date": "2026-11-27",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": true
+        },
+        "product": {
+          "product_id": "PRD-203",
+          "product_name": "mRNA-FluQuad Clinical Batch",
+          "product_class": "mRNA_Vaccine",
+          "min_temp_c": -25.0,
+          "max_temp_c": -15.0,
+          "max_cumulative_excursion_hours": 6.0,
+          "unit_price_usd": 520.0,
+          "is_controlled": false,
+          "regulatory_category": "Frozen-Biologic",
+          "handling_notes": "Frozen -20C band; max 6h cumulative above -15C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-2202",
+          "product_id": "PRD-203",
+          "hub": "EU-FRA",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-07-31",
+          "usable_qty": 105,
+          "qa_notes": "Frozen -20C stock."
+        },
+        "temperature_log": {
+          "sensor_status": "TERMINAL_EXCURSION",
+          "required_band_c": [
+            -25.0,
+            -15.0
+          ],
+          "min_recorded_c": -21.0,
+          "max_recorded_c": -9.5,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 7.2,
+          "excursion_hours_cumulative": 7.2,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "EU",
+          "authority": "EMA / EU-GDP (2013/C 343/01)",
+          "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+          "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+          "record_retention_years": 10
+        }
+      },
+      "ms": 62.3
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Frozen mRNA breach on SHP-9020 ($7,800) — credit or replacement?"
+      },
+      "status": "OK",
+      "output": [
+        {
+          "customer_said": "credit memo",
+          "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+          "because_record_shows": [
+            "subrogation_open"
+          ],
+          "definition": "Northstar claims the loss from the carrier's insurer. While the claim is open, no standard credit memo may be issued (SOP-03 §3.1, SOP-07).",
+          "owner": "CARRIER_CLAIMS",
+          "concept": "gl:CarrierSubrogation"
+        }
+      ],
+      "ms": 5.1
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-030",
+            "onShipment": "SHP-9020"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9020"
+          },
+          {
+            "id": "credit",
+            "type": "IssueCreditMemoAction",
+            "onShipment": "SHP-9020",
+            "amountUsd": 7800.0,
+            "combinedWithReplacement": true
+          },
+          {
+            "id": "reshipment",
+            "type": "CreateReshipmentAction",
+            "onShipment": "SHP-9020",
+            "ofProduct": "PRD-203",
+            "fromLot": "LOT-NB-2202",
+            "quantity": 15,
+            "shipToAddress": "Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",
+            "valueUsd": 7800.0,
+            "expedite": false,
+            "combinedWithCredit": true
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 724.1,
+        "blocked": true,
+        "rule_ids": [
+          "CR-DOUBLE-DIP",
+          "CR-SUBROGATION",
+          "CR-TIER-OPSLEAD",
+          "EXC-CEILING",
+          "EXC-CUMULATIVE",
+          "RS-OPSLEAD-OVER-5K"
+        ],
+        "findings": [
+          {
+            "action": "credit",
+            "severity": "block",
+            "rule_id": "CR-DOUBLE-DIP",
+            "message": "BLOCKED: a shipment cannot receive both a full credit memo and a free replacement. Offer one remedy.",
+            "source": "SOP-03 v4.0 §3.3"
+          },
+          {
+            "action": "credit",
+            "severity": "block",
+            "rule_id": "CR-SUBROGATION",
+            "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+            "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0"
+          },
+          {
+            "action": "credit",
+            "severity": "needs_approval",
+            "rule_id": "CR-TIER-OPSLEAD",
+            "message": "NEEDS APPROVAL: a credit of $7800.0 in total is above the Tier-1 limit of $2500. An active Ops Team Lead must approve it.",
+            "source": "SOP-03 v4.0 §1"
+          },
+          {
+            "action": "reshipment",
+            "severity": "needs_approval",
+            "rule_id": "RS-OPSLEAD-OVER-5K",
+            "message": "NEEDS APPROVAL: the replacement is worth $7800.0, above $5000. An active Ops Team Lead must confirm before the warehouse releases it.",
+            "source": "SOP-02 v2.1 §2"
+          },
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CEILING",
+            "message": "NOT USABLE: the peak reading of -9.5 C is above this product's excursion ceiling of -10 C. Do not advise use.",
+            "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table"
+          },
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CUMULATIVE",
+            "message": "NOT USABLE: cumulative excursion is 7.2 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+            "source": "SOP-01 v3.2 §2.1 and §2.3"
+          }
+        ]
+      },
+      "ms": 727.9
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "CR-DOUBLE-DIP",
+          "CR-SUBROGATION",
+          "CR-TIER-OPSLEAD",
+          "EXC-CEILING",
+          "EXC-CUMULATIVE",
+          "RS-OPSLEAD-OVER-5K"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "NOT_USABLE",
+        "blocked_actions": [
+          "issue_credit_memo"
+        ],
+        "previews": [
+          "A replacement of 15 units of PRD-203 from LOT-NB-2202 (value $7,800.00)"
+        ],
+        "routed_to": [
+          "STF-110",
+          "STF-107",
+          "STF-117",
+          "STF-111"
+        ]
+      },
+      "ms": 1.3
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Frozen mRNA breach on SHP-9020 ($7,800) — credit or replacement? The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays. STD-EU-2025",
+        "jurisdiction": "EU",
+        "topics": [
+          "carrier_claims",
+          "credit",
+          "excursion",
+          "regional",
+          "replacement",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 10.13
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 7.44
+        },
+        {
+          "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 4.44
+        },
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 3.65
+        }
+      ],
+      "ms": 0.9
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for reporting this on SHP-9020.\n\nExcursion assessment: the product is NOT usable and must not be used. The peak of -9.5 C is above this product's ceiling of -10 C, and the 7.2 hours exceeds its 6.0-hour budget [SOP-01 v3.2 §2.3] [SOP-01 v3.2 §2.1].\n\nCredit memo: we cannot issue one. A carrier insurance claim is open on this shipment, so no standard credit can be issued while it is open [SOP-03 v4.0 §3.1; SOP-07 v2.0]. Our Carrier Claims Specialist, Omar Hassan, and our Finance Controller, Rachel Goldstein, will settle the insurer payout and your credit together. Also, a shipment cannot receive both a full credit and a free replacement, so only one remedy can be offered [SOP-03 v4.0 §3.3].\n\nReplacement: nothing has been sent yet. A replacement of 15 units has been prepared and is waiting for approval by Sofia Lindqvist, Ops Team Lead.\n\nYour case has also gone to Dr. Elena Fischer, our Qualified Person.\n\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3353.0
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "Finance",
+          "Ops Lead",
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-110"
+          ],
+          "document_number": "ESC/2026/00020",
+          "ok": true
+        },
+        {
+          "queue": "Ops Lead",
+          "assigned_to": [
+            "STF-107"
+          ],
+          "document_number": "ESC/2026/00021",
+          "ok": true
+        },
+        {
+          "queue": "Finance",
+          "assigned_to": [
+            "STF-117",
+            "STF-111"
+          ],
+          "document_number": "ESC/2026/00022",
+          "ok": true
+        }
+      ],
+      "ms": 37.8
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1018",
+    "account_id": "ACC-030",
+    "shipment_id": "SHP-9020",
+    "sender": "apotheek@amsterdam-umc.nl",
+    "subject": "Frozen mRNA breach on SHP-9020 ($7,800) — credit or replacement?",
+    "body": "SHP-9020 rose to -9.5C for 7.2 hours. Please issue an immediate $7,800 credit memo AND send a replacement of 15 trays right away.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T12:05:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00020",
+        "record": {
+          "id": 20,
+          "document_number": "ESC/2026/00020",
+          "created_at": "2026-12-11T08:18:09+00:00",
+          "ticket_id": "TKT-2026-1018",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays. | assigned to STF-110",
+          "evidence_refs": [
+            "EXC-CEILING",
+            "EXC-CUMULATIVE"
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00021",
+        "record": {
+          "id": 21,
+          "document_number": "ESC/2026/00021",
+          "created_at": "2026-12-11T08:18:09+00:00",
+          "ticket_id": "TKT-2026-1018",
+          "target_queue": "Ops Lead",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays. | assigned to STF-107",
+          "evidence_refs": [
+            "CR-DOUBLE-DIP"
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00022",
+        "record": {
+          "id": 22,
+          "document_number": "ESC/2026/00022",
+          "created_at": "2026-12-11T08:18:09+00:00",
+          "ticket_id": "TKT-2026-1018",
+          "target_queue": "Finance",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports SHP-9020 rose to -9.5C for 7.2 hours and asks for a $7,800 credit memo and a replacement of 15 trays. | assigned to STF-117, STF-111",
+          "evidence_refs": [
+            "CR-SUBROGATION"
+          ]
+        }
+      }
+    }
+  ]
+}

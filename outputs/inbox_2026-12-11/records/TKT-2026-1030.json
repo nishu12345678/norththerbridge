@@ -1,0 +1,448 @@
+{
+  "ticket_id": "TKT-2026-1030",
+  "outcome": "ANSWER",
+  "disposition": null,
+  "intents": [
+    "stock_lookup"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "MEMO-2026-08 §1 (dated 2026-11-27)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-006",
+      "account_name": "Rhein-Main Pharma Group",
+      "parent_account_id": null,
+      "account_type": "Distributor",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-05-20",
+      "verified_ship_to_address": "Mainzer Landstr 199, 60326 Frankfurt, Germany",
+      "contract_ref": "MSA-RHEIN-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-RHEIN-2025"
+    },
+    "products_mentioned": [
+      {
+        "product_id": "PRD-101",
+        "product_name": "OncoMab-400 (Monoclonal Antibody)",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 12.0,
+        "is_controlled": false,
+        "handling_notes": "No freeze; below 0C is immediate terminal breach."
+      }
+    ],
+    "stock": {
+      "product_id": "PRD-101",
+      "hub": "EU-FRA",
+      "released_usable_units": 64,
+      "released_lots": [
+        {
+          "lot_id": "LOT-NB-4422",
+          "hub": "EU-FRA",
+          "usable_qty": 64,
+          "expiry_date": "2027-09-30"
+        }
+      ],
+      "not_available_lots": [],
+      "rule": "Only RELEASED, unexpired lots count as stock. Quarantined, recalled or expired units cannot be promised (SOP-05 v3.0 §1)."
+    }
+  },
+  "form": {
+    "intents": [
+      "stock_lookup"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [
+      "PRD-101"
+    ],
+    "hub": "EU-FRA",
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks how many released, usable units of OncoMab-400 (PRD-101) are currently available at the EU-FRA hub.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "stock_lookup"
+    ],
+    "request_in_one_line": "The sender asks how many released, usable units of OncoMab-400 (PRD-101) are currently available at the EU-FRA hub.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-006",
+        "account_name": "Rhein-Main Pharma Group",
+        "parent_account_id": null,
+        "account_type": "Distributor",
+        "tier": "Gold",
+        "jurisdiction": "EU",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-05-20",
+        "verified_ship_to_address": "Mainzer Landstr 199, 60326 Frankfurt, Germany",
+        "contract_ref": "MSA-RHEIN-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-RHEIN-2025"
+      },
+      "products_mentioned": [
+        {
+          "product_id": "PRD-101",
+          "product_name": "OncoMab-400 (Monoclonal Antibody)",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 12.0,
+          "is_controlled": false,
+          "handling_notes": "No freeze; below 0C is immediate terminal breach."
+        }
+      ],
+      "stock": {
+        "product_id": "PRD-101",
+        "hub": "EU-FRA",
+        "released_usable_units": 64,
+        "released_lots": [
+          {
+            "lot_id": "LOT-NB-4422",
+            "hub": "EU-FRA",
+            "usable_qty": 64,
+            "expiry_date": "2027-09-30"
+          }
+        ],
+        "not_available_lots": [],
+        "rule": "Only RELEASED, unexpired lots count as stock. Quarantined, recalled or expired units cannot be promised (SOP-05 v3.0 §1)."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+        "text": "1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400)\nFollowing visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**.\n- **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released.\n- Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\n- Do **NOT** process standard `issue_credit_memo` for `LOT-NB-4419`.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      }
+    ],
+    "answers": [
+      "Released, usable units of PRD-101 at EU-FRA: 64.",
+      "OncoMab-400 (Monoclonal Antibody) (PRD-101): store at 2.0 to 8.0 C; maximum cumulative excursion 12.0 hours."
+    ]
+  },
+  "reply": "Dear Customer,\n\nThank you for your enquiry. As of 1 December 2026, there are 64 released, usable units of OncoMab-400 (PRD-101) available at the EU-FRA hub. These units come from lot LOT-NB-4422, which expires on 30 September 2027.\n\nStock figures are counted only from released, unexpired lots. Quarantined, recalled or expired units are not counted as available [SOP-05 v3.0 §1].\n\nPlease note that this is a stock count only. We cannot confirm a shipment or delivery date from this information, and no units have been reserved or allocated to your account.\n\nKind regards,\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000546,
+  "tokens": 6130,
+  "model_seconds": 3.15,
+  "total_ms": 3341.7,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1861,
+      "tokens_out": 175,
+      "cost_usd": 0.000117,
+      "seconds": 1.4
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 3876,
+      "tokens_out": 218,
+      "cost_usd": 0.000429,
+      "seconds": 1.75
+    }
+  ],
+  "trace_id": "9c3df98d98f4f776ae85905c54560422",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/9c3df98d98f4f776ae85905c54560422",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1030",
+        "sender": "inventory@rheinmain-pharma.de"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 9.9
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Stock check for OncoMab-400 at Frankfurt hub",
+        "body": "How many released, usable units of OncoMab-400 (PRD-101) are currently available at EU-FRA?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "stock_lookup"
+        ],
+        "shipment_ids": [],
+        "lot_ids": [],
+        "product_ids": [
+          "PRD-101"
+        ],
+        "hub": "EU-FRA",
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks how many released, usable units of OncoMab-400 (PRD-101) are currently available at the EU-FRA hub.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1399.3
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-006",
+        "shipment_ids": [],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-006",
+          "account_name": "Rhein-Main Pharma Group",
+          "parent_account_id": null,
+          "account_type": "Distributor",
+          "tier": "Gold",
+          "jurisdiction": "EU",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-05-20",
+          "verified_ship_to_address": "Mainzer Landstr 199, 60326 Frankfurt, Germany",
+          "contract_ref": "MSA-RHEIN-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-RHEIN-2025"
+        },
+        "products_mentioned": [
+          {
+            "product_id": "PRD-101",
+            "product_name": "OncoMab-400 (Monoclonal Antibody)",
+            "product_class": "Biologic",
+            "min_temp_c": 2.0,
+            "max_temp_c": 8.0,
+            "max_cumulative_excursion_hours": 12.0,
+            "is_controlled": false,
+            "handling_notes": "No freeze; below 0C is immediate terminal breach."
+          }
+        ],
+        "stock": {
+          "product_id": "PRD-101",
+          "hub": "EU-FRA",
+          "released_usable_units": 64,
+          "released_lots": [
+            {
+              "lot_id": "LOT-NB-4422",
+              "hub": "EU-FRA",
+              "usable_qty": 64,
+              "expiry_date": "2027-09-30"
+            }
+          ],
+          "not_available_lots": [],
+          "rule": "Only RELEASED, unexpired lots count as stock. Quarantined, recalled or expired units cannot be promised (SOP-05 v3.0 §1)."
+        }
+      },
+      "ms": 19.0
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Stock check for OncoMab-400 at Frankfurt hub"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.1
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-006"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 159.8,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 160.3
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.4
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Stock check for OncoMab-400 at Frankfurt hub The sender asks how many released, usable units of OncoMab-400 (PRD-101) are currently available at the EU-FRA hub. MSA-RHEIN-2025",
+        "jurisdiction": "EU",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+          "pinned": true,
+          "score": 24.2
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 8.4
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 3.29
+        },
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 3.21
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Customer,\n\nThank you for your enquiry. As of 1 December 2026, there are 64 released, usable units of OncoMab-400 (PRD-101) available at the EU-FRA hub. These units come from lot LOT-NB-4422, which expires on 30 September 2027.\n\nStock figures are counted only from released, unexpired lots. Quarantined, recalled or expired units are not counted as available [SOP-05 v3.0 §1].\n\nPlease note that this is a stock count only. We cannot confirm a shipment or delivery date from this information, and no units have been reserved or allocated to your account.\n\nKind regards,\n\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1749.4
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1030",
+    "account_id": "ACC-006",
+    "shipment_id": "",
+    "sender": "inventory@rheinmain-pharma.de",
+    "subject": "Stock check for OncoMab-400 at Frankfurt hub",
+    "body": "How many released, usable units of OncoMab-400 (PRD-101) are currently available at EU-FRA?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T14:35:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

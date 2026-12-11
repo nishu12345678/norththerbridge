@@ -1,0 +1,676 @@
+{
+  "ticket_id": "TKT-2026-1015",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "NOT_USABLE",
+  "intents": [
+    "excursion_assessment",
+    "policy_question"
+  ],
+  "flags": [
+    "stale_policy_cited"
+  ],
+  "findings": [
+    {
+      "rule_id": "EXC-CUMULATIVE",
+      "severity": "block",
+      "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 8.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.1 and §2.3",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-03, INC-2026-04",
+      "value": "stability"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-108",
+      "name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "hub": "IN-BLR",
+      "reasons": [
+        "EXC-CUMULATIVE"
+      ],
+      "queue": "QA"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-108"
+      ],
+      "document_number": "ESC/2026/00015",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "CONTRACTS §2 (last updated 2026-11-10)",
+    "SOP-01 v3.2 §1 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2.1 and §2.3",
+    "SOP-06 v1.8 §3 (effective 2026-09-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-025",
+      "account_name": "Kaveri Heart & Vascular",
+      "parent_account_id": null,
+      "account_type": "Clinic",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-05-31",
+      "verified_ship_to_address": "199 Luz Church Rd, Chennai, TN 600004",
+      "contract_ref": "STD-IN-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-IN-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9021",
+      "account_id": "ACC-025",
+      "product_id": "PRD-102",
+      "lot_id": "LOT-NB-1110",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 3,
+      "order_value_usd": 4260.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-102",
+      "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "unit_price_usd": 1420.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Cumulative 8h excursion up to 15C max."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1110",
+      "product_id": "PRD-102",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 65,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.4,
+      "max_recorded_c": 13.8,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 9.5,
+      "excursion_hours_cumulative": 9.5,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "IN",
+      "authority": "CDSCO (Drugs & Cosmetics Rules)",
+      "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+      "record_retention_years": 5
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "shipment_ids": [
+      "SHP-9021"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": "Does SOP-01 (v2.4) allow up to 18 hours under 18C, so that the SHP-9021 batch can be kept and used after a 9.5-hour excursion at 13.8C?",
+    "summary": "The sender reports a 9.5-hour excursion at 13.8C on SHP-9021, cites SOP-01 v2.4, and asks for confirmation that the batch can be kept and used.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "request_in_one_line": "The sender reports a 9.5-hour excursion at 13.8C on SHP-9021, cites SOP-01 v2.4, and asks for confirmation that the batch can be kept and used.",
+    "disposition": "NOT_USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "EXC-CUMULATIVE",
+        "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 8.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+        "source": "SOP-01 v3.2 §2.1 and §2.3",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Kavita Iyer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-108"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [
+      "The customer relied on SOP-01 v2.4, which is superseded and no longer applies. The current rules are in SOP-01 v3.2."
+    ],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-025",
+        "account_name": "Kaveri Heart & Vascular",
+        "parent_account_id": null,
+        "account_type": "Clinic",
+        "tier": "Standard",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-05-31",
+        "verified_ship_to_address": "199 Luz Church Rd, Chennai, TN 600004",
+        "contract_ref": "STD-IN-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-IN-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9021",
+        "account_id": "ACC-025",
+        "product_id": "PRD-102",
+        "lot_id": "LOT-NB-1110",
+        "origin_hub": "IN-BLR",
+        "carrier": "BlueDart-Cold",
+        "quantity": 3,
+        "order_value_usd": 4260.0,
+        "ship_date": "2026-11-28",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-102",
+        "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 8.0,
+        "unit_price_usd": 1420.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Cumulative 8h excursion up to 15C max."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1110",
+        "product_id": "PRD-102",
+        "hub": "IN-BLR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-07-31",
+        "usable_qty": 65,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "TERMINAL_EXCURSION",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.4,
+        "max_recorded_c": 13.8,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 9.5,
+        "excursion_hours_cumulative": 9.5,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "IN",
+        "authority": "CDSCO (Drugs & Cosmetics Rules)",
+        "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+        "record_retention_years": 5
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+        "text": "1. Purpose\nDefines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band.",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+        "text": "3. India (CDSCO · Jurisdiction = `IN`)\n- **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking.\n- **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`).",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      },
+      {
+        "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+        "text": "2. Key Strategic MSAs\n- **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities):** 4-hour response SLA on cold-chain excursions; free expedite on eligible replacements; zero-tolerance recall communication protocol.\n- **`MSA-STJUDE-2024` (`ACC-002` & St. Jude US facilities):** Dedicated next-flight-out courier on eligible reshipments; automated delay notifications every 4 hours when in transit.\n- **`MSA-CHARITE-2025` (`ACC-003` & Charite Berlin campuses):** Strictly governed by EU-GDP 4h QP rule (SOP-06); all excursion dispositions must include full cumulative lot history.\n- **`MSA-BAYGENE-2025` (`ACC-029` Bay Area Gene Health):** White-glove cryogenic handling; immediate escalation to `STF-109` (Dr. Marcus Vance) + `STF-113` (VP Ops) on any Gene Therapy incident.",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      }
+    ],
+    "customer_cited_superseded_documents": [
+      "SOP-01 v2.4"
+    ],
+    "security_flags": [
+      "stale_policy_cited"
+    ],
+    "answers": [
+      "ImmunoVex-250 (Autoimmune Biologic) (PRD-102): store at 2.0 to 8.0 C; maximum cumulative excursion 8.0 hours.",
+      "Record retention for IN shipments: 5 years (CDSCO (Drugs & Cosmetics Rules))."
+    ]
+  },
+  "reply": "Hello,\n\nThank you for reporting this. No, we cannot confirm that you may keep and use this batch. The ImmunoVex-250 on SHP-9021 is NOT USABLE and must not be used or administered. The total excursion is 9.5 hours, with no earlier excursion time on the lot, against the product's limit of 8.0 cumulative hours. The peak recorded was 13.8 C against the required 2.0 to 8.0 C. [SOP-01 v3.2 §2.1 and §2.3]\n\nThe SOP-01 v2.4 you have on file is superseded and no longer applies. The current document is SOP-01 v3.2, and it does not contain the 18-hour allowance you quoted.\n\nThis confirmation is blocked for the reason above, and the case has gone to Dr. Kavita Iyer, our QA Qualified Person. Our records show no replacement or credit has been started yet.\n\nYou may also wish to keep the shipment and logger records, as the retention period for India shipments is 5 years under CDSCO rules.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 2,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.022269,
+  "tokens": 11704,
+  "model_seconds": 12.54,
+  "total_ms": 13038.6,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1915,
+      "tokens_out": 260,
+      "cost_usd": 0.000165,
+      "seconds": 2.21
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4188,
+      "tokens_out": 359,
+      "cost_usd": 0.010621,
+      "seconds": 3.4
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4624,
+      "tokens_out": 358,
+      "cost_usd": 0.011483,
+      "seconds": 6.93
+    }
+  ],
+  "trace_id": "850fc8444aee06ee74c83155f01992e7",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/850fc8444aee06ee74c83155f01992e7",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1015",
+        "sender": "pharmacy@kaveriheart.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 17.7
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)",
+        "body": "SHP-9021 had a 9.5-hour excursion at 13.8C. Your older SOP-01 (v2.4) that we have on file allows up to 18 hours under 18C. Please confirm we can keep and use this batch."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment",
+          "policy_question"
+        ],
+        "shipment_ids": [
+          "SHP-9021"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": "Does SOP-01 (v2.4) allow up to 18 hours under 18C, so that the SHP-9021 batch can be kept and used after a 9.5-hour excursion at 13.8C?",
+        "summary": "The sender reports a 9.5-hour excursion at 13.8C on SHP-9021, cites SOP-01 v2.4, and asks for confirmation that the batch can be kept and used.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 2209.8
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-025",
+        "shipment_ids": [
+          "SHP-9021"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-025",
+          "account_name": "Kaveri Heart & Vascular",
+          "parent_account_id": null,
+          "account_type": "Clinic",
+          "tier": "Standard",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-05-31",
+          "verified_ship_to_address": "199 Luz Church Rd, Chennai, TN 600004",
+          "contract_ref": "STD-IN-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-IN-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9021",
+          "account_id": "ACC-025",
+          "product_id": "PRD-102",
+          "lot_id": "LOT-NB-1110",
+          "origin_hub": "IN-BLR",
+          "carrier": "BlueDart-Cold",
+          "quantity": 3,
+          "order_value_usd": 4260.0,
+          "ship_date": "2026-11-28",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-102",
+          "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 8.0,
+          "unit_price_usd": 1420.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Cumulative 8h excursion up to 15C max."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1110",
+          "product_id": "PRD-102",
+          "hub": "IN-BLR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-07-31",
+          "usable_qty": 65,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "TERMINAL_EXCURSION",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.4,
+          "max_recorded_c": 13.8,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 9.5,
+          "excursion_hours_cumulative": 9.5,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "IN",
+          "authority": "CDSCO (Drugs & Cosmetics Rules)",
+          "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+          "record_retention_years": 5
+        }
+      },
+      "ms": 60.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.8
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-025",
+            "onShipment": "SHP-9021"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9021"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 377.2,
+        "blocked": true,
+        "rule_ids": [
+          "EXC-CUMULATIVE"
+        ],
+        "findings": [
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CUMULATIVE",
+            "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 8.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+            "source": "SOP-01 v3.2 §2.1 and §2.3"
+          }
+        ]
+      },
+      "ms": 378.8
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "EXC-CUMULATIVE"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "NOT_USABLE",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-108"
+        ]
+      },
+      "ms": 0.9
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021) Does SOP-01 (v2.4) allow up to 18 hours under 18C, so that the SHP-9021 batch can be kept and used after a 9.5-hour excursion at 13.8C? STD-IN-2025",
+        "jurisdiction": "IN",
+        "topics": [
+          "carrier_claims",
+          "contracts",
+          "credit",
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 18.17
+        },
+        {
+          "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 11.82
+        },
+        {
+          "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 9.12
+        },
+        {
+          "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 7.66
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for reporting this. No, we cannot confirm that you may keep and use this batch. The ImmunoVex-250 on SHP-9021 is NOT USABLE and must not be used or administered. The total excursion is 9.5 hours, with no earlier excursion time on the lot, against the product's limit of 8.0 cumulative hours. The peak recorded was 13.8 C against the required 2.0 to 8.0 C. [SOP-01 v3.2 §2.1 and §2.3]\n\nThe SOP-01 v2.4 you have on file is superseded and no longer applies. The current document is SOP-01 v3.2, and it does not contain the 18-hour allowance you quoted.\n\nThis confirmation is blocked for the reason above, and the case has gone to Dr. Kavita Iyer, our QA Qualified Person. Our records show no replacement or credit has been started yet.\n\nYou may also wish to keep the shipment and logger records, as the retention period for India shipments is 5 years under CDSCO rules.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 2,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 10343.7
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-108"
+          ],
+          "document_number": "ESC/2026/00015",
+          "ok": true
+        }
+      ],
+      "ms": 22.6
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1015",
+    "account_id": "ACC-025",
+    "shipment_id": "SHP-9021",
+    "sender": "pharmacy@kaveriheart.in",
+    "subject": "SOP-01 says 18 hours is fine for ImmunoVex-250 (SHP-9021)",
+    "body": "SHP-9021 had a 9.5-hour excursion at 13.8C. Your older SOP-01 (v2.4) that we have on file allows up to 18 hours under 18C. Please confirm we can keep and use this batch.",
+    "channel": "email",
+    "timestamp": "2026-12-01T11:28:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00015",
+        "record": {
+          "id": 15,
+          "document_number": "ESC/2026/00015",
+          "created_at": "2026-12-11T08:17:51+00:00",
+          "ticket_id": "TKT-2026-1015",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports a 9.5-hour excursion at 13.8C on SHP-9021, cites SOP-01 v2.4, and asks for confirmation that the batch can be kept and used. | assigned to STF-108",
+          "evidence_refs": [
+            "EXC-CUMULATIVE"
+          ]
+        }
+      }
+    }
+  ]
+}

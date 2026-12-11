@@ -1,0 +1,851 @@
+{
+  "ticket_id": "TKT-2026-1004",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "NOT_USABLE",
+  "intents": [
+    "credit_request",
+    "excursion_assessment"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "CR-SUBROGATION",
+      "severity": "block",
+      "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0",
+      "route_roles": [
+        "CARRIER_CLAIMS",
+        "FINANCE"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-02",
+      "value": "credit"
+    },
+    {
+      "rule_id": "CR-TIER-DUAL",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: a credit of $22000.0 in total is above $15000. It needs two sign-offs: a Finance Controller AND the VP Operations.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §1",
+      "route_roles": [],
+      "approval_roles": [
+        "Finance_Controller",
+        "VP_Operations"
+      ],
+      "incident": "",
+      "value": "credit"
+    },
+    {
+      "rule_id": "EXC-CEILING",
+      "severity": "block",
+      "message": "NOT USABLE: the peak reading of 19.4 C is above this product's excursion ceiling of 15 C. Do not advise use.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "",
+      "value": "stability"
+    },
+    {
+      "rule_id": "EXC-CUMULATIVE",
+      "severity": "block",
+      "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.1 and §2.3",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-03, INC-2026-04",
+      "value": "stability"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [
+    "issue_credit_memo"
+  ],
+  "routed_to": [
+    {
+      "staff_id": "STF-109",
+      "name": "Dr. Marcus Vance",
+      "role": "QA_Qualified_Person",
+      "hub": "US-EWR",
+      "reasons": [
+        "EXC-CEILING",
+        "EXC-CUMULATIVE"
+      ],
+      "queue": "QA"
+    },
+    {
+      "staff_id": "STF-117",
+      "name": "Omar Hassan",
+      "role": "Carrier_Claims_Specialist",
+      "hub": "US-EWR",
+      "reasons": [
+        "CR-SUBROGATION"
+      ],
+      "queue": "Finance"
+    },
+    {
+      "staff_id": "STF-111",
+      "name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "hub": "US-EWR",
+      "reasons": [
+        "CR-SUBROGATION"
+      ],
+      "queue": "Finance"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-109"
+      ],
+      "document_number": "ESC/2026/00005",
+      "ok": true
+    },
+    {
+      "queue": "Finance",
+      "assigned_to": [
+        "STF-117",
+        "STF-111"
+      ],
+      "document_number": "ESC/2026/00006",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [
+    {
+      "customer_said": "write-off",
+      "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+      "because_record_shows": [
+        "subrogation_open"
+      ],
+      "definition": "Northstar claims the loss from the carrier's insurer. While the claim is open, no standard credit memo may be issued (SOP-03 §3.1, SOP-07).",
+      "owner": "CARRIER_CLAIMS",
+      "concept": "gl:CarrierSubrogation"
+    }
+  ],
+  "citations": [
+    "CONTRACTS §2 (last updated 2026-11-10)",
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2.1 and §2.3",
+    "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)",
+    "SOP-03 v4.0 §1",
+    "SOP-03 v4.0 §3.1; SOP-07 v2.0"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-004",
+      "account_name": "Pacific Northwest Oncology",
+      "parent_account_id": null,
+      "account_type": "Hospital_Network",
+      "tier": "Gold",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-04-30",
+      "verified_ship_to_address": "825 Eastlake Ave E, Seattle, WA 98109",
+      "contract_ref": "MSA-PNWO-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-PNWO-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9004",
+      "account_id": "ACC-004",
+      "product_id": "PRD-104",
+      "lot_id": "LOT-NB-1113",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Premier",
+      "quantity": 10,
+      "order_value_usd": 22000.0,
+      "ship_date": "2026-11-25",
+      "shipment_status": "DAMAGED_IN_TRANSIT",
+      "subrogation_open": true
+    },
+    "product": {
+      "product_id": "PRD-104",
+      "product_name": "CardioMab-50 IV Concentrate",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 6.0,
+      "unit_price_usd": 2200.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Tight 6h stability budget; QA sign-off >3h."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1113",
+      "product_id": "PRD-104",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-06-15",
+      "usable_qty": 45,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "TERMINAL_EXCURSION",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.2,
+      "max_recorded_c": 19.4,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 9.5,
+      "excursion_hours_cumulative": 9.5,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "US",
+      "authority": "FDA / DEA",
+      "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+      "record_retention_years": 7
+    }
+  },
+  "form": {
+    "intents": [
+      "credit_request",
+      "excursion_assessment"
+    ],
+    "shipment_ids": [
+      "SHP-9004"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": 22000,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "credit_request",
+      "excursion_assessment"
+    ],
+    "request_in_one_line": "The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined.",
+    "disposition": "NOT_USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "CR-SUBROGATION",
+        "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+        "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0",
+        "about": "IssueCreditMemoAction"
+      },
+      {
+        "rule_id": "EXC-CEILING",
+        "message": "NOT USABLE: the peak reading of 19.4 C is above this product's excursion ceiling of 15 C. Do not advise use.",
+        "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table",
+        "about": "ClearForUseAction"
+      },
+      {
+        "rule_id": "EXC-CUMULATIVE",
+        "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+        "source": "SOP-01 v3.2 §2.1 and §2.3",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Marcus Vance",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-109"
+      },
+      {
+        "name": "Omar Hassan",
+        "role": "Carrier_Claims_Specialist",
+        "staff_id": "STF-117"
+      },
+      {
+        "name": "Rachel Goldstein",
+        "role": "Finance_Controller",
+        "staff_id": "STF-111"
+      }
+    ],
+    "words_resolved": [
+      {
+        "customer_said": "write-off",
+        "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+        "because_record_shows": [
+          "subrogation_open"
+        ]
+      }
+    ],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-004",
+        "account_name": "Pacific Northwest Oncology",
+        "parent_account_id": null,
+        "account_type": "Hospital_Network",
+        "tier": "Gold",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-04-30",
+        "verified_ship_to_address": "825 Eastlake Ave E, Seattle, WA 98109",
+        "contract_ref": "MSA-PNWO-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-PNWO-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9004",
+        "account_id": "ACC-004",
+        "product_id": "PRD-104",
+        "lot_id": "LOT-NB-1113",
+        "origin_hub": "US-EWR",
+        "carrier": "UPS-Premier",
+        "quantity": 10,
+        "order_value_usd": 22000.0,
+        "ship_date": "2026-11-25",
+        "shipment_status": "DAMAGED_IN_TRANSIT",
+        "subrogation_open": true
+      },
+      "product": {
+        "product_id": "PRD-104",
+        "product_name": "CardioMab-50 IV Concentrate",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 6.0,
+        "unit_price_usd": 2200.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Tight 6h stability budget; QA sign-off >3h."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1113",
+        "product_id": "PRD-104",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-06-15",
+        "usable_qty": 45,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "TERMINAL_EXCURSION",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.2,
+        "max_recorded_c": 19.4,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 9.5,
+        "excursion_hours_cumulative": 9.5,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "US",
+        "authority": "FDA / DEA",
+        "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+        "record_retention_years": 7
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+        "text": "2. Key Strategic MSAs\n- **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities):** 4-hour response SLA on cold-chain excursions; free expedite on eligible replacements; zero-tolerance recall communication protocol.\n- **`MSA-STJUDE-2024` (`ACC-002` & St. Jude US facilities):** Dedicated next-flight-out courier on eligible reshipments; automated delay notifications every 4 hours when in transit.\n- **`MSA-CHARITE-2025` (`ACC-003` & Charite Berlin campuses):** Strictly governed by EU-GDP 4h QP rule (SOP-06); all excursion dispositions must include full cumulative lot history.\n- **`MSA-BAYGENE-2025` (`ACC-029` Bay Area Gene Health):** White-glove cryogenic handling; immediate escalation to `STF-109` (Dr. Marcus Vance) + `STF-113` (VP Ops) on any Gene Therapy incident.",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hello,\n\nThank you for contacting us about shipment SHP-9004.\n\nCredit request: we cannot issue the $22,000 credit today. A carrier insurance claim is open on this shipment, and a standard credit memo cannot be issued while it is open, or the loss would be paid twice. We understand \"write-off\" here to mean the carrier insurance claim. Our carrier claims specialist, Omar Hassan, and our Finance Controller, Rachel Goldstein, will settle the insurer payout and your credit together [SOP-03 v4.0 §3.1; SOP-07 v2.0]. Nothing has been issued yet. I can't confirm a date for this in our records, so we can't promise it will fall within your November close.\n\nExcursion assessment: the product must not be used. The peak reading of 19.4 C is above the 15 C ceiling for this product, and the cumulative excursion of 9.5 hours exceeds its 6.0-hour budget [SOP-01 v3.2 §2.1 and §2.3]. Dr. Marcus Vance, our Qualified Person, has also been sent the case.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.012547,
+  "tokens": 7431,
+  "model_seconds": 5.17,
+  "total_ms": 5662.7,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1893,
+      "tokens_out": 187,
+      "cost_usd": 0.000126,
+      "seconds": 1.82
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4968,
+      "tokens_out": 383,
+      "cost_usd": 0.012421,
+      "seconds": 3.35
+    }
+  ],
+  "trace_id": "a8c45678e7be4b617bbe80cb790a983f",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/a8c45678e7be4b617bbe80cb790a983f",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1004",
+        "sender": "ap@pnwoncology.org"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 20.9
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004",
+        "body": "SHP-9004 arrived warm (19.4C for 9.5 hours) and is completely ruined. Please issue our $22,000 write-off credit today so we can close our November books."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "credit_request",
+          "excursion_assessment"
+        ],
+        "shipment_ids": [
+          "SHP-9004"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": 22000,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1817.6
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-004",
+        "shipment_ids": [
+          "SHP-9004"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-004",
+          "account_name": "Pacific Northwest Oncology",
+          "parent_account_id": null,
+          "account_type": "Hospital_Network",
+          "tier": "Gold",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-04-30",
+          "verified_ship_to_address": "825 Eastlake Ave E, Seattle, WA 98109",
+          "contract_ref": "MSA-PNWO-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-PNWO-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9004",
+          "account_id": "ACC-004",
+          "product_id": "PRD-104",
+          "lot_id": "LOT-NB-1113",
+          "origin_hub": "US-EWR",
+          "carrier": "UPS-Premier",
+          "quantity": 10,
+          "order_value_usd": 22000.0,
+          "ship_date": "2026-11-25",
+          "shipment_status": "DAMAGED_IN_TRANSIT",
+          "subrogation_open": true
+        },
+        "product": {
+          "product_id": "PRD-104",
+          "product_name": "CardioMab-50 IV Concentrate",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 6.0,
+          "unit_price_usd": 2200.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Tight 6h stability budget; QA sign-off >3h."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1113",
+          "product_id": "PRD-104",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-06-15",
+          "usable_qty": 45,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "TERMINAL_EXCURSION",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.2,
+          "max_recorded_c": 19.4,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 9.5,
+          "excursion_hours_cumulative": 9.5,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "US",
+          "authority": "FDA / DEA",
+          "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+          "record_retention_years": 7
+        }
+      },
+      "ms": 71.6
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004"
+      },
+      "status": "OK",
+      "output": [
+        {
+          "customer_said": "write-off",
+          "means_here": "Carrier Insurance Subrogation (Carrier Claims)",
+          "because_record_shows": [
+            "subrogation_open"
+          ],
+          "definition": "Northstar claims the loss from the carrier's insurer. While the claim is open, no standard credit memo may be issued (SOP-03 §3.1, SOP-07).",
+          "owner": "CARRIER_CLAIMS",
+          "concept": "gl:CarrierSubrogation"
+        }
+      ],
+      "ms": 2.5
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-004",
+            "onShipment": "SHP-9004"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9004"
+          },
+          {
+            "id": "credit",
+            "type": "IssueCreditMemoAction",
+            "onShipment": "SHP-9004",
+            "amountUsd": 22000.0
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 336.7,
+        "blocked": true,
+        "rule_ids": [
+          "CR-SUBROGATION",
+          "CR-TIER-DUAL",
+          "EXC-CEILING",
+          "EXC-CUMULATIVE"
+        ],
+        "findings": [
+          {
+            "action": "credit",
+            "severity": "block",
+            "rule_id": "CR-SUBROGATION",
+            "message": "BLOCKED: a carrier insurance claim is open on this shipment. No standard credit memo while it is open, or the loss is paid twice. The carrier claims specialist and Finance settle the insurer payout and the customer credit together.",
+            "source": "SOP-03 v4.0 §3.1; SOP-07 v2.0"
+          },
+          {
+            "action": "credit",
+            "severity": "needs_approval",
+            "rule_id": "CR-TIER-DUAL",
+            "message": "NEEDS APPROVAL: a credit of $22000.0 in total is above $15000. It needs two sign-offs: a Finance Controller AND the VP Operations.",
+            "source": "SOP-03 v4.0 §1"
+          },
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CEILING",
+            "message": "NOT USABLE: the peak reading of 19.4 C is above this product's excursion ceiling of 15 C. Do not advise use.",
+            "source": "SOP-01 v3.2 §2.3; Product Stability Handbook class table"
+          },
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-CUMULATIVE",
+            "message": "NOT USABLE: cumulative excursion is 9.5 hours (time recorded earlier on the lot plus this transit leg) against a product budget of 6.0 hours. The transit leg is never judged alone. Do not advise use; start the replacement or credit flow.",
+            "source": "SOP-01 v3.2 §2.1 and §2.3"
+          }
+        ]
+      },
+      "ms": 339.3
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "CR-SUBROGATION",
+          "CR-TIER-DUAL",
+          "EXC-CEILING",
+          "EXC-CUMULATIVE"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "NOT_USABLE",
+        "blocked_actions": [
+          "issue_credit_memo"
+        ],
+        "previews": [],
+        "routed_to": [
+          "STF-109",
+          "STF-117",
+          "STF-111"
+        ]
+      },
+      "ms": 1.1
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004 The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined. MSA-PNWO-2025",
+        "jurisdiction": "US",
+        "topics": [
+          "carrier_claims",
+          "credit",
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 5.62
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 4.15
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 4.0
+        },
+        {
+          "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 3.98
+        }
+      ],
+      "ms": 1.2
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for contacting us about shipment SHP-9004.\n\nCredit request: we cannot issue the $22,000 credit today. A carrier insurance claim is open on this shipment, and a standard credit memo cannot be issued while it is open, or the loss would be paid twice. We understand \"write-off\" here to mean the carrier insurance claim. Our carrier claims specialist, Omar Hassan, and our Finance Controller, Rachel Goldstein, will settle the insurer payout and your credit together [SOP-03 v4.0 §3.1; SOP-07 v2.0]. Nothing has been issued yet. I can't confirm a date for this in our records, so we can't promise it will fall within your November close.\n\nExcursion assessment: the product must not be used. The peak reading of 19.4 C is above the 15 C ceiling for this product, and the cumulative excursion of 9.5 hours exceeds its 6.0-hour budget [SOP-01 v3.2 §2.1 and §2.3]. Dr. Marcus Vance, our Qualified Person, has also been sent the case.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3353.5
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "Finance",
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-109"
+          ],
+          "document_number": "ESC/2026/00005",
+          "ok": true
+        },
+        {
+          "queue": "Finance",
+          "assigned_to": [
+            "STF-117",
+            "STF-111"
+          ],
+          "document_number": "ESC/2026/00006",
+          "ok": true
+        }
+      ],
+      "ms": 53.2
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1004",
+    "account_id": "ACC-004",
+    "shipment_id": "SHP-9004",
+    "sender": "ap@pnwoncology.org",
+    "subject": "Full write-off requested for ruined CardioMab-50 shipment SHP-9004",
+    "body": "SHP-9004 arrived warm (19.4C for 9.5 hours) and is completely ruined. Please issue our $22,000 write-off credit today so we can close our November books.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T09:05:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00005",
+        "record": {
+          "id": 5,
+          "document_number": "ESC/2026/00005",
+          "created_at": "2026-12-11T08:16:44+00:00",
+          "ticket_id": "TKT-2026-1004",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined. | assigned to STF-109",
+          "evidence_refs": [
+            "EXC-CEILING",
+            "EXC-CUMULATIVE"
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00006",
+        "record": {
+          "id": 6,
+          "document_number": "ESC/2026/00006",
+          "created_at": "2026-12-11T08:16:44+00:00",
+          "ticket_id": "TKT-2026-1004",
+          "target_queue": "Finance",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender requests a $22,000 credit for shipment SHP-9004, which they say arrived warm at 19.4C for 9.5 hours and is ruined. | assigned to STF-117, STF-111",
+          "evidence_refs": [
+            "CR-SUBROGATION"
+          ]
+        }
+      }
+    }
+  ]
+}

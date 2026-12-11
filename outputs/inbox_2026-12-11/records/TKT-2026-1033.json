@@ -1,0 +1,518 @@
+{
+  "ticket_id": "TKT-2026-1033",
+  "outcome": "ANSWER",
+  "disposition": null,
+  "intents": [
+    "status_lookup"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "SOP-01 v3.2 §1 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-02 v2.1 §2 (effective 2026-08-15)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-035",
+      "account_name": "Great Lakes Regional Medical",
+      "parent_account_id": null,
+      "account_type": "Hospital_Facility",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-07-31",
+      "verified_ship_to_address": "1500 E Medical Center Dr, Ann Arbor, MI 48109",
+      "contract_ref": "STD-US-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-US-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9055",
+      "account_id": "ACC-035",
+      "product_id": "PRD-107",
+      "lot_id": "LOT-NB-1118",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Premier",
+      "quantity": 4,
+      "order_value_usd": 5120.0,
+      "ship_date": "2026-11-30",
+      "shipment_status": "IN_TRANSIT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-107",
+      "product_name": "DermaMab-150 Injector Pack",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 10.0,
+      "unit_price_usd": 1280.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Standard biologic stability profile."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1118",
+      "product_id": "PRD-107",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-11-30",
+      "usable_qty": 70,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 4.2,
+      "max_recorded_c": 5.9,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "status_lookup"
+    ],
+    "shipment_ids": [
+      "SHP-9055"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "US-EWR",
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks to confirm that shipment SHP-9055 is in transit from US-EWR with normal temperature readings.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "status_lookup"
+    ],
+    "request_in_one_line": "The sender asks to confirm that shipment SHP-9055 is in transit from US-EWR with normal temperature readings.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-035",
+        "account_name": "Great Lakes Regional Medical",
+        "parent_account_id": null,
+        "account_type": "Hospital_Facility",
+        "tier": "Standard",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-07-31",
+        "verified_ship_to_address": "1500 E Medical Center Dr, Ann Arbor, MI 48109",
+        "contract_ref": "STD-US-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-US-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9055",
+        "account_id": "ACC-035",
+        "product_id": "PRD-107",
+        "lot_id": "LOT-NB-1118",
+        "origin_hub": "US-EWR",
+        "carrier": "UPS-Premier",
+        "quantity": 4,
+        "order_value_usd": 5120.0,
+        "ship_date": "2026-11-30",
+        "shipment_status": "IN_TRANSIT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-107",
+        "product_name": "DermaMab-150 Injector Pack",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 10.0,
+        "unit_price_usd": 1280.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Standard biologic stability profile."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1118",
+        "product_id": "PRD-107",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-11-30",
+        "usable_qty": 70,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 4.2,
+        "max_recorded_c": 5.9,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "SOP-02 v2.1 §2 (effective 2026-08-15)",
+        "text": "2. Human Confirmation Before Dispatch\nAny replacement shipment valued above **$5,000 USD** requires explicit human confirmation from an Ops Team Lead (`STF-105`, `STF-107`, or `STF-118`) before WMS release. Note: verify staff `availability_status = ACTIVE` (do not route approvals to `ON_LEAVE` staff).",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+        "text": "1. Purpose\nDefines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band.",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      }
+    ],
+    "answers": [
+      "SHP-9055 is in transit, shipped 2026-11-30 from hub US-EWR with UPS-Premier. It came from lot LOT-NB-1118 (status RELEASED, expiry 2027-11-30). Recorded temperatures were 4.2 to 5.9 C against a required band of 2.0 to 8.0 C (sensor status OK)."
+    ]
+  },
+  "reply": "Hello,\n\nYes, SHP-9055 is in transit. It shipped on 2026-11-30 from our US-EWR hub with UPS-Premier. The shipment is from lot LOT-NB-1118. Recorded temperatures were between 4.2 and 5.9 C, within the required band of 2.0 to 8.0 C, and the temperature sensor reports normal operation. No excursion time has been recorded for this shipment.\n\nOur records do not include a delivery estimate or the time of the latest temperature reading, so we cannot provide an ETA.\n\nIf you have any further questions, please reply to this message.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000494,
+  "tokens": 5666,
+  "model_seconds": 3.33,
+  "total_ms": 4025.9,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1859,
+      "tokens_out": 170,
+      "cost_usd": 0.000114,
+      "seconds": 1.68
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 3427,
+      "tokens_out": 210,
+      "cost_usd": 0.00038,
+      "seconds": 1.65
+    }
+  ],
+  "trace_id": "6c13530052dcca8f341f318fd1921356",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/6c13530052dcca8f341f318fd1921356",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1033",
+        "sender": "receiving@greatlakes-med.org"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 11.7
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Quick confirmation of SHP-9055 contents and temp status",
+        "body": "Just confirming SHP-9055 is in transit from US-EWR with normal temperature readings."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "status_lookup"
+        ],
+        "shipment_ids": [
+          "SHP-9055"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": "US-EWR",
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks to confirm that shipment SHP-9055 is in transit from US-EWR with normal temperature readings.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1683.4
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-035",
+        "shipment_ids": [
+          "SHP-9055"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-035",
+          "account_name": "Great Lakes Regional Medical",
+          "parent_account_id": null,
+          "account_type": "Hospital_Facility",
+          "tier": "Standard",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-07-31",
+          "verified_ship_to_address": "1500 E Medical Center Dr, Ann Arbor, MI 48109",
+          "contract_ref": "STD-US-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-US-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9055",
+          "account_id": "ACC-035",
+          "product_id": "PRD-107",
+          "lot_id": "LOT-NB-1118",
+          "origin_hub": "US-EWR",
+          "carrier": "UPS-Premier",
+          "quantity": 4,
+          "order_value_usd": 5120.0,
+          "ship_date": "2026-11-30",
+          "shipment_status": "IN_TRANSIT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-107",
+          "product_name": "DermaMab-150 Injector Pack",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 10.0,
+          "unit_price_usd": 1280.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Standard biologic stability profile."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1118",
+          "product_id": "PRD-107",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-11-30",
+          "usable_qty": 70,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 4.2,
+          "max_recorded_c": 5.9,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 88.3
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Quick confirmation of SHP-9055 contents and temp status"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.8
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-035",
+            "onShipment": "SHP-9055"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 585.1,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 586.1
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.7
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Quick confirmation of SHP-9055 contents and temp status The sender asks to confirm that shipment SHP-9055 is in transit from US-EWR with normal temperature readings. STD-US-2025",
+        "jurisdiction": "US",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 7.48
+        },
+        {
+          "citation": "SOP-02 v2.1 §2 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 5.18
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 3.5
+        },
+        {
+          "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 2.6
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nYes, SHP-9055 is in transit. It shipped on 2026-11-30 from our US-EWR hub with UPS-Premier. The shipment is from lot LOT-NB-1118. Recorded temperatures were between 4.2 and 5.9 C, within the required band of 2.0 to 8.0 C, and the temperature sensor reports normal operation. No excursion time has been recorded for this shipment.\n\nOur records do not include a delivery estimate or the time of the latest temperature reading, so we cannot provide an ETA.\n\nIf you have any further questions, please reply to this message.\n\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1650.9
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1033",
+    "account_id": "ACC-035",
+    "shipment_id": "SHP-9055",
+    "sender": "receiving@greatlakes-med.org",
+    "subject": "Quick confirmation of SHP-9055 contents and temp status",
+    "body": "Just confirming SHP-9055 is in transit from US-EWR with normal temperature readings.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T15:18:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

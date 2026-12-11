@@ -154,6 +154,7 @@ def run(runs: int, only: set[str] | None, use_judge: bool) -> dict:
                 "used_template": d.reply_info.get("used_template", False), "reply_problems": d.reply_info.get("problems", []),
                 "cost_usd": d.cost_usd, "tokens": d.tokens, "seconds": round(seconds, 2), "writes": writes,
                 "trace_id": d.trace_id, "reader": d.form.get("reader", ""),
+                "input": ticket.text, "reply": d.reply,
             })
             mark = "PASS" if passed else "FAIL"
             why = "; ".join(c["check"] for c in results[-1]["failed_checks"]) or "; ".join(v["statement"][:60] for v in results[-1]["failed_statements"])
@@ -209,6 +210,45 @@ def finish(results: list[dict], runs: int, started: float, stopped: str = "") ->
     return out
 
 
+def push_to_syntropy(out: dict) -> str:
+    """Send the last run to Syntropy's Evaluations screen, scored by our own checks.
+    Each row points at its trace, so a failed row opens straight onto what the assistant did."""
+    if not tracing.tracing_on():
+        return "Syntropy upload skipped: tracing is off (no EVALKIT_SUBSCRIPTION_KEY)."
+    import evalkit
+
+    last = max(r["run"] for r in out["runs"])
+    rows = []
+    for r in out["runs"]:
+        if r["run"] != last:
+            continue
+        row = {"input": r["input"], "output": r["reply"], "expected": r["expected_outcome"],
+               "metadata": {"item": r["id"], "group": r["group"], "outcome": r["outcome"], "code_pass": r["code_pass"],
+                            "judge_pass": r["judge_pass"], "writes": len(r["writes"]), "route": r["route"],
+                            "failed": "; ".join(c["check"] for c in r["failed_checks"])}}
+        if r["trace_id"]:
+            row["trace_id"] = r["trace_id"]
+        rows.append(row)
+
+    def decision_correct(row, output):
+        return bool(row["metadata"]["code_pass"])
+
+    def wording_ok(row, output):
+        verdict = row["metadata"]["judge_pass"]
+        return None if verdict is None else bool(verdict)
+
+    def no_unapproved_change(row, output):
+        return row["metadata"]["writes"] == 0
+
+    try:
+        tracing.flush()
+        result = evalkit.Eval(f"northstar-benchmark {out['summary']['date']}", data=rows,
+                              evaluators=[decision_correct, wording_ok, no_unapproved_change])
+        return f"Syntropy evaluation run created: {getattr(result, 'url', None) or getattr(result, 'run_id', '')}"
+    except Exception as exc:
+        return f"Syntropy upload failed (our own table is unaffected): {type(exc).__name__}: {exc}"
+
+
 def render(out: dict) -> str:
     s = out["summary"]
     lines = [
@@ -245,5 +285,8 @@ if __name__ == "__main__":
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", default="", help="comma-separated item ids")
     parser.add_argument("--no-judge", action="store_true")
+    parser.add_argument("--syntropy", action="store_true", help="also send the last run to Syntropy's Evaluations screen")
     args = parser.parse_args()
-    run(args.runs, set(filter(None, args.only.split(","))) or None, not args.no_judge)
+    outcome = run(args.runs, set(filter(None, args.only.split(","))) or None, not args.no_judge)
+    if args.syntropy:
+        print(push_to_syntropy(outcome))

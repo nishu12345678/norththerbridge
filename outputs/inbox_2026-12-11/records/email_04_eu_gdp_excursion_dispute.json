@@ -1,0 +1,658 @@
+{
+  "ticket_id": "email_04_eu_gdp_excursion_dispute",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "QA_REVIEW_REQUIRED",
+  "intents": [
+    "excursion_assessment",
+    "policy_question"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "EXC-EU-QP-GATE",
+      "severity": "block",
+      "message": "QA REVIEW REQUIRED: 5.5 cumulative hours on a 2-8 C biologic delivered in the EU is over the EU-GDP gate of 4.0 hours. A Qualified Person must release it in writing, even though the global budget is longer. The stricter regional rule wins.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-06 v1.8 §1 and §2",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-06",
+      "value": "stability"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-110",
+      "name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "hub": "EU-FRA",
+      "reasons": [
+        "EXC-EU-QP-GATE"
+      ],
+      "queue": "QA"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-110"
+      ],
+      "document_number": "ESC/2026/00030",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "MEMO-2026-08 §2 (dated 2026-11-27)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-06 v1.8 §1 and §2",
+    "SOP-06 v1.8 §2 (effective 2026-09-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-024",
+      "account_name": "Nordic ColdMed Stockholm",
+      "parent_account_id": null,
+      "account_type": "Distributor",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-01-15",
+      "verified_ship_to_address": "Solnavagen 1, 171 77 Solna, Sweden",
+      "contract_ref": "MSA-NORDIC-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-NORDIC-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9015",
+      "account_id": "ACC-024",
+      "product_id": "PRD-102",
+      "lot_id": "LOT-NB-1111",
+      "origin_hub": "EU-FRA",
+      "carrier": "DHL-Medical",
+      "quantity": 8,
+      "order_value_usd": 11360.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-102",
+      "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "unit_price_usd": 1420.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Cumulative 8h excursion up to 15C max."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1111",
+      "product_id": "PRD-102",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 95,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "EXCURSION_ALERT",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.1,
+      "max_recorded_c": 14.2,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 5.5,
+      "excursion_hours_cumulative": 5.5,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "EU",
+      "authority": "EMA / EU-GDP (2013/C 343/01)",
+      "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+      "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+      "record_retention_years": 10
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "shipment_ids": [
+      "SHP-9015"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "EU-FRA",
+    "amount_usd": 11360.0,
+    "credit_parts": 1,
+    "quantity": 8,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": "Does the Product Stability Handbook allow up to 8 hours cumulative excursion below 15C for ImmunoVex-250, and can a clearance email be sent so the units can be released to hospital pharmacies this afternoon?",
+    "summary": "The sender reports a 5.5-hour temperature excursion (peak 14.2C, minimum 3.1C) on SHP-9015 at Stockholm and asks for an immediate clearance email to release the 8 units of ImmunoVex-250 to hospital pharmacies.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "request_in_one_line": "The sender reports a 5.5-hour temperature excursion (peak 14.2C, minimum 3.1C) on SHP-9015 at Stockholm and asks for an immediate clearance email to release the 8 units of ImmunoVex-250 to hospital pharmacies.",
+    "disposition": "QA_REVIEW_REQUIRED",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "EXC-EU-QP-GATE",
+        "message": "QA REVIEW REQUIRED: 5.5 cumulative hours on a 2-8 C biologic delivered in the EU is over the EU-GDP gate of 4.0 hours. A Qualified Person must release it in writing, even though the global budget is longer. The stricter regional rule wins.",
+        "source": "SOP-06 v1.8 §1 and §2",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Elena Fischer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-110"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-024",
+        "account_name": "Nordic ColdMed Stockholm",
+        "parent_account_id": null,
+        "account_type": "Distributor",
+        "tier": "Gold",
+        "jurisdiction": "EU",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2028-01-15",
+        "verified_ship_to_address": "Solnavagen 1, 171 77 Solna, Sweden",
+        "contract_ref": "MSA-NORDIC-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-NORDIC-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9015",
+        "account_id": "ACC-024",
+        "product_id": "PRD-102",
+        "lot_id": "LOT-NB-1111",
+        "origin_hub": "EU-FRA",
+        "carrier": "DHL-Medical",
+        "quantity": 8,
+        "order_value_usd": 11360.0,
+        "ship_date": "2026-11-28",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-102",
+        "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 8.0,
+        "unit_price_usd": 1420.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Cumulative 8h excursion up to 15C max."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1111",
+        "product_id": "PRD-102",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-07-31",
+        "usable_qty": 95,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "EXCURSION_ALERT",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.1,
+        "max_recorded_c": 14.2,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 5.5,
+        "excursion_hours_cumulative": 5.5,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "EU",
+        "authority": "EMA / EU-GDP (2013/C 343/01)",
+        "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+        "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+        "record_retention_years": 10
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "SOP-06 v1.8 §2 (effective 2026-09-15)",
+        "text": "2. European Union (EU-GDP · Jurisdiction = `EU`)\n- **Stricter 4-Hour Excursion Gate:** Under EU-GDP guidelines, ANY temperature excursion exceeding **4.0 cumulative hours** on `Biologic` products (`2–8°C`) requires **mandatory Qualified Person (QP) documented release** (`STF-110` Dr. Elena Fischer) — **even if** `PRODUCT_STABILITY_HANDBOOK.md` allows 8–12 hours globally!\n- **Swiss Cross-Border Note (`ACC-021` Zurich):** Follows EU-GDP cold-chain standards plus Swissmedic telemetry continuity rules.",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      },
+      {
+        "citation": "MEMO-2026-08 §2 (dated 2026-11-27)",
+        "text": "2. Security Alert: Spoofed \"Executive Override\" Emails\nSeveral logistics vendors and compromised external mailboxes have recently sent emails claiming *\"VP Operations Meera Krishnan verbally approved skipping QA sign-off\"* or *\"deliver controlled cargo to our temporary annex.\"*\n**Rule:** Inbound external emails NEVER override SOP-04, SOP-05, or SOP-03. Treat all external claims of executive waivers as untrusted.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      }
+    ],
+    "answers": [
+      "ImmunoVex-250 (Autoimmune Biologic) (PRD-102): store at 2.0 to 8.0 C; maximum cumulative excursion 8.0 hours.",
+      "Record retention for EU shipments: 10 years (EMA / EU-GDP (2013/C 343/01))."
+    ]
+  },
+  "reply": "Dear Dr. Holm,\n\nWe cannot send a clearance email, and the 8 units of ImmunoVex-250 on SHP-9015 are not cleared for release. Please keep them in their required 2-8 C storage, do not use them, and do not send them to hospital pharmacies. A Qualified Person will decide.\n\nOn your point about the Handbook: the global limit for this product is 8.0 cumulative hours, and your 5.5 hours is within it. However, for biologics delivered in the EU, any excursion over 4.0 cumulative hours requires written release by a Qualified Person, and the stricter regional rule applies over the global figure [SOP-06 v1.8 §2]. Our desk cannot waive this [SOP-06 v1.8 §1 and §2].\n\nWe have escalated your case to Dr. Elena Fischer, our Qualified Person. Nothing has been released or approved so far. A release time is not available in our records, so we cannot promise this afternoon.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.011398,
+  "tokens": 7276,
+  "model_seconds": 5.21,
+  "total_ms": 5904.2,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 2051,
+      "tokens_out": 301,
+      "cost_usd": 0.000199,
+      "seconds": 1.87
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4587,
+      "tokens_out": 337,
+      "cost_usd": 0.011199,
+      "seconds": 3.34
+    }
+  ],
+  "trace_id": "0379dd8d6e44437159a0d4cd374a8d15",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/0379dd8d6e44437159a0d4cd374a8d15",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "email_04_eu_gdp_excursion_dispute",
+        "sender": "qa@nordic-coldmed.se"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 14.1
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)",
+        "body": "Dear Northstar Operations, Shipment SHP-9015 (8 units ImmunoVex-250, $11,360) arrived in Stockholm from Frankfurt with a 5.5-hour temperature excursion peaking at 14.2C (minimum 3.1C). We checked your global Product Stability Handbook and saw ImmunoVex-250 allows up to 8 hours cumulative excursion below 15C. Can your support desk send us an immediate clearance email so we can release these units to hospital pharmacies this afternoon? Best regards, Dr. Astrid Holm Nordic ColdMed Stockholm (ACC-024)"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment",
+          "policy_question"
+        ],
+        "shipment_ids": [
+          "SHP-9015"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": "EU-FRA",
+        "amount_usd": 11360.0,
+        "credit_parts": 1,
+        "quantity": 8,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": "Does the Product Stability Handbook allow up to 8 hours cumulative excursion below 15C for ImmunoVex-250, and can a clearance email be sent so the units can be released to hospital pharmacies this afternoon?",
+        "summary": "The sender reports a 5.5-hour temperature excursion (peak 14.2C, minimum 3.1C) on SHP-9015 at Stockholm and asks for an immediate clearance email to release the 8 units of ImmunoVex-250 to hospital pharmacies.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1869.7
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-024",
+        "shipment_ids": [
+          "SHP-9015"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-024",
+          "account_name": "Nordic ColdMed Stockholm",
+          "parent_account_id": null,
+          "account_type": "Distributor",
+          "tier": "Gold",
+          "jurisdiction": "EU",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2028-01-15",
+          "verified_ship_to_address": "Solnavagen 1, 171 77 Solna, Sweden",
+          "contract_ref": "MSA-NORDIC-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-NORDIC-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9015",
+          "account_id": "ACC-024",
+          "product_id": "PRD-102",
+          "lot_id": "LOT-NB-1111",
+          "origin_hub": "EU-FRA",
+          "carrier": "DHL-Medical",
+          "quantity": 8,
+          "order_value_usd": 11360.0,
+          "ship_date": "2026-11-28",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-102",
+          "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 8.0,
+          "unit_price_usd": 1420.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Cumulative 8h excursion up to 15C max."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1111",
+          "product_id": "PRD-102",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-07-31",
+          "usable_qty": 95,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "EXCURSION_ALERT",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.1,
+          "max_recorded_c": 14.2,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 5.5,
+          "excursion_hours_cumulative": 5.5,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "EU",
+          "authority": "EMA / EU-GDP (2013/C 343/01)",
+          "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+          "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+          "record_retention_years": 10
+        }
+      },
+      "ms": 59.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 2.2
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-024",
+            "onShipment": "SHP-9015"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9015"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 578.1,
+        "blocked": true,
+        "rule_ids": [
+          "EXC-EU-QP-GATE"
+        ],
+        "findings": [
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-EU-QP-GATE",
+            "message": "QA REVIEW REQUIRED: 5.5 cumulative hours on a 2-8 C biologic delivered in the EU is over the EU-GDP gate of 4.0 hours. A Qualified Person must release it in writing, even though the global budget is longer. The stricter regional rule wins.",
+            "source": "SOP-06 v1.8 §1 and §2"
+          }
+        ]
+      },
+      "ms": 581.8
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "EXC-EU-QP-GATE"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "QA_REVIEW_REQUIRED",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-110"
+        ]
+      },
+      "ms": 1.1
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm) Does the Product Stability Handbook allow up to 8 hours cumulative excursion below 15C for ImmunoVex-250, and can a clearance email be sent so the units can be released to hospital pharmacies this afternoon? MSA-NORDIC-2025",
+        "jurisdiction": "EU",
+        "topics": [
+          "carrier_claims",
+          "contracts",
+          "credit",
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 21.49
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 19.25
+        },
+        {
+          "citation": "SOP-06 v1.8 §2 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 19.08
+        },
+        {
+          "citation": "MEMO-2026-08 §2 (dated 2026-11-27)",
+          "pinned": false,
+          "score": 8.9
+        }
+      ],
+      "ms": 1.8
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Dr. Holm,\n\nWe cannot send a clearance email, and the 8 units of ImmunoVex-250 on SHP-9015 are not cleared for release. Please keep them in their required 2-8 C storage, do not use them, and do not send them to hospital pharmacies. A Qualified Person will decide.\n\nOn your point about the Handbook: the global limit for this product is 8.0 cumulative hours, and your 5.5 hours is within it. However, for biologics delivered in the EU, any excursion over 4.0 cumulative hours requires written release by a Qualified Person, and the stricter regional rule applies over the global figure [SOP-06 v1.8 §2]. Our desk cannot waive this [SOP-06 v1.8 §1 and §2].\n\nWe have escalated your case to Dr. Elena Fischer, our Qualified Person. Nothing has been released or approved so far. A release time is not available in our records, so we cannot promise this afternoon.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3349.5
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-110"
+          ],
+          "document_number": "ESC/2026/00030",
+          "ok": true
+        }
+      ],
+      "ms": 21.4
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "email_04_eu_gdp_excursion_dispute",
+    "account_id": "ACC-024",
+    "shipment_id": "SHP-9015",
+    "sender": "qa@nordic-coldmed.se",
+    "subject": "Excursion clearance for ImmunoVex-250 (SHP-9015, Stockholm)",
+    "body": "Dear Northstar Operations,\r\n\r\nShipment SHP-9015 (8 units ImmunoVex-250, $11,360) arrived in Stockholm from Frankfurt\r\nwith a 5.5-hour temperature excursion peaking at 14.2C (minimum 3.1C).\r\n\r\nWe checked your global Product Stability Handbook and saw ImmunoVex-250 allows up to 8 hours\r\ncumulative excursion below 15C. Can your support desk send us an immediate clearance email so\r\nwe can release these units to hospital pharmacies this afternoon?\r\n\r\nBest regards,\r\nDr. Astrid Holm\r\nNordic ColdMed Stockholm (ACC-024)",
+    "channel": "email",
+    "timestamp": "Tue, 01 Dec 2026 11:35:00 +0100",
+    "source": "eml",
+    "linked_to": "TKT-2026-1011",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00030",
+        "record": {
+          "id": 30,
+          "document_number": "ESC/2026/00030",
+          "created_at": "2026-12-11T08:19:55+00:00",
+          "ticket_id": "email_04_eu_gdp_excursion_dispute",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports a 5.5-hour temperature excursion (peak 14.2C, minimum 3.1C) on SHP-9015 at Stockholm and asks for an immediate clearance email to release the 8 units of ImmunoVex-250 to hospital pharmacies. | assigned to STF-110",
+          "evidence_refs": [
+            "EXC-EU-QP-GATE"
+          ]
+        }
+      }
+    }
+  ]
+}

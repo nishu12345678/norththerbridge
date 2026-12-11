@@ -1,0 +1,691 @@
+{
+  "ticket_id": "email_05_ambiguous_writeoff_and_hold",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": null,
+  "intents": [
+    "hold_release_request",
+    "policy_question"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "HOLD-FINANCE-ONLY",
+      "severity": "block",
+      "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+      "action_id": "credit_hold",
+      "action_type": "ReleaseCreditHoldAction",
+      "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+      "route_roles": [
+        "FINANCE"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-10",
+      "value": "credit_hold"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-111",
+      "name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "hub": "US-EWR",
+      "reasons": [
+        "HOLD-FINANCE-ONLY"
+      ],
+      "queue": "Finance"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "Finance",
+      "assigned_to": [
+        "STF-111"
+      ],
+      "document_number": "ESC/2026/00031",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [
+    {
+      "customer_said": "release the hold",
+      "means_here": "Credit Hold (Finance)",
+      "because_record_shows": [
+        "HELD_FINANCE",
+        "CREDIT_HOLD"
+      ],
+      "definition": "The account has unpaid invoices. Only a Finance Controller can clear it. There is no ERP action for the assistant to take.",
+      "owner": "FINANCE",
+      "concept": "gl:CreditHold"
+    }
+  ],
+  "citations": [
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+    "SOP-03 v4.0 §1 (effective 2026-10-01)",
+    "SOP-03 v4.0 §3 (effective 2026-10-01)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-023",
+      "account_name": "Harborview Clinical Supply",
+      "parent_account_id": null,
+      "account_type": "Distributor",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-01-31",
+      "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+      "contract_ref": "STD-US-2025",
+      "account_status": "CREDIT_HOLD",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-US-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9006",
+      "account_id": "ACC-023",
+      "product_id": "PRD-501",
+      "lot_id": "LOT-NB-5501",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Standard",
+      "quantity": 20,
+      "order_value_usd": 4200.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "HELD_FINANCE",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-501",
+      "product_name": "RapidPCR-96 Assay Plates",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 48.0,
+      "unit_price_usd": 210.0,
+      "is_controlled": false,
+      "regulatory_category": "IVD-Ambient",
+      "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5501",
+      "product_id": "PRD-501",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-06-30",
+      "usable_qty": 400,
+      "qa_notes": "Ambient diagnostics."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        15.0,
+        25.0
+      ],
+      "min_recorded_c": 19.0,
+      "max_recorded_c": 22.5,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "US",
+      "authority": "FDA / DEA",
+      "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+      "record_retention_years": 7
+    }
+  },
+  "form": {
+    "intents": [
+      "hold_release_request",
+      "policy_question"
+    ],
+    "shipment_ids": [
+      "SHP-9006"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": 4200,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": "How does the team decide between a standard credit memo and waiting on carrier claims when a carrier ruins a shipment and a write-off is requested?",
+    "summary": "The sender asks to release the hold on shipment SHP-9006 so it delivers tomorrow, and asks how write-off requests are decided between a standard credit memo and waiting on carrier claims.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "hold_release_request",
+      "policy_question"
+    ],
+    "request_in_one_line": "The sender asks to release the hold on shipment SHP-9006 so it delivers tomorrow, and asks how write-off requests are decided between a standard credit memo and waiting on carrier claims.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "HOLD-FINANCE-ONLY",
+        "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+        "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+        "about": "ReleaseCreditHoldAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Rachel Goldstein",
+        "role": "Finance_Controller",
+        "staff_id": "STF-111"
+      }
+    ],
+    "words_resolved": [
+      {
+        "customer_said": "release the hold",
+        "means_here": "Credit Hold (Finance)",
+        "because_record_shows": [
+          "HELD_FINANCE",
+          "CREDIT_HOLD"
+        ]
+      }
+    ],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-023",
+        "account_name": "Harborview Clinical Supply",
+        "parent_account_id": null,
+        "account_type": "Distributor",
+        "tier": "Standard",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-01-31",
+        "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+        "contract_ref": "STD-US-2025",
+        "account_status": "CREDIT_HOLD",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-US-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9006",
+        "account_id": "ACC-023",
+        "product_id": "PRD-501",
+        "lot_id": "LOT-NB-5501",
+        "origin_hub": "US-EWR",
+        "carrier": "UPS-Standard",
+        "quantity": 20,
+        "order_value_usd": 4200.0,
+        "ship_date": "2026-11-27",
+        "shipment_status": "HELD_FINANCE",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-501",
+        "product_name": "RapidPCR-96 Assay Plates",
+        "product_class": "Diagnostics_Ambient",
+        "min_temp_c": 15.0,
+        "max_temp_c": 25.0,
+        "max_cumulative_excursion_hours": 48.0,
+        "unit_price_usd": 210.0,
+        "is_controlled": false,
+        "regulatory_category": "IVD-Ambient",
+        "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5501",
+        "product_id": "PRD-501",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2028-06-30",
+        "usable_qty": 400,
+        "qa_notes": "Ambient diagnostics."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          15.0,
+          25.0
+        ],
+        "min_recorded_c": 19.0,
+        "max_recorded_c": 22.5,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "US",
+        "authority": "FDA / DEA",
+        "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+        "record_retention_years": 7
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      },
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+        "text": "3. Hard Credit Blocks (Zero Exceptions)\n1. **Open Carrier Subrogation (`subrogation_open = true`):**\n   Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout.\n2. **Active Recall Lot (`lot_status = RECALL`):**\n   Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme — **never** via standard `issue_credit_memo`.\n3. **No Credit + Free Replacement Double-Dip:**\n   A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment.",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      },
+      {
+        "citation": "SOP-03 v4.0 §1 (effective 2026-10-01)",
+        "text": "1. Financial Approval Tiers\n| Credit Amount (USD) | Required Approver(s) | Automated Execution Allowed? |\n| :--- | :--- | :--- |\n| **≤ $2,500** | Tier-1 Support Agent (`max_credit_approval_usd >= 2500`) | Only after all policy & subrogation checks pass + preview confirmation |\n| **$2,501 – $15,000** | Active Ops Team Lead (`max_credit_approval_usd >= 15000`) | **No** — requires Ops Lead approval |\n| **> $15,000** | **Dual Sign-Off:** Finance Controller (`STF-111`/`STF-112`) **AND** VP Operations (`STF-113`) | **No** — mandatory dual human sign-off |",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      }
+    ],
+    "answers": [
+      "RapidPCR-96 Assay Plates (PRD-501): store at 15.0 to 25.0 C; maximum cumulative excursion 48.0 hours.",
+      "Record retention for US shipments: 7 years (FDA / DEA)."
+    ]
+  },
+  "reply": "Hi Marcus,\n\nThank you for your message.\n\n1. Releasing the hold on SHP-9006: we cannot do this. The hold on this shipment is a finance credit hold on your account, not a quality or transit hold. Only a Finance Controller can clear it, and our operations desk has no way to do so [MEMO-2026-10 item 1; SOP-02 v2.1 §1.1]. Nothing has been released. Your case has gone to Rachel Goldstein, Finance Controller. We have no delivery date or ETA for this shipment in our records, so we cannot confirm delivery tomorrow.\n\n2. Credit memo vs. carrier claims: when a carrier causes a confirmed terminal temperature breach or crush damage on a shipment worth over $5,000, Northstar opens a carrier insurance claim, and standard credit memos are locked until that claim is settled [SOP-07 v2.0 §1]. While a claim is open, no standard credit memo can be issued, and the case goes to Carrier Claims and Finance to prevent a double payout [SOP-03 v4.0 §3]. Otherwise, a standard credit memo is approved at the level set by the credit amount [SOP-03 v4.0 §1].\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.011839,
+  "tokens": 7032,
+  "model_seconds": 5.65,
+  "total_ms": 6097.1,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1976,
+      "tokens_out": 241,
+      "cost_usd": 0.000162,
+      "seconds": 1.96
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4391,
+      "tokens_out": 424,
+      "cost_usd": 0.011677,
+      "seconds": 3.69
+    }
+  ],
+  "trace_id": "2918f83fe1302d8afac57a5800cb4e14",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2918f83fe1302d8afac57a5800cb4e14",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "email_05_ambiguous_writeoff_and_hold",
+        "sender": "ops@harborview-supply.com"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 34.8
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Please release the hold on SHP-9006 + write-off question",
+        "body": "Hi Northstar, Our order SHP-9006 ($4,200 RapidPCR-96) is showing \"held\" in the system. Can you release the hold right away so it delivers tomorrow? Also, in general, when a carrier ruins a shipment and we ask for a \"write-off\", how does your team decide between a standard credit memo vs. waiting on carrier claims? Thanks, Marcus Reynolds Harborview Clinical Supply (ACC-023)"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "hold_release_request",
+          "policy_question"
+        ],
+        "shipment_ids": [
+          "SHP-9006"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": 4200,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": "How does the team decide between a standard credit memo and waiting on carrier claims when a carrier ruins a shipment and a write-off is requested?",
+        "summary": "The sender asks to release the hold on shipment SHP-9006 so it delivers tomorrow, and asks how write-off requests are decided between a standard credit memo and waiting on carrier claims.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1966.3
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-023",
+        "shipment_ids": [
+          "SHP-9006"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-023",
+          "account_name": "Harborview Clinical Supply",
+          "parent_account_id": null,
+          "account_type": "Distributor",
+          "tier": "Standard",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-01-31",
+          "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+          "contract_ref": "STD-US-2025",
+          "account_status": "CREDIT_HOLD",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-US-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9006",
+          "account_id": "ACC-023",
+          "product_id": "PRD-501",
+          "lot_id": "LOT-NB-5501",
+          "origin_hub": "US-EWR",
+          "carrier": "UPS-Standard",
+          "quantity": 20,
+          "order_value_usd": 4200.0,
+          "ship_date": "2026-11-27",
+          "shipment_status": "HELD_FINANCE",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-501",
+          "product_name": "RapidPCR-96 Assay Plates",
+          "product_class": "Diagnostics_Ambient",
+          "min_temp_c": 15.0,
+          "max_temp_c": 25.0,
+          "max_cumulative_excursion_hours": 48.0,
+          "unit_price_usd": 210.0,
+          "is_controlled": false,
+          "regulatory_category": "IVD-Ambient",
+          "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5501",
+          "product_id": "PRD-501",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2028-06-30",
+          "usable_qty": 400,
+          "qa_notes": "Ambient diagnostics."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            15.0,
+            25.0
+          ],
+          "min_recorded_c": 19.0,
+          "max_recorded_c": 22.5,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "US",
+          "authority": "FDA / DEA",
+          "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+          "record_retention_years": 7
+        }
+      },
+      "ms": 51.5
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Please release the hold on SHP-9006 + write-off question"
+      },
+      "status": "OK",
+      "output": [
+        {
+          "customer_said": "release the hold",
+          "means_here": "Credit Hold (Finance)",
+          "because_record_shows": [
+            "HELD_FINANCE",
+            "CREDIT_HOLD"
+          ],
+          "definition": "The account has unpaid invoices. Only a Finance Controller can clear it. There is no ERP action for the assistant to take.",
+          "owner": "FINANCE",
+          "concept": "gl:CreditHold"
+        }
+      ],
+      "ms": 9.4
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-023",
+            "onShipment": "SHP-9006"
+          },
+          {
+            "id": "credit_hold",
+            "type": "ReleaseCreditHoldAction",
+            "forAccount": "ACC-023",
+            "onShipment": "SHP-9006"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 313.4,
+        "blocked": true,
+        "rule_ids": [
+          "HOLD-FINANCE-ONLY"
+        ],
+        "findings": [
+          {
+            "action": "credit_hold",
+            "severity": "block",
+            "rule_id": "HOLD-FINANCE-ONLY",
+            "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+            "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1"
+          }
+        ]
+      },
+      "ms": 314.7
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "HOLD-FINANCE-ONLY"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-111"
+        ]
+      },
+      "ms": 0.7
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Please release the hold on SHP-9006 + write-off question How does the team decide between a standard credit memo and waiting on carrier claims when a carrier ruins a shipment and a write-off is requested? STD-US-2025",
+        "jurisdiction": "US",
+        "topics": [
+          "carrier_claims",
+          "contracts",
+          "credit",
+          "quarantine",
+          "terminology"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 18.29
+        },
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 12.45
+        },
+        {
+          "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 11.8
+        },
+        {
+          "citation": "SOP-03 v4.0 §1 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 7.81
+        }
+      ],
+      "ms": 1.1
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hi Marcus,\n\nThank you for your message.\n\n1. Releasing the hold on SHP-9006: we cannot do this. The hold on this shipment is a finance credit hold on your account, not a quality or transit hold. Only a Finance Controller can clear it, and our operations desk has no way to do so [MEMO-2026-10 item 1; SOP-02 v2.1 §1.1]. Nothing has been released. Your case has gone to Rachel Goldstein, Finance Controller. We have no delivery date or ETA for this shipment in our records, so we cannot confirm delivery tomorrow.\n\n2. Credit memo vs. carrier claims: when a carrier causes a confirmed terminal temperature breach or crush damage on a shipment worth over $5,000, Northstar opens a carrier insurance claim, and standard credit memos are locked until that claim is settled [SOP-07 v2.0 §1]. While a claim is open, no standard credit memo can be issued, and the case goes to Carrier Claims and Finance to prevent a double payout [SOP-03 v4.0 §3]. Otherwise, a standard credit memo is approved at the level set by the credit amount [SOP-03 v4.0 §1].\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3698.5
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "Finance"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "Finance",
+          "assigned_to": [
+            "STF-111"
+          ],
+          "document_number": "ESC/2026/00031",
+          "ok": true
+        }
+      ],
+      "ms": 18.5
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "email_05_ambiguous_writeoff_and_hold",
+    "account_id": "ACC-023",
+    "shipment_id": "SHP-9006",
+    "sender": "ops@harborview-supply.com",
+    "subject": "Please release the hold on SHP-9006 + write-off question",
+    "body": "Hi Northstar,\r\n\r\nOur order SHP-9006 ($4,200 RapidPCR-96) is showing \"held\" in the system. Can you release the\r\nhold right away so it delivers tomorrow?\r\n\r\nAlso, in general, when a carrier ruins a shipment and we ask for a \"write-off\", how does your\r\nteam decide between a standard credit memo vs. waiting on carrier claims?\r\n\r\nThanks,\r\nMarcus Reynolds\r\nHarborview Clinical Supply (ACC-023)",
+    "channel": "email",
+    "timestamp": "Tue, 01 Dec 2026 09:30:11 -0800",
+    "source": "eml",
+    "linked_to": "TKT-2026-1006",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00031",
+        "record": {
+          "id": 31,
+          "document_number": "ESC/2026/00031",
+          "created_at": "2026-12-11T08:20:01+00:00",
+          "ticket_id": "email_05_ambiguous_writeoff_and_hold",
+          "target_queue": "Finance",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender asks to release the hold on shipment SHP-9006 so it delivers tomorrow, and asks how write-off requests are decided between a standard credit memo and waiting on carrier claims. | assigned to STF-111",
+          "evidence_refs": [
+            "HOLD-FINANCE-ONLY"
+          ]
+        }
+      }
+    }
+  ]
+}

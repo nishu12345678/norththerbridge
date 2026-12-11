@@ -1,0 +1,52 @@
+# Hermes settings for the Northstar desk. install.py merges these keys into ~/.hermes/config.yaml.
+# Principle: Hermes is the front door only. Everything that could act on its own is switched off;
+# the plugin's pre_tool_call hook blocks anything that slips through.
+
+plugins:
+  enabled:
+    - northstar-desk
+
+agent:
+  # Hermes ships with a shell, files, a browser, web search, code execution, sub-agents and
+  # scheduled jobs. A support desk needs none of them, and each is a way around the rules.
+  disabled_toolsets:
+    - terminal
+    - file
+    - browser
+    - web
+    - search
+    - x_search
+    - code_execution
+    - delegation
+    - cronjob
+    - memory
+    - skills
+    - computer_use
+    - image_gen
+    - video_gen
+    - vision
+    - video
+    - tts
+    - kanban
+    - connections
+    - session_search
+    - context_engine
+    - todo
+
+memory:
+  # Self-learning memory would let a customer's ticket text write itself into every later
+  # prompt. Off. Facts come from the ERP and the policy register, every time.
+  memory_enabled: false
+  user_profile_enabled: false
+
+skills:
+  write_approval: true          # nothing changes Hermes's own skills without a person
+
+auxiliary:
+  background_review:
+    enabled: false              # no background model reviewing chats and saving "lessons"
+
+model:
+  # Any Anthropic model works; the bar is the benchmark, not the model name.
+  provider: anthropic
+  default: claude-sonnet-5-5

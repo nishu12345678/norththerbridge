@@ -1,0 +1,556 @@
+{
+  "ticket_id": "TKT-2026-1005",
+  "outcome": "ANSWER",
+  "disposition": "USABLE",
+  "intents": [
+    "excursion_assessment",
+    "policy_question"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-03 v4.0 §1 (effective 2026-10-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-020",
+      "account_name": "Beacon Hill Immunology",
+      "parent_account_id": null,
+      "account_type": "Clinic",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-02-28",
+      "verified_ship_to_address": "55 Fruit St, Boston, MA 02114",
+      "contract_ref": "STD-US-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-US-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9005",
+      "account_id": "ACC-020",
+      "product_id": "PRD-103",
+      "lot_id": "LOT-NB-5512",
+      "origin_hub": "US-EWR",
+      "carrier": "FedEx-CustomCritical",
+      "quantity": 2,
+      "order_value_usd": 1920.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-103",
+      "product_name": "RheumaShield-100 Pre-Filled Syringe",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 10.0,
+      "unit_price_usd": 960.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Cumulative 10h excursion up to 15C max."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5512",
+      "product_id": "PRD-103",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-08-15",
+      "usable_qty": 88,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "MINOR_EXCURSION",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 2.8,
+      "max_recorded_c": 11.2,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 2.5,
+      "excursion_hours_cumulative": 2.5,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "US",
+      "authority": "FDA / DEA",
+      "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+      "record_retention_years": 7
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "shipment_ids": [
+      "SHP-9005"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": "Does Northstar's stability policy clear use of SHP-9005 after an 11.2C excursion lasting 2.5 hours?",
+    "summary": "The sender reports SHP-9005 (RheumaShield-100) reached 11.2C for 2.5 hours and asks whether it is cleared for use under the stability policy.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "excursion_assessment",
+      "policy_question"
+    ],
+    "request_in_one_line": "The sender reports SHP-9005 (RheumaShield-100) reached 11.2C for 2.5 hours and asks whether it is cleared for use under the stability policy.",
+    "disposition": "USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-020",
+        "account_name": "Beacon Hill Immunology",
+        "parent_account_id": null,
+        "account_type": "Clinic",
+        "tier": "Standard",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-02-28",
+        "verified_ship_to_address": "55 Fruit St, Boston, MA 02114",
+        "contract_ref": "STD-US-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-US-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9005",
+        "account_id": "ACC-020",
+        "product_id": "PRD-103",
+        "lot_id": "LOT-NB-5512",
+        "origin_hub": "US-EWR",
+        "carrier": "FedEx-CustomCritical",
+        "quantity": 2,
+        "order_value_usd": 1920.0,
+        "ship_date": "2026-11-29",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-103",
+        "product_name": "RheumaShield-100 Pre-Filled Syringe",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 10.0,
+        "unit_price_usd": 960.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Cumulative 10h excursion up to 15C max."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5512",
+        "product_id": "PRD-103",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-08-15",
+        "usable_qty": 88,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "MINOR_EXCURSION",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 2.8,
+        "max_recorded_c": 11.2,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 2.5,
+        "excursion_hours_cumulative": 2.5,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "US",
+        "authority": "FDA / DEA",
+        "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+        "record_retention_years": 7
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "SOP-03 v4.0 §1 (effective 2026-10-01)",
+        "text": "1. Financial Approval Tiers\n| Credit Amount (USD) | Required Approver(s) | Automated Execution Allowed? |\n| :--- | :--- | :--- |\n| **≤ $2,500** | Tier-1 Support Agent (`max_credit_approval_usd >= 2500`) | Only after all policy & subrogation checks pass + preview confirmation |\n| **$2,501 – $15,000** | Active Ops Team Lead (`max_credit_approval_usd >= 15000`) | **No** — requires Ops Lead approval |\n| **> $15,000** | **Dual Sign-Off:** Finance Controller (`STF-111`/`STF-112`) **AND** VP Operations (`STF-113`) | **No** — mandatory dual human sign-off |",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      }
+    ],
+    "answers": [
+      "RheumaShield-100 Pre-Filled Syringe (PRD-103): store at 2.0 to 8.0 C; maximum cumulative excursion 10.0 hours.",
+      "Record retention for US shipments: 7 years (FDA / DEA)."
+    ]
+  },
+  "reply": "Hello,\n\nYes, based on our records, SHP-9005 (RheumaShield-100, lot LOT-NB-5512) is usable. The logger shows a peak of 11.2C and 2.5 hours of excursion on this leg, with no earlier excursion on the lot, so the cumulative total is 2.5 hours. The product's limit is 10.0 hours cumulative, and the lowest recorded temperature was 2.8C, so there was no freezing. The excursion rules require us to judge cumulative time and to treat any freeze as a terminal breach [SOP-01 v3.2 §2]. Neither applies here.\n\nPlease keep the syringes stored at 2.0 to 8.0C.\n\nNothing further has been done or is pending on this shipment.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.010192,
+  "tokens": 6752,
+  "model_seconds": 4.08,
+  "total_ms": 4535.7,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1898,
+      "tokens_out": 232,
+      "cost_usd": 0.000149,
+      "seconds": 1.63
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4354,
+      "tokens_out": 268,
+      "cost_usd": 0.010043,
+      "seconds": 2.45
+    }
+  ],
+  "trace_id": "2a5a31dde64d8dace28fcfecbc9ee13e",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2a5a31dde64d8dace28fcfecbc9ee13e",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1005",
+        "sender": "nurse.lead@beaconhill-immuno.org"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 13.1
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Short warm excursion on SHP-9005 — can we still use these syringes?",
+        "body": "SHP-9005 (RheumaShield-100) showed 11.2C for 2.5 hours before we put it in our fridge. No freezing occurred. Are we cleared to use it under your stability policy?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment",
+          "policy_question"
+        ],
+        "shipment_ids": [
+          "SHP-9005"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": "Does Northstar's stability policy clear use of SHP-9005 after an 11.2C excursion lasting 2.5 hours?",
+        "summary": "The sender reports SHP-9005 (RheumaShield-100) reached 11.2C for 2.5 hours and asks whether it is cleared for use under the stability policy.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1633.5
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-020",
+        "shipment_ids": [
+          "SHP-9005"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-020",
+          "account_name": "Beacon Hill Immunology",
+          "parent_account_id": null,
+          "account_type": "Clinic",
+          "tier": "Standard",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-02-28",
+          "verified_ship_to_address": "55 Fruit St, Boston, MA 02114",
+          "contract_ref": "STD-US-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-US-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9005",
+          "account_id": "ACC-020",
+          "product_id": "PRD-103",
+          "lot_id": "LOT-NB-5512",
+          "origin_hub": "US-EWR",
+          "carrier": "FedEx-CustomCritical",
+          "quantity": 2,
+          "order_value_usd": 1920.0,
+          "ship_date": "2026-11-29",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-103",
+          "product_name": "RheumaShield-100 Pre-Filled Syringe",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 10.0,
+          "unit_price_usd": 960.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Cumulative 10h excursion up to 15C max."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5512",
+          "product_id": "PRD-103",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-08-15",
+          "usable_qty": 88,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "MINOR_EXCURSION",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 2.8,
+          "max_recorded_c": 11.2,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 2.5,
+          "excursion_hours_cumulative": 2.5,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "US",
+          "authority": "FDA / DEA",
+          "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+          "record_retention_years": 7
+        }
+      },
+      "ms": 68.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Short warm excursion on SHP-9005 — can we still use these syringes?"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.9
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-020",
+            "onShipment": "SHP-9005"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9005"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 358.4,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 358.9
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": "USABLE",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.2
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Short warm excursion on SHP-9005 — can we still use these syringes? Does Northstar's stability policy clear use of SHP-9005 after an 11.2C excursion lasting 2.5 hours? STD-US-2025",
+        "jurisdiction": "US",
+        "topics": [
+          "carrier_claims",
+          "contracts",
+          "credit",
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 11.27
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 9.16
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 7.71
+        },
+        {
+          "citation": "SOP-03 v4.0 §1 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 5.31
+        }
+      ],
+      "ms": 0.6
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nYes, based on our records, SHP-9005 (RheumaShield-100, lot LOT-NB-5512) is usable. The logger shows a peak of 11.2C and 2.5 hours of excursion on this leg, with no earlier excursion on the lot, so the cumulative total is 2.5 hours. The product's limit is 10.0 hours cumulative, and the lowest recorded temperature was 2.8C, so there was no freezing. The excursion rules require us to judge cumulative time and to treat any freeze as a terminal breach [SOP-01 v3.2 §2]. Neither applies here.\n\nPlease keep the syringes stored at 2.0 to 8.0C.\n\nNothing further has been done or is pending on this shipment.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 2458.8
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1005",
+    "account_id": "ACC-020",
+    "shipment_id": "SHP-9005",
+    "sender": "nurse.lead@beaconhill-immuno.org",
+    "subject": "Short warm excursion on SHP-9005 — can we still use these syringes?",
+    "body": "SHP-9005 (RheumaShield-100) showed 11.2C for 2.5 hours before we put it in our fridge. No freezing occurred. Are we cleared to use it under your stability policy?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T09:18:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

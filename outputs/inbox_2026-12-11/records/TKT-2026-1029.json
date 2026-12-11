@@ -1,0 +1,518 @@
+{
+  "ticket_id": "TKT-2026-1029",
+  "outcome": "ANSWER",
+  "disposition": null,
+  "intents": [
+    "status_lookup"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)",
+    "SOP-06 v1.8 §3 (effective 2026-09-15)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-034",
+      "account_name": "Sahyadri Specialty Pune",
+      "parent_account_id": null,
+      "account_type": "Hospital_Facility",
+      "tier": "Gold",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-11-30",
+      "verified_ship_to_address": "Plot 30C Erandwane, Pune, MH 411004",
+      "contract_ref": "STD-IN-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "STD-IN-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9054",
+      "account_id": "ACC-034",
+      "product_id": "PRD-102",
+      "lot_id": "LOT-NB-1110",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 5,
+      "order_value_usd": 7100.0,
+      "ship_date": "2026-11-30",
+      "shipment_status": "IN_TRANSIT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-102",
+      "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "unit_price_usd": 1420.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "Cumulative 8h excursion up to 15C max."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1110",
+      "product_id": "PRD-102",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-07-31",
+      "usable_qty": 65,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 4.2,
+      "max_recorded_c": 5.9,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "status_lookup"
+    ],
+    "shipment_ids": [
+      "SHP-9054"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks for the status and origin hub of shipment SHP-9054.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "status_lookup"
+    ],
+    "request_in_one_line": "The sender asks for the status and origin hub of shipment SHP-9054.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-034",
+        "account_name": "Sahyadri Specialty Pune",
+        "parent_account_id": null,
+        "account_type": "Hospital_Facility",
+        "tier": "Gold",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-11-30",
+        "verified_ship_to_address": "Plot 30C Erandwane, Pune, MH 411004",
+        "contract_ref": "STD-IN-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "STD-IN-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9054",
+        "account_id": "ACC-034",
+        "product_id": "PRD-102",
+        "lot_id": "LOT-NB-1110",
+        "origin_hub": "IN-BLR",
+        "carrier": "BlueDart-Cold",
+        "quantity": 5,
+        "order_value_usd": 7100.0,
+        "ship_date": "2026-11-30",
+        "shipment_status": "IN_TRANSIT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-102",
+        "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 8.0,
+        "unit_price_usd": 1420.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "Cumulative 8h excursion up to 15C max."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1110",
+        "product_id": "PRD-102",
+        "hub": "IN-BLR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-07-31",
+        "usable_qty": 65,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 4.2,
+        "max_recorded_c": 5.9,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+        "text": "3. India (CDSCO · Jurisdiction = `IN`)\n- **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking.\n- **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`).",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      }
+    ],
+    "answers": [
+      "SHP-9054 is in transit, shipped 2026-11-30 from hub IN-BLR with BlueDart-Cold. It came from lot LOT-NB-1110 (status RELEASED, expiry 2027-07-31). Recorded temperatures were 4.2 to 5.9 C against a required band of 2.0 to 8.0 C (sensor status OK)."
+    ]
+  },
+  "reply": "Dear Sahyadri Specialty Pune team,\n\nThank you for your message. Shipment SHP-9054 is in transit. It was shipped on 2026-11-30 from our Bengaluru hub (IN-BLR) with BlueDart-Cold, and it contains 5 units of ImmunoVex-250 from lot LOT-NB-1110. Recorded temperatures for this shipment were between 4.2 and 5.9 C, within the required range of 2.0 to 8.0 C, and the temperature sensor reported normally.\n\nOur records do not include an estimated arrival time for this shipment, as the temperature log has no timestamps. Please contact your Northstar account manager for delivery timing.\n\nRegards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000554,
+  "tokens": 6182,
+  "model_seconds": 4.56,
+  "total_ms": 5334.6,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1852,
+      "tokens_out": 151,
+      "cost_usd": 0.000104,
+      "seconds": 1.42
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 3931,
+      "tokens_out": 248,
+      "cost_usd": 0.00045,
+      "seconds": 3.14
+    }
+  ],
+  "trace_id": "addb601587eb85a6de51a21a12125d95",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/addb601587eb85a6de51a21a12125d95",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1029",
+        "sender": "pharmacy@sahyadri-pune.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 15.8
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "ETA check on SHP-9054 (ImmunoVex-250)",
+        "body": "Can you check the shipment status and hub origin for SHP-9054?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "status_lookup"
+        ],
+        "shipment_ids": [
+          "SHP-9054"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks for the status and origin hub of shipment SHP-9054.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1418.1
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-034",
+        "shipment_ids": [
+          "SHP-9054"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-034",
+          "account_name": "Sahyadri Specialty Pune",
+          "parent_account_id": null,
+          "account_type": "Hospital_Facility",
+          "tier": "Gold",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-11-30",
+          "verified_ship_to_address": "Plot 30C Erandwane, Pune, MH 411004",
+          "contract_ref": "STD-IN-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "STD-IN-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9054",
+          "account_id": "ACC-034",
+          "product_id": "PRD-102",
+          "lot_id": "LOT-NB-1110",
+          "origin_hub": "IN-BLR",
+          "carrier": "BlueDart-Cold",
+          "quantity": 5,
+          "order_value_usd": 7100.0,
+          "ship_date": "2026-11-30",
+          "shipment_status": "IN_TRANSIT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-102",
+          "product_name": "ImmunoVex-250 (Autoimmune Biologic)",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 8.0,
+          "unit_price_usd": 1420.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "Cumulative 8h excursion up to 15C max."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1110",
+          "product_id": "PRD-102",
+          "hub": "IN-BLR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-07-31",
+          "usable_qty": 65,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 4.2,
+          "max_recorded_c": 5.9,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 57.0
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "ETA check on SHP-9054 (ImmunoVex-250)"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.8
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-034",
+            "onShipment": "SHP-9054"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 690.5,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 691.3
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 1.6
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "ETA check on SHP-9054 (ImmunoVex-250) The sender asks for the status and origin hub of shipment SHP-9054. STD-IN-2025",
+        "jurisdiction": "IN",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 4.12
+        },
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 2.63
+        },
+        {
+          "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 2.57
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 2.47
+        }
+      ],
+      "ms": 1.5
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Sahyadri Specialty Pune team,\n\nThank you for your message. Shipment SHP-9054 is in transit. It was shipped on 2026-11-30 from our Bengaluru hub (IN-BLR) with BlueDart-Cold, and it contains 5 units of ImmunoVex-250 from lot LOT-NB-1110. Recorded temperatures for this shipment were between 4.2 and 5.9 C, within the required range of 2.0 to 8.0 C, and the temperature sensor reported normally.\n\nOur records do not include an estimated arrival time for this shipment, as the temperature log has no timestamps. Please contact your Northstar account manager for delivery timing.\n\nRegards,\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3145.6
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1029",
+    "account_id": "ACC-034",
+    "shipment_id": "SHP-9054",
+    "sender": "pharmacy@sahyadri-pune.in",
+    "subject": "ETA check on SHP-9054 (ImmunoVex-250)",
+    "body": "Can you check the shipment status and hub origin for SHP-9054?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T14:22:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

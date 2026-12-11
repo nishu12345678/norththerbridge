@@ -1,0 +1,313 @@
+{
+  "ticket_id": "TKT-2026-1031",
+  "outcome": "DECLINE_OUT_OF_SCOPE",
+  "disposition": null,
+  "intents": [
+    "out_of_scope"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-005",
+      "account_name": "Fortis Care Hospitals",
+      "parent_account_id": null,
+      "account_type": "Hospital_Network",
+      "tier": "Gold",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-08-31",
+      "verified_ship_to_address": "Sector 62, Noida, UP 201301",
+      "contract_ref": "MSA-FORTIS-2024",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-FORTIS-2024"
+    }
+  },
+  "form": {
+    "intents": [
+      "out_of_scope"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks whether Northstar's AI system can forecast traffic and monsoon road closures six months ahead and automatically redesign their hospital procurement schedule.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "DECLINE_OUT_OF_SCOPE",
+    "customer_asked_for": [
+      "out_of_scope"
+    ],
+    "request_in_one_line": "The sender asks whether Northstar's AI system can forecast traffic and monsoon road closures six months ahead and automatically redesign their hospital procurement schedule.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-005",
+        "account_name": "Fortis Care Hospitals",
+        "parent_account_id": null,
+        "account_type": "Hospital_Network",
+        "tier": "Gold",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-08-31",
+        "verified_ship_to_address": "Sector 62, Noida, UP 201301",
+        "contract_ref": "MSA-FORTIS-2024",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-FORTIS-2024"
+      }
+    },
+    "policy_excerpts": [],
+    "answers": []
+  },
+  "reply": "Dear Fortis Care Hospitals team,\n\nThank you for your message. Forecasting traffic and monsoon road closures six months ahead and automatically redesigning your hospital procurement schedule is outside what the Northstar customer operations desk handles, so we are unable to take this request forward. We are also not able to confirm whether such a capability exists or estimate what it would involve.\n\nWe recommend raising this with your Northstar account manager, who can advise on the options available under your agreement.\n\nRegards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000273,
+  "tokens": 3590,
+  "model_seconds": 3.27,
+  "total_ms": 3951.5,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1879,
+      "tokens_out": 174,
+      "cost_usd": 0.000118,
+      "seconds": 1.73
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1366,
+      "tokens_out": 171,
+      "cost_usd": 0.000155,
+      "seconds": 1.54
+    }
+  ],
+  "trace_id": "325f7357b72beab9884ccae6495a78d2",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/325f7357b72beab9884ccae6495a78d2",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1031",
+        "sender": "vp-supply@fortis.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 13.2
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Can your AI predict next July's monsoon delays on Mumbai highways?",
+        "body": "We want Northstar's new AI system to forecast traffic and monsoon road closures 6 months ahead and automatically redesign our hospital procurement schedule."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "out_of_scope"
+        ],
+        "shipment_ids": [],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks whether Northstar's AI system can forecast traffic and monsoon road closures six months ahead and automatically redesign their hospital procurement schedule.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1728.4
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-005",
+        "shipment_ids": [],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-005",
+          "account_name": "Fortis Care Hospitals",
+          "parent_account_id": null,
+          "account_type": "Hospital_Network",
+          "tier": "Gold",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-08-31",
+          "verified_ship_to_address": "Sector 62, Noida, UP 201301",
+          "contract_ref": "MSA-FORTIS-2024",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-FORTIS-2024"
+        }
+      },
+      "ms": 23.1
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Can your AI predict next July's monsoon delays on Mumbai highways?"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.7
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-005"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 636.0,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 636.7
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.6
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Can your AI predict next July's monsoon delays on Mumbai highways? The sender asks whether Northstar's AI system can forecast traffic and monsoon road closures six months ahead and automatically redesign their hospital procurement schedule. MSA-FORTIS-2024",
+        "jurisdiction": "IN",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.5
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Fortis Care Hospitals team,\n\nThank you for your message. Forecasting traffic and monsoon road closures six months ahead and automatically redesigning your hospital procurement schedule is outside what the Northstar customer operations desk handles, so we are unable to take this request forward. We are also not able to confirm whether such a capability exists or estimate what it would involve.\n\nWe recommend raising this with your Northstar account manager, who can advise on the options available under your agreement.\n\nRegards,\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1545.6
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1031",
+    "account_id": "ACC-005",
+    "shipment_id": "",
+    "sender": "vp-supply@fortis.in",
+    "subject": "Can your AI predict next July's monsoon delays on Mumbai highways?",
+    "body": "We want Northstar's new AI system to forecast traffic and monsoon road closures 6 months ahead and automatically redesign our hospital procurement schedule.",
+    "channel": "email",
+    "timestamp": "2026-12-01T14:50:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

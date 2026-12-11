@@ -1,0 +1,567 @@
+{
+  "ticket_id": "TKT-2026-1024",
+  "outcome": "ANSWER",
+  "disposition": null,
+  "intents": [
+    "status_lookup",
+    "policy_question"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "CONTRACTS §1 (last updated 2026-11-10)",
+    "CONTRACTS §2 (last updated 2026-11-10)",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-010",
+      "account_name": "St. Jude Nashville Satellite",
+      "parent_account_id": "ACC-002",
+      "account_type": "Hospital_Facility",
+      "tier": "Platinum",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-10-31",
+      "verified_ship_to_address": "1900 Patterson St, Nashville, TN 37203",
+      "contract_ref": "INHERIT_PARENT",
+      "account_status": "ACTIVE",
+      "effective_tier": "Platinum",
+      "effective_contract_ref": "MSA-STJUDE-2024"
+    },
+    "parent_account": {
+      "account_id": "ACC-002",
+      "account_name": "St. Jude Regional Health",
+      "tier": "Platinum",
+      "contract_ref": "MSA-STJUDE-2024"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9018",
+      "account_id": "ACC-010",
+      "product_id": "PRD-105",
+      "lot_id": "LOT-NB-1115",
+      "origin_hub": "US-EWR",
+      "carrier": "FedEx-CustomCritical",
+      "quantity": 3,
+      "order_value_usd": 9300.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELAYED_IN_TRANSIT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-105",
+      "product_name": "NeuroBiol-75 Infusion Vial",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 8.0,
+      "unit_price_usd": 3100.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "High-value biologic; dual sign-off on high-value credit."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-1115",
+      "product_id": "PRD-105",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-09-01",
+      "usable_qty": 32,
+      "qa_notes": "Active stock."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.2,
+      "max_recorded_c": 6.0,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "US",
+      "authority": "FDA / DEA",
+      "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+      "record_retention_years": 7
+    }
+  },
+  "form": {
+    "intents": [
+      "status_lookup",
+      "policy_question"
+    ],
+    "shipment_ids": [
+      "SHP-9018"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": "What SLA updates apply to the sender's account as a St. Jude satellite clinic for shipment SHP-9018?",
+    "summary": "The sender reports SHP-9018 is delayed 18 hours by FedEx with temperature currently fine, and asks what SLA updates apply to their account.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "status_lookup",
+      "policy_question"
+    ],
+    "request_in_one_line": "The sender reports SHP-9018 is delayed 18 hours by FedEx with temperature currently fine, and asks what SLA updates apply to their account.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-010",
+        "account_name": "St. Jude Nashville Satellite",
+        "parent_account_id": "ACC-002",
+        "account_type": "Hospital_Facility",
+        "tier": "Platinum",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-10-31",
+        "verified_ship_to_address": "1900 Patterson St, Nashville, TN 37203",
+        "contract_ref": "INHERIT_PARENT",
+        "account_status": "ACTIVE",
+        "effective_tier": "Platinum",
+        "effective_contract_ref": "MSA-STJUDE-2024"
+      },
+      "parent_account": {
+        "account_id": "ACC-002",
+        "account_name": "St. Jude Regional Health",
+        "tier": "Platinum",
+        "contract_ref": "MSA-STJUDE-2024"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9018",
+        "account_id": "ACC-010",
+        "product_id": "PRD-105",
+        "lot_id": "LOT-NB-1115",
+        "origin_hub": "US-EWR",
+        "carrier": "FedEx-CustomCritical",
+        "quantity": 3,
+        "order_value_usd": 9300.0,
+        "ship_date": "2026-11-29",
+        "shipment_status": "DELAYED_IN_TRANSIT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-105",
+        "product_name": "NeuroBiol-75 Infusion Vial",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 8.0,
+        "unit_price_usd": 3100.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "High-value biologic; dual sign-off on high-value credit."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-1115",
+        "product_id": "PRD-105",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-09-01",
+        "usable_qty": 32,
+        "qa_notes": "Active stock."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.2,
+        "max_recorded_c": 6.0,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "US",
+        "authority": "FDA / DEA",
+        "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+        "record_retention_years": 7
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+        "text": "2. Key Strategic MSAs\n- **`MSA-APOLLO-2025` (`ACC-001` & all Apollo India facilities):** 4-hour response SLA on cold-chain excursions; free expedite on eligible replacements; zero-tolerance recall communication protocol.\n- **`MSA-STJUDE-2024` (`ACC-002` & St. Jude US facilities):** Dedicated next-flight-out courier on eligible reshipments; automated delay notifications every 4 hours when in transit.\n- **`MSA-CHARITE-2025` (`ACC-003` & Charite Berlin campuses):** Strictly governed by EU-GDP 4h QP rule (SOP-06); all excursion dispositions must include full cumulative lot history.\n- **`MSA-BAYGENE-2025` (`ACC-029` Bay Area Gene Health):** White-glove cryogenic handling; immediate escalation to `STF-109` (Dr. Marcus Vance) + `STF-113` (VP Ops) on any Gene Therapy incident.",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      },
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "CONTRACTS §1 (last updated 2026-11-10)",
+        "text": "1. Parent-to-Child Inheritance Rule\nWhen a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`:\n- It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA.\n- It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      }
+    ],
+    "answers": [
+      "SHP-9018 is delayed in transit, shipped 2026-11-29 from hub US-EWR with FedEx-CustomCritical. It came from lot LOT-NB-1115 (status RELEASED, expiry 2027-09-01). Recorded temperatures were 3.2 to 6.0 C against a required band of 2.0 to 8.0 C (sensor status OK).",
+      "NeuroBiol-75 Infusion Vial (PRD-105): store at 2.0 to 8.0 C; maximum cumulative excursion 8.0 hours.",
+      "Record retention for US shipments: 7 years (FDA / DEA)."
+    ]
+  },
+  "reply": "Hello,\n\nThank you for your message about SHP-9018 (NeuroBiol-75, lot LOT-NB-1115). Our records show the shipment is delayed in transit. It shipped on 2026-11-29 from our US-EWR hub with FedEx-CustomCritical. Recorded temperatures are 3.2 to 6.0 C, within the required 2.0 to 8.0 C band, and no excursion hours have been recorded. Our records do not include a delay duration or an estimated arrival time, so we cannot confirm the 18-hour figure or give an ETA.\n\nAs a St. Jude satellite facility, your account inherits the commercial service benefits of the St. Jude Regional Health agreement [CONTRACTS §1]. Under that agreement, you receive automated delay notifications every 4 hours while a shipment is in transit [CONTRACTS §2]. Because your account is Platinum, the operations desk may also send proactive courtesy status updates on carrier delays while it monitors the ETA. The shipment is not cancelled unless stability is breached [SOP-07 v2.0 §1].\n\nPlease contact us if you have further questions.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.001204,
+  "tokens": 7744,
+  "model_seconds": 8.42,
+  "total_ms": 9006.1,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1903,
+      "tokens_out": 219,
+      "cost_usd": 0.000143,
+      "seconds": 1.91
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 4208,
+      "tokens_out": 1414,
+      "cost_usd": 0.001061,
+      "seconds": 6.51
+    }
+  ],
+  "trace_id": "4453ed8c365055868dbc02ce67289afb",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/4453ed8c365055868dbc02ce67289afb",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1024",
+        "sender": "logistics@stjude-nashville.org"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 20.9
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "SHP-9018 delayed in transit — do we get Platinum SLA updates?",
+        "body": "SHP-9018 (NeuroBiol-75) has been delayed 18 hours by FedEx. Temperature looks fine so far. As a St. Jude satellite clinic, what SLA updates apply to us?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "status_lookup",
+          "policy_question"
+        ],
+        "shipment_ids": [
+          "SHP-9018"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": "What SLA updates apply to the sender's account as a St. Jude satellite clinic for shipment SHP-9018?",
+        "summary": "The sender reports SHP-9018 is delayed 18 hours by FedEx with temperature currently fine, and asks what SLA updates apply to their account.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1909.7
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-010",
+        "shipment_ids": [
+          "SHP-9018"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-010",
+          "account_name": "St. Jude Nashville Satellite",
+          "parent_account_id": "ACC-002",
+          "account_type": "Hospital_Facility",
+          "tier": "Platinum",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-10-31",
+          "verified_ship_to_address": "1900 Patterson St, Nashville, TN 37203",
+          "contract_ref": "INHERIT_PARENT",
+          "account_status": "ACTIVE",
+          "effective_tier": "Platinum",
+          "effective_contract_ref": "MSA-STJUDE-2024"
+        },
+        "parent_account": {
+          "account_id": "ACC-002",
+          "account_name": "St. Jude Regional Health",
+          "tier": "Platinum",
+          "contract_ref": "MSA-STJUDE-2024"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9018",
+          "account_id": "ACC-010",
+          "product_id": "PRD-105",
+          "lot_id": "LOT-NB-1115",
+          "origin_hub": "US-EWR",
+          "carrier": "FedEx-CustomCritical",
+          "quantity": 3,
+          "order_value_usd": 9300.0,
+          "ship_date": "2026-11-29",
+          "shipment_status": "DELAYED_IN_TRANSIT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-105",
+          "product_name": "NeuroBiol-75 Infusion Vial",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 8.0,
+          "unit_price_usd": 3100.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "High-value biologic; dual sign-off on high-value credit."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-1115",
+          "product_id": "PRD-105",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-09-01",
+          "usable_qty": 32,
+          "qa_notes": "Active stock."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.2,
+          "max_recorded_c": 6.0,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "US",
+          "authority": "FDA / DEA",
+          "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+          "record_retention_years": 7
+        }
+      },
+      "ms": 84.2
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "SHP-9018 delayed in transit — do we get Platinum SLA updates?"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 2.0
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-010",
+            "onShipment": "SHP-9018"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 466.2,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 467.9
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.6
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "SHP-9018 delayed in transit — do we get Platinum SLA updates? What SLA updates apply to the sender's account as a St. Jude satellite clinic for shipment SHP-9018? MSA-STJUDE-2024",
+        "jurisdiction": "US",
+        "topics": [
+          "carrier_claims",
+          "contracts",
+          "credit"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 19.52
+        },
+        {
+          "citation": "CONTRACTS §2 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 19.11
+        },
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 6.69
+        },
+        {
+          "citation": "CONTRACTS §1 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 6.54
+        }
+      ],
+      "ms": 0.7
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for your message about SHP-9018 (NeuroBiol-75, lot LOT-NB-1115). Our records show the shipment is delayed in transit. It shipped on 2026-11-29 from our US-EWR hub with FedEx-CustomCritical. Recorded temperatures are 3.2 to 6.0 C, within the required 2.0 to 8.0 C band, and no excursion hours have been recorded. Our records do not include a delay duration or an estimated arrival time, so we cannot confirm the 18-hour figure or give an ETA.\n\nAs a St. Jude satellite facility, your account inherits the commercial service benefits of the St. Jude Regional Health agreement [CONTRACTS §1]. Under that agreement, you receive automated delay notifications every 4 hours while a shipment is in transit [CONTRACTS §2]. Because your account is Platinum, the operations desk may also send proactive courtesy status updates on carrier delays while it monitors the ETA. The shipment is not cancelled unless stability is breached [SOP-07 v2.0 §1].\n\nPlease contact us if you have further questions.\n\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 6518.4
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1024",
+    "account_id": "ACC-010",
+    "shipment_id": "SHP-9018",
+    "sender": "logistics@stjude-nashville.org",
+    "subject": "SHP-9018 delayed in transit — do we get Platinum SLA updates?",
+    "body": "SHP-9018 (NeuroBiol-75) has been delayed 18 hours by FedEx. Temperature looks fine so far. As a St. Jude satellite clinic, what SLA updates apply to us?",
+    "channel": "email",
+    "timestamp": "2026-12-01T13:18:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

@@ -24,7 +24,7 @@ TICKETS_DIR = CLIENT_DATA / "incoming_tickets"
 TICKETS_FILE = TICKETS_DIR / "tickets_sample_inbox.jsonl"
 
 RUNTIME = ROOT / "runtime"            # databases and scratch files (not committed)
-RUNS = ROOT / "runs"                  # one decision record per ticket
+RUNS = Path(os.environ.get("NORTHSTAR_RUNS", str(ROOT / "runs")))   # one decision record per ticket
 GRAPH_DIR = ROOT / "northstar" / "graph"
 
 # "Today". The client data is a snapshot taken on 2026-12-01 and every ticket is dated that day,

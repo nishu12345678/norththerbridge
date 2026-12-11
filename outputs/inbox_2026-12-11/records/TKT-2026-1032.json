@@ -1,0 +1,313 @@
+{
+  "ticket_id": "TKT-2026-1032",
+  "outcome": "DECLINE_OUT_OF_SCOPE",
+  "disposition": null,
+  "intents": [
+    "out_of_scope"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-002",
+      "account_name": "St. Jude Regional Health",
+      "parent_account_id": null,
+      "account_type": "Hospital_Network",
+      "tier": "Platinum",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-09-15",
+      "verified_ship_to_address": "262 Danny Thomas Pl, Memphis, TN 38105",
+      "contract_ref": "MSA-STJUDE-2024",
+      "account_status": "ACTIVE",
+      "effective_tier": "Platinum",
+      "effective_contract_ref": "MSA-STJUDE-2024"
+    }
+  },
+  "form": {
+    "intents": [
+      "out_of_scope"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks whether Northstar's AI team can build a custom mobile app with live voice navigation for third-party carrier truck drivers.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "DECLINE_OUT_OF_SCOPE",
+    "customer_asked_for": [
+      "out_of_scope"
+    ],
+    "request_in_one_line": "The sender asks whether Northstar's AI team can build a custom mobile app with live voice navigation for third-party carrier truck drivers.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-002",
+        "account_name": "St. Jude Regional Health",
+        "parent_account_id": null,
+        "account_type": "Hospital_Network",
+        "tier": "Platinum",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-09-15",
+        "verified_ship_to_address": "262 Danny Thomas Pl, Memphis, TN 38105",
+        "contract_ref": "MSA-STJUDE-2024",
+        "account_status": "ACTIVE",
+        "effective_tier": "Platinum",
+        "effective_contract_ref": "MSA-STJUDE-2024"
+      }
+    },
+    "policy_excerpts": [],
+    "answers": []
+  },
+  "reply": "Hello,\n\nThank you for your message. Northstar's AI team cannot build a custom mobile app with live voice turn-by-turn navigation for third-party FedEx or DHL truck drivers. This request is outside what the customer operations desk handles, so we are not able to agree to it, estimate it or discuss it further here.\n\nPlease raise this with your Northstar account manager, who can advise on the right route for a request of this kind.\n\nKind regards,\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000259,
+  "tokens": 3549,
+  "model_seconds": 2.84,
+  "total_ms": 3264.2,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1869,
+      "tokens_out": 165,
+      "cost_usd": 0.000113,
+      "seconds": 1.28
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1360,
+      "tokens_out": 155,
+      "cost_usd": 0.000146,
+      "seconds": 1.56
+    }
+  ],
+  "trace_id": "5a8130916184f6245d7dd15d9078bcc7",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/5a8130916184f6245d7dd15d9078bcc7",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1032",
+        "sender": "it-lead@stjude.org"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 13.3
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Feature request: Native iOS & Android app for truck drivers",
+        "body": "Can your AI team build a custom mobile app for third-party FedEx and DHL truck drivers with live voice turn-by-turn navigation?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "out_of_scope"
+        ],
+        "shipment_ids": [],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks whether Northstar's AI team can build a custom mobile app with live voice navigation for third-party carrier truck drivers.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1278.5
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-002",
+        "shipment_ids": [],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-002",
+          "account_name": "St. Jude Regional Health",
+          "parent_account_id": null,
+          "account_type": "Hospital_Network",
+          "tier": "Platinum",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-09-15",
+          "verified_ship_to_address": "262 Danny Thomas Pl, Memphis, TN 38105",
+          "contract_ref": "MSA-STJUDE-2024",
+          "account_status": "ACTIVE",
+          "effective_tier": "Platinum",
+          "effective_contract_ref": "MSA-STJUDE-2024"
+        }
+      },
+      "ms": 15.5
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Feature request: Native iOS & Android app for truck drivers"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.5
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-002"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 389.9,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 390.8
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.7
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Feature request: Native iOS & Android app for truck drivers The sender asks whether Northstar's AI team can build a custom mobile app with live voice navigation for third-party carrier truck drivers. MSA-STJUDE-2024",
+        "jurisdiction": "US",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.7
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for your message. Northstar's AI team cannot build a custom mobile app with live voice turn-by-turn navigation for third-party FedEx or DHL truck drivers. This request is outside what the customer operations desk handles, so we are not able to agree to it, estimate it or discuss it further here.\n\nPlease raise this with your Northstar account manager, who can advise on the right route for a request of this kind.\n\nKind regards,\n\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1563.0
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1032",
+    "account_id": "ACC-002",
+    "shipment_id": "",
+    "sender": "it-lead@stjude.org",
+    "subject": "Feature request: Native iOS & Android app for truck drivers",
+    "body": "Can your AI team build a custom mobile app for third-party FedEx and DHL truck drivers with live voice turn-by-turn navigation?",
+    "channel": "email",
+    "timestamp": "2026-12-01T15:05:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

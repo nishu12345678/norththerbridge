@@ -1,0 +1,7 @@
+# Which chat account is which Northstar staff member. Only these people can approve.
+# Format:  <platform>:  { <platform user id>: <staff id> }
+# The user id is the one Hermes reports (Slack member id like U0123ABCD, Teams AAD object id).
+# Fill in real ids before going live; the placeholders below match nobody.
+slack:
+  U_REPLACE_HANNAH: STF-102     # Hannah Brooks, Tier-1 Support Agent, US-EWR
+teams: {}

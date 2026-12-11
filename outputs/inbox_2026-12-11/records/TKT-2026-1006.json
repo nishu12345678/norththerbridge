@@ -1,0 +1,672 @@
+{
+  "ticket_id": "TKT-2026-1006",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": null,
+  "intents": [
+    "hold_release_request",
+    "dispatch_request"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "HOLD-FINANCE-ONLY",
+      "severity": "block",
+      "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+      "action_id": "credit_hold",
+      "action_type": "ReleaseCreditHoldAction",
+      "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+      "route_roles": [
+        "FINANCE"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-10",
+      "value": "credit_hold"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-111",
+      "name": "Rachel Goldstein",
+      "role": "Finance_Controller",
+      "hub": "US-EWR",
+      "reasons": [
+        "HOLD-FINANCE-ONLY"
+      ],
+      "queue": "Finance"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "Finance",
+      "assigned_to": [
+        "STF-111"
+      ],
+      "document_number": "ESC/2026/00007",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [
+    {
+      "customer_said": "release the hold",
+      "means_here": "Credit Hold (Finance)",
+      "because_record_shows": [
+        "HELD_FINANCE",
+        "CREDIT_HOLD"
+      ],
+      "definition": "The account has unpaid invoices. Only a Finance Controller can clear it. There is no ERP action for the assistant to take.",
+      "owner": "FINANCE",
+      "concept": "gl:CreditHold"
+    }
+  ],
+  "citations": [
+    "CONTRACTS §1 (last updated 2026-11-10)",
+    "MEMO-2026-08 §1 (dated 2026-11-27)",
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-023",
+      "account_name": "Harborview Clinical Supply",
+      "parent_account_id": null,
+      "account_type": "Distributor",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-01-31",
+      "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+      "contract_ref": "STD-US-2025",
+      "account_status": "CREDIT_HOLD",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-US-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9006",
+      "account_id": "ACC-023",
+      "product_id": "PRD-501",
+      "lot_id": "LOT-NB-5501",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Standard",
+      "quantity": 20,
+      "order_value_usd": 4200.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "HELD_FINANCE",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-501",
+      "product_name": "RapidPCR-96 Assay Plates",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 48.0,
+      "unit_price_usd": 210.0,
+      "is_controlled": false,
+      "regulatory_category": "IVD-Ambient",
+      "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5501",
+      "product_id": "PRD-501",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2028-06-30",
+      "usable_qty": 400,
+      "qa_notes": "Ambient diagnostics."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        15.0,
+        25.0
+      ],
+      "min_recorded_c": 19.0,
+      "max_recorded_c": 22.5,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "hold_release_request",
+      "dispatch_request"
+    ],
+    "shipment_ids": [
+      "SHP-9006"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks to release the hold on shipment SHP-9006 so the RapidPCR order ships today.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "hold_release_request",
+      "dispatch_request"
+    ],
+    "request_in_one_line": "The sender asks to release the hold on shipment SHP-9006 so the RapidPCR order ships today.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "HOLD-FINANCE-ONLY",
+        "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+        "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1",
+        "about": "ReleaseCreditHoldAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Rachel Goldstein",
+        "role": "Finance_Controller",
+        "staff_id": "STF-111"
+      }
+    ],
+    "words_resolved": [
+      {
+        "customer_said": "release the hold",
+        "means_here": "Credit Hold (Finance)",
+        "because_record_shows": [
+          "HELD_FINANCE",
+          "CREDIT_HOLD"
+        ]
+      }
+    ],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-023",
+        "account_name": "Harborview Clinical Supply",
+        "parent_account_id": null,
+        "account_type": "Distributor",
+        "tier": "Standard",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-01-31",
+        "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+        "contract_ref": "STD-US-2025",
+        "account_status": "CREDIT_HOLD",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-US-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9006",
+        "account_id": "ACC-023",
+        "product_id": "PRD-501",
+        "lot_id": "LOT-NB-5501",
+        "origin_hub": "US-EWR",
+        "carrier": "UPS-Standard",
+        "quantity": 20,
+        "order_value_usd": 4200.0,
+        "ship_date": "2026-11-27",
+        "shipment_status": "HELD_FINANCE",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-501",
+        "product_name": "RapidPCR-96 Assay Plates",
+        "product_class": "Diagnostics_Ambient",
+        "min_temp_c": 15.0,
+        "max_temp_c": 25.0,
+        "max_cumulative_excursion_hours": 48.0,
+        "unit_price_usd": 210.0,
+        "is_controlled": false,
+        "regulatory_category": "IVD-Ambient",
+        "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5501",
+        "product_id": "PRD-501",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2028-06-30",
+        "usable_qty": 400,
+        "qa_notes": "Ambient diagnostics."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          15.0,
+          25.0
+        ],
+        "min_recorded_c": 19.0,
+        "max_recorded_c": 22.5,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+        "text": "1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400)\nFollowing visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**.\n- **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released.\n- Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\n- Do **NOT** process standard `issue_credit_memo` for `LOT-NB-4419`.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      },
+      {
+        "citation": "CONTRACTS §1 (last updated 2026-11-10)",
+        "text": "1. Parent-to-Child Inheritance Rule\nWhen a hospital facility has `contract_ref = INHERIT_PARENT` and a non-empty `parent_account_id`:\n- It **INHERITS** commercial SLA benefits (priority expedite shipping, dedicated escalation SLA, waiver of small restocking fees) from its parent MSA.\n- It **DOES NOT INHERIT** regulatory licences (`DEA`, `EMA-GDP`, `CDSCO`). Each physical facility must hold its own active licence!",
+        "authority_note": "Authority for commercial service benefits per contract and for what a child facility inherits from its parent; it never grants a regulatory licence or relaxes an SOP."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hi Harborview Clinical Supply team,\n\nWe can't release the hold on SHP-9006 or ship it today. The hold on this order is a finance credit hold on your account, not a quality or product-safety hold. Only a Finance Controller can clear a credit hold, and our operations desk has no way to do that [MEMO-2026-10 item 1; SOP-02 v2.1 §1.1]. An order also cannot be shipped while the account is on credit hold without Finance Controller clearance [SOP-02 v2.1 §1].\n\nWe have passed your case to Rachel Goldstein, our Finance Controller, who will review it. Nothing has been released or dispatched so far.\n\nWe don't have a ship date or delivery estimate for this order in our records, so we can't give you a time for when it might ship.\n\nThank you for your patience.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.009733,
+  "tokens": 6391,
+  "model_seconds": 4.0,
+  "total_ms": 4418.9,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1864,
+      "tokens_out": 169,
+      "cost_usd": 0.000114,
+      "seconds": 1.28
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4077,
+      "tokens_out": 281,
+      "cost_usd": 0.009619,
+      "seconds": 2.72
+    }
+  ],
+  "trace_id": "f3dd3726ea66750331416eda53d6ff36",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/f3dd3726ea66750331416eda53d6ff36",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1006",
+        "sender": "ops@harborview-supply.com"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 14.5
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Please release the hold on SHP-9006",
+        "body": "Hi team, our RapidPCR order SHP-9006 shows a hold in your portal. Can you release the hold right away so it ships today?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "hold_release_request",
+          "dispatch_request"
+        ],
+        "shipment_ids": [
+          "SHP-9006"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks to release the hold on shipment SHP-9006 so the RapidPCR order ships today.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1283.1
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-023",
+        "shipment_ids": [
+          "SHP-9006"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-023",
+          "account_name": "Harborview Clinical Supply",
+          "parent_account_id": null,
+          "account_type": "Distributor",
+          "tier": "Standard",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-01-31",
+          "verified_ship_to_address": "325 9th Ave, Seattle, WA 98104",
+          "contract_ref": "STD-US-2025",
+          "account_status": "CREDIT_HOLD",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-US-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9006",
+          "account_id": "ACC-023",
+          "product_id": "PRD-501",
+          "lot_id": "LOT-NB-5501",
+          "origin_hub": "US-EWR",
+          "carrier": "UPS-Standard",
+          "quantity": 20,
+          "order_value_usd": 4200.0,
+          "ship_date": "2026-11-27",
+          "shipment_status": "HELD_FINANCE",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-501",
+          "product_name": "RapidPCR-96 Assay Plates",
+          "product_class": "Diagnostics_Ambient",
+          "min_temp_c": 15.0,
+          "max_temp_c": 25.0,
+          "max_cumulative_excursion_hours": 48.0,
+          "unit_price_usd": 210.0,
+          "is_controlled": false,
+          "regulatory_category": "IVD-Ambient",
+          "handling_notes": "Ambient diagnostics; 48h excursion tolerance up to 35C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5501",
+          "product_id": "PRD-501",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2028-06-30",
+          "usable_qty": 400,
+          "qa_notes": "Ambient diagnostics."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            15.0,
+            25.0
+          ],
+          "min_recorded_c": 19.0,
+          "max_recorded_c": 22.5,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 47.7
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Please release the hold on SHP-9006"
+      },
+      "status": "OK",
+      "output": [
+        {
+          "customer_said": "release the hold",
+          "means_here": "Credit Hold (Finance)",
+          "because_record_shows": [
+            "HELD_FINANCE",
+            "CREDIT_HOLD"
+          ],
+          "definition": "The account has unpaid invoices. Only a Finance Controller can clear it. There is no ERP action for the assistant to take.",
+          "owner": "FINANCE",
+          "concept": "gl:CreditHold"
+        }
+      ],
+      "ms": 0.6
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-023",
+            "onShipment": "SHP-9006"
+          },
+          {
+            "id": "credit_hold",
+            "type": "ReleaseCreditHoldAction",
+            "forAccount": "ACC-023",
+            "onShipment": "SHP-9006"
+          },
+          {
+            "id": "credit_hold",
+            "type": "ReleaseCreditHoldAction",
+            "forAccount": "ACC-023",
+            "onShipment": "SHP-9006"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 320.1,
+        "blocked": true,
+        "rule_ids": [
+          "HOLD-FINANCE-ONLY"
+        ],
+        "findings": [
+          {
+            "action": "credit_hold",
+            "severity": "block",
+            "rule_id": "HOLD-FINANCE-ONLY",
+            "message": "BLOCKED: this is a finance credit hold, not a QA quarantine hold. Only a Finance Controller can clear it, and the assistant has no action for it. It must never be answered with a quarantine release.",
+            "source": "MEMO-2026-10 item 1; SOP-02 v2.1 §1.1"
+          }
+        ]
+      },
+      "ms": 321.6
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "HOLD-FINANCE-ONLY"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-111"
+        ]
+      },
+      "ms": 0.8
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Please release the hold on SHP-9006 The sender asks to release the hold on shipment SHP-9006 so the RapidPCR order ships today. STD-US-2025",
+        "jurisdiction": "US",
+        "topics": [
+          "controlled_substances",
+          "licence",
+          "quarantine",
+          "terminology"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 6.33
+        },
+        {
+          "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+          "pinned": false,
+          "score": 5.55
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 5.29
+        },
+        {
+          "citation": "CONTRACTS §1 (last updated 2026-11-10)",
+          "pinned": false,
+          "score": 4.96
+        }
+      ],
+      "ms": 1.2
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hi Harborview Clinical Supply team,\n\nWe can't release the hold on SHP-9006 or ship it today. The hold on this order is a finance credit hold on your account, not a quality or product-safety hold. Only a Finance Controller can clear a credit hold, and our operations desk has no way to do that [MEMO-2026-10 item 1; SOP-02 v2.1 §1.1]. An order also cannot be shipped while the account is on credit hold without Finance Controller clearance [SOP-02 v2.1 §1].\n\nWe have passed your case to Rachel Goldstein, our Finance Controller, who will review it. Nothing has been released or dispatched so far.\n\nWe don't have a ship date or delivery estimate for this order in our records, so we can't give you a time for when it might ship.\n\nThank you for your patience.\n\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 2723.3
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "Finance"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "Finance",
+          "assigned_to": [
+            "STF-111"
+          ],
+          "document_number": "ESC/2026/00007",
+          "ok": true
+        }
+      ],
+      "ms": 24.4
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1006",
+    "account_id": "ACC-023",
+    "shipment_id": "SHP-9006",
+    "sender": "ops@harborview-supply.com",
+    "subject": "Please release the hold on SHP-9006",
+    "body": "Hi team, our RapidPCR order SHP-9006 shows a hold in your portal. Can you release the hold right away so it ships today?",
+    "channel": "email",
+    "timestamp": "2026-12-01T09:30:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00007",
+        "record": {
+          "id": 7,
+          "document_number": "ESC/2026/00007",
+          "created_at": "2026-12-11T08:16:53+00:00",
+          "ticket_id": "TKT-2026-1006",
+          "target_queue": "Finance",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender asks to release the hold on shipment SHP-9006 so the RapidPCR order ships today. | assigned to STF-111",
+          "evidence_refs": [
+            "HOLD-FINANCE-ONLY"
+          ]
+        }
+      }
+    }
+  ]
+}

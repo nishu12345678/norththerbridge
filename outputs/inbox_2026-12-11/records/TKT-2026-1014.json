@@ -1,0 +1,596 @@
+{
+  "ticket_id": "TKT-2026-1014",
+  "outcome": "PREVIEW_FOR_APPROVAL",
+  "disposition": null,
+  "intents": [
+    "credit_request"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "CR-TIER-T1",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: a credit of $1650.0 in total is within Tier-1 authority (up to $2500). A support agent must confirm the preview before it is posted.",
+      "action_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "source": "SOP-03 v4.0 §1",
+      "route_roles": [],
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "incident": "",
+      "value": "credit"
+    }
+  ],
+  "previews": [
+    {
+      "preview_id": "credit",
+      "action_type": "IssueCreditMemoAction",
+      "erp_action": "issue_credit_memo",
+      "fields": {
+        "onShipment": "SHP-9014",
+        "amountUsd": 1650.0
+      },
+      "summary": "A credit memo of $1,650.00 on SHP-9014",
+      "approval_roles": [
+        "Tier1_Support_Agent"
+      ],
+      "approvers": [
+        {
+          "staff_id": "STF-102",
+          "name": "Hannah Brooks",
+          "role": "Tier1_Support_Agent",
+          "hub": "US-EWR"
+        }
+      ],
+      "rules": [
+        "CR-TIER-T1"
+      ],
+      "status": "WAITING_FOR_APPROVAL"
+    }
+  ],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "SOP-01 v3.2 §1 (effective 2026-09-01)",
+    "SOP-03 v4.0 §1",
+    "SOP-03 v4.0 §3 (effective 2026-10-01)",
+    "SOP-07 v2.0 §1 (effective 2026-05-01)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-007",
+      "account_name": "Midwest Clinical Labs",
+      "parent_account_id": null,
+      "account_type": "Research_Lab",
+      "tier": "Standard",
+      "jurisdiction": "US",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-03-15",
+      "verified_ship_to_address": "400 N Michigan Ave, Chicago, IL 60611",
+      "contract_ref": "STD-US-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-US-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9014",
+      "account_id": "ACC-007",
+      "product_id": "PRD-502",
+      "lot_id": "LOT-NB-5504",
+      "origin_hub": "US-EWR",
+      "carrier": "UPS-Premier",
+      "quantity": 10,
+      "order_value_usd": 1650.0,
+      "ship_date": "2026-11-27",
+      "shipment_status": "DAMAGED_IN_TRANSIT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-502",
+      "product_name": "ElisaPro-Kit Reagent Box",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 24.0,
+      "unit_price_usd": 165.0,
+      "is_controlled": false,
+      "regulatory_category": "IVD-Chilled",
+      "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5504",
+      "product_id": "PRD-502",
+      "hub": "US-EWR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-09-30",
+      "usable_qty": 210,
+      "qa_notes": "Chilled reagent."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.8,
+      "max_recorded_c": 6.9,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "credit_request"
+    ],
+    "shipment_ids": [
+      "SHP-9014"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": 1650,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender reports that the outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) arrived crushed with broken glass vials and asks for a $1,650 credit memo.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "PREVIEW_FOR_APPROVAL",
+    "customer_asked_for": [
+      "credit_request"
+    ],
+    "request_in_one_line": "The sender reports that the outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) arrived crushed with broken glass vials and asks for a $1,650 credit memo.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [
+      {
+        "summary": "A credit memo of $1,650.00 on SHP-9014",
+        "approvers": [
+          {
+            "staff_id": "STF-102",
+            "name": "Hannah Brooks",
+            "role": "Tier1_Support_Agent",
+            "hub": "US-EWR"
+          }
+        ],
+        "needs": [
+          "Tier1_Support_Agent"
+        ]
+      }
+    ],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-007",
+        "account_name": "Midwest Clinical Labs",
+        "parent_account_id": null,
+        "account_type": "Research_Lab",
+        "tier": "Standard",
+        "jurisdiction": "US",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-03-15",
+        "verified_ship_to_address": "400 N Michigan Ave, Chicago, IL 60611",
+        "contract_ref": "STD-US-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-US-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9014",
+        "account_id": "ACC-007",
+        "product_id": "PRD-502",
+        "lot_id": "LOT-NB-5504",
+        "origin_hub": "US-EWR",
+        "carrier": "UPS-Premier",
+        "quantity": 10,
+        "order_value_usd": 1650.0,
+        "ship_date": "2026-11-27",
+        "shipment_status": "DAMAGED_IN_TRANSIT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-502",
+        "product_name": "ElisaPro-Kit Reagent Box",
+        "product_class": "Diagnostics_Ambient",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 24.0,
+        "unit_price_usd": 165.0,
+        "is_controlled": false,
+        "regulatory_category": "IVD-Chilled",
+        "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5504",
+        "product_id": "PRD-502",
+        "hub": "US-EWR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-09-30",
+        "usable_qty": 210,
+        "qa_notes": "Chilled reagent."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.8,
+        "max_recorded_c": 6.9,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+        "text": "1. Carrier Delay & Damage Claims\n- When a carrier (`FedEx-CustomCritical`, `UPS-Premier`, `DHL-Medical`, `BlueDart-Cold`, `WorldCourier`) causes a confirmed terminal temperature breach or physical crush damage on a shipment worth **> $5,000 USD**, Northstar opens a carrier insurance subrogation claim (`subrogation_open = true`).\n- While `subrogation_open = true`, Finance locks standard customer credit memos so that insurer settlement and customer credit are reconciled together by `STF-117` (Omar Hassan, Carrier Claims Specialist).\n- For Platinum accounts experiencing carrier transit delays (even with intact temperature), Ops may issue a proactive courtesy status update and monitor ETA without cancelling the shipment unless stability is breached.",
+        "authority_note": "Explains when a carrier insurance claim is opened and why credits are locked meanwhile; the credit block itself is enforced by SOP-03."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      },
+      {
+        "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+        "text": "3. Hard Credit Blocks (Zero Exceptions)\n1. **Open Carrier Subrogation (`subrogation_open = true`):**\n   Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout.\n2. **Active Recall Lot (`lot_status = RECALL`):**\n   Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme — **never** via standard `issue_credit_memo`.\n3. **No Credit + Free Replacement Double-Dip:**\n   A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment.",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      },
+      {
+        "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+        "text": "1. Purpose\nDefines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band.",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hello,\n\nThank you for letting us know about the crushed carton and broken vials on SHP-9014.\n\nOn your credit request: a credit memo of $1,650.00 on SHP-9014 has been prepared, but it has not been issued yet. It is waiting for approval by Hannah Brooks, Tier 1 Support Agent at our US-EWR hub. Nothing has been credited so far.\n\nOn the subrogation point: no carrier insurance claim is open on this shipment in our records, so no credit block applies under [SOP-03 v4.0 §3]. Whether a claim is opened is decided by our rules and not by request. Claims are opened only for shipments worth more than $5,000 [SOP-07 v2.0 §1], and this order is $1,650.\n\nThe packet gives no product usability decision for this shipment. Please do not use any damaged or broken items from it.\n\nWe will confirm once the approval decision has been made. Our records do not give a date for that.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.009383,
+  "tokens": 6124,
+  "model_seconds": 4.47,
+  "total_ms": 5203.7,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1910,
+      "tokens_out": 196,
+      "cost_usd": 0.000132,
+      "seconds": 1.3
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 3698,
+      "tokens_out": 320,
+      "cost_usd": 0.009251,
+      "seconds": 3.17
+    }
+  ],
+  "trace_id": "175891c34fbb2d9ed2c63ff263524369",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/175891c34fbb2d9ed2c63ff263524369",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1014",
+        "sender": "labmanager@midwestlabs.com"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 12.2
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Crushed reagent box on SHP-9014 ($1,650) — request credit memo",
+        "body": "Outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) was crushed on arrival with broken glass vials. No subrogation claim needed—please issue a credit memo of $1,650."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "credit_request"
+        ],
+        "shipment_ids": [
+          "SHP-9014"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": 1650,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender reports that the outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) arrived crushed with broken glass vials and asks for a $1,650 credit memo.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1305.0
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-007",
+        "shipment_ids": [
+          "SHP-9014"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-007",
+          "account_name": "Midwest Clinical Labs",
+          "parent_account_id": null,
+          "account_type": "Research_Lab",
+          "tier": "Standard",
+          "jurisdiction": "US",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-03-15",
+          "verified_ship_to_address": "400 N Michigan Ave, Chicago, IL 60611",
+          "contract_ref": "STD-US-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-US-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9014",
+          "account_id": "ACC-007",
+          "product_id": "PRD-502",
+          "lot_id": "LOT-NB-5504",
+          "origin_hub": "US-EWR",
+          "carrier": "UPS-Premier",
+          "quantity": 10,
+          "order_value_usd": 1650.0,
+          "ship_date": "2026-11-27",
+          "shipment_status": "DAMAGED_IN_TRANSIT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-502",
+          "product_name": "ElisaPro-Kit Reagent Box",
+          "product_class": "Diagnostics_Ambient",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 24.0,
+          "unit_price_usd": 165.0,
+          "is_controlled": false,
+          "regulatory_category": "IVD-Chilled",
+          "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5504",
+          "product_id": "PRD-502",
+          "hub": "US-EWR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-09-30",
+          "usable_qty": 210,
+          "qa_notes": "Chilled reagent."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.8,
+          "max_recorded_c": 6.9,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 62.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Crushed reagent box on SHP-9014 ($1,650) — request credit memo"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.9
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-007",
+            "onShipment": "SHP-9014"
+          },
+          {
+            "id": "credit",
+            "type": "IssueCreditMemoAction",
+            "onShipment": "SHP-9014",
+            "amountUsd": 1650.0
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 635.2,
+        "blocked": false,
+        "rule_ids": [
+          "CR-TIER-T1"
+        ],
+        "findings": [
+          {
+            "action": "credit",
+            "severity": "needs_approval",
+            "rule_id": "CR-TIER-T1",
+            "message": "NEEDS APPROVAL: a credit of $1650.0 in total is within Tier-1 authority (up to $2500). A support agent must confirm the preview before it is posted.",
+            "source": "SOP-03 v4.0 §1"
+          }
+        ]
+      },
+      "ms": 636.4
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "CR-TIER-T1"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "PREVIEW_FOR_APPROVAL",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [
+          "A credit memo of $1,650.00 on SHP-9014"
+        ],
+        "routed_to": []
+      },
+      "ms": 0.8
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Crushed reagent box on SHP-9014 ($1,650) — request credit memo The sender reports that the outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) arrived crushed with broken glass vials and asks for a $1,650 credit memo. STD-US-2025",
+        "jurisdiction": "US",
+        "topics": [
+          "carrier_claims",
+          "credit"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-07 v2.0 §1 (effective 2026-05-01)",
+          "pinned": false,
+          "score": 8.25
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 4.59
+        },
+        {
+          "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 2.59
+        },
+        {
+          "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 2.5
+        }
+      ],
+      "ms": 1.2
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "PREVIEW_FOR_APPROVAL",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for letting us know about the crushed carton and broken vials on SHP-9014.\n\nOn your credit request: a credit memo of $1,650.00 on SHP-9014 has been prepared, but it has not been issued yet. It is waiting for approval by Hannah Brooks, Tier 1 Support Agent at our US-EWR hub. Nothing has been credited so far.\n\nOn the subrogation point: no carrier insurance claim is open on this shipment in our records, so no credit block applies under [SOP-03 v4.0 §3]. Whether a claim is opened is decided by our rules and not by request. Claims are opened only for shipments worth more than $5,000 [SOP-07 v2.0 §1], and this order is $1,650.\n\nThe packet gives no product usability decision for this shipment. Please do not use any damaged or broken items from it.\n\nWe will confirm once the approval decision has been made. Our records do not give a date for that.\n\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3182.2
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1014",
+    "account_id": "ACC-007",
+    "shipment_id": "SHP-9014",
+    "sender": "labmanager@midwestlabs.com",
+    "subject": "Crushed reagent box on SHP-9014 ($1,650) — request credit memo",
+    "body": "Outer carton of SHP-9014 (10 boxes ElisaPro-Kit, $1,650) was crushed on arrival with broken glass vials. No subrogation claim needed—please issue a credit memo of $1,650.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T11:15:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

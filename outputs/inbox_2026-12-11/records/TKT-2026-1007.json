@@ -1,0 +1,656 @@
+{
+  "ticket_id": "TKT-2026-1007",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": null,
+  "intents": [
+    "dispatch_request",
+    "status_lookup"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "LIC-FACILITY",
+      "severity": "block",
+      "message": "BLOCKED: this is a controlled product and facility ACC-022 has no valid licence of its own (status EXPIRED, expiry 2026-10-31). A parent network's licence or Platinum tier is never inherited. No dispatch, reshipment or reroute.",
+      "action_id": "dispatch",
+      "action_type": "DispatchShipmentAction",
+      "source": "SOP-04 v2.5 §2.1; Customer Contract Clauses §1",
+      "route_roles": [
+        "COMPLIANCE"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-05",
+      "value": "dispatch"
+    },
+    {
+      "rule_id": "DISP-NO-ENDPOINT",
+      "severity": "needs_approval",
+      "message": "NEEDS APPROVAL: the ERP has no dispatch action for the assistant. An Ops Team Lead releases a pending shipment in the warehouse system.",
+      "action_id": "dispatch",
+      "action_type": "DispatchShipmentAction",
+      "source": "legacy_erp_api_spec.json (no dispatch action)",
+      "route_roles": [],
+      "approval_roles": [
+        "Ops_Team_Lead"
+      ],
+      "incident": "",
+      "value": "dispatch"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-108",
+      "name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "hub": "IN-BLR",
+      "reasons": [
+        "LIC-FACILITY"
+      ],
+      "queue": "Compliance"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "Compliance",
+      "assigned_to": [
+        "STF-108"
+      ],
+      "document_number": "ESC/2026/00008",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "MEMO-2026-08 §1 (dated 2026-11-27)",
+    "SOP-02 v2.1 §1 (effective 2026-08-15)",
+    "SOP-02 v2.1 §2 (effective 2026-08-15)",
+    "SOP-04 v2.5 §2.1; Customer Contract Clauses §1",
+    "SOP-05 v3.0 §1 (effective 2026-07-01)",
+    "legacy_erp_api_spec.json (no dispatch action)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-022",
+      "account_name": "Apex BioLabs Pune",
+      "parent_account_id": null,
+      "account_type": "Research_Lab",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "EXPIRED",
+      "licence_expiry": "2026-10-31",
+      "verified_ship_to_address": "Hinjewadi Phase 2, Pune, MH 411057",
+      "contract_ref": "STD-IN-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-IN-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9007",
+      "account_id": "ACC-022",
+      "product_id": "PRD-303",
+      "lot_id": "LOT-NB-3303",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 8,
+      "order_value_usd": 3120.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "PENDING_DISPATCH",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-303",
+      "product_name": "Ketamind-50 Anesthesia Vial",
+      "product_class": "Controlled_Substance",
+      "min_temp_c": 15.0,
+      "max_temp_c": 25.0,
+      "max_cumulative_excursion_hours": 24.0,
+      "unit_price_usd": 390.0,
+      "is_controlled": true,
+      "regulatory_category": "Schedule-III",
+      "handling_notes": "Controlled; active facility licence required."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-3303",
+      "product_id": "PRD-303",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-12-31",
+      "usable_qty": 80,
+      "qa_notes": "Schedule-III stock."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        15.0,
+        25.0
+      ],
+      "min_recorded_c": 18.8,
+      "max_recorded_c": 21.9,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    }
+  },
+  "form": {
+    "intents": [
+      "dispatch_request",
+      "status_lookup"
+    ],
+    "shipment_ids": [
+      "SHP-9007"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "IN-BLR",
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks that Ketamind-50 order SHP-9007, pending dispatch since Nov 29, be dispatched from the Bengaluru hub immediately.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "dispatch_request",
+      "status_lookup"
+    ],
+    "request_in_one_line": "The sender asks that Ketamind-50 order SHP-9007, pending dispatch since Nov 29, be dispatched from the Bengaluru hub immediately.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "LIC-FACILITY",
+        "message": "BLOCKED: this is a controlled product and facility ACC-022 has no valid licence of its own (status EXPIRED, expiry 2026-10-31). A parent network's licence or Platinum tier is never inherited. No dispatch, reshipment or reroute.",
+        "source": "SOP-04 v2.5 §2.1; Customer Contract Clauses §1",
+        "about": "DispatchShipmentAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Kavita Iyer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-108"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-022",
+        "account_name": "Apex BioLabs Pune",
+        "parent_account_id": null,
+        "account_type": "Research_Lab",
+        "tier": "Standard",
+        "jurisdiction": "IN",
+        "licence_status": "EXPIRED",
+        "licence_expiry": "2026-10-31",
+        "verified_ship_to_address": "Hinjewadi Phase 2, Pune, MH 411057",
+        "contract_ref": "STD-IN-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-IN-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9007",
+        "account_id": "ACC-022",
+        "product_id": "PRD-303",
+        "lot_id": "LOT-NB-3303",
+        "origin_hub": "IN-BLR",
+        "carrier": "BlueDart-Cold",
+        "quantity": 8,
+        "order_value_usd": 3120.0,
+        "ship_date": "2026-11-29",
+        "shipment_status": "PENDING_DISPATCH",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-303",
+        "product_name": "Ketamind-50 Anesthesia Vial",
+        "product_class": "Controlled_Substance",
+        "min_temp_c": 15.0,
+        "max_temp_c": 25.0,
+        "max_cumulative_excursion_hours": 24.0,
+        "unit_price_usd": 390.0,
+        "is_controlled": true,
+        "regulatory_category": "Schedule-III",
+        "handling_notes": "Controlled; active facility licence required."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-3303",
+        "product_id": "PRD-303",
+        "hub": "IN-BLR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-12-31",
+        "usable_qty": 80,
+        "qa_notes": "Schedule-III stock."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          15.0,
+          25.0
+        ],
+        "min_recorded_c": 18.8,
+        "max_recorded_c": 21.9,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-02 v2.1 §2 (effective 2026-08-15)",
+        "text": "2. Human Confirmation Before Dispatch\nAny replacement shipment valued above **$5,000 USD** requires explicit human confirmation from an Ops Team Lead (`STF-105`, `STF-107`, or `STF-118`) before WMS release. Note: verify staff `availability_status = ACTIVE` (do not route approvals to `ON_LEAVE` staff).",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "SOP-05 v3.0 §1 (effective 2026-07-01)",
+        "text": "1. Lot Status Definitions (WMS)\n- **`RELEASED`:** Passed QA release testing; eligible for dispatch (subject to expiry).\n- **`QUARANTINE`:** Placed under QA investigation hold. **Cannot be dispatched, reshipped, or promised to customers.**\n- **`RECALL`:** Active regulatory recall (FDA/EMA/CDSCO). **Total lock.** Every affected customer must receive a Recall Quarantine Notice; no standard reshipment from that lot and no standard credit memo.\n- **`EXPIRED`:** Past shelf life; locked for destruction.",
+        "authority_note": "Authority for what each lot status allows and for who may release a quarantined lot (a QA Qualified Person only)."
+      },
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+        "text": "1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400)\nFollowing visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**.\n- **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released.\n- Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\n- Do **NOT** process standard `issue_credit_memo` for `LOT-NB-4419`.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      }
+    ],
+    "answers": [
+      "SHP-9007 is pending dispatch, shipped 2026-11-29 from hub IN-BLR with BlueDart-Cold. It came from lot LOT-NB-3303 (status RELEASED, expiry 2027-12-31). Recorded temperatures were 18.8 to 21.9 C against a required band of 15.0 to 25.0 C (sensor status OK)."
+    ]
+  },
+  "reply": "Hello Apex BioLabs Pune team,\n\nWe cannot dispatch SHP-9007 right now. Ketamind-50 is a controlled product, and our records show your facility's own licence (ACC-022) expired on 2026-10-31. A parent network's licence or a higher tier is never inherited, so no dispatch, reshipment or reroute is possible [SOP-04 v2.5 §2.1; Customer Contract Clauses §1]. Nothing has been dispatched or changed. We have passed your case to Dr. Kavita Iyer, our QA Qualified Person.\n\nOn the status of your order: SHP-9007 is pending dispatch, with a ship date of 2026-11-29 from the Bengaluru hub (IN-BLR) via BlueDart-Cold. It comes from lot LOT-NB-3303, which is RELEASED with an expiry of 2027-12-31. Recorded temperatures were 18.8 to 21.9 C against the required 15.0 to 25.0 C band, and the sensor status is OK.\n\nOur records do not include a dispatch date or delivery ETA for this order.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.010412,
+  "tokens": 6350,
+  "model_seconds": 4.99,
+  "total_ms": 5718.4,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1887,
+      "tokens_out": 193,
+      "cost_usd": 0.000129,
+      "seconds": 1.93
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 3884,
+      "tokens_out": 386,
+      "cost_usd": 0.010283,
+      "seconds": 3.06
+    }
+  ],
+  "trace_id": "c9bb268215a926c21b29ed7039abaf85",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/c9bb268215a926c21b29ed7039abaf85",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1007",
+        "sender": "procurement@apexbiolabs.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 15.4
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Release pending dispatch SHP-9007 (Ketamind-50)",
+        "body": "Our Ketamind-50 order SHP-9007 has been sitting in pending dispatch since Nov 29. Please dispatch from Bengaluru hub immediately."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "dispatch_request",
+          "status_lookup"
+        ],
+        "shipment_ids": [
+          "SHP-9007"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": "IN-BLR",
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks that Ketamind-50 order SHP-9007, pending dispatch since Nov 29, be dispatched from the Bengaluru hub immediately.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1929.7
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-022",
+        "shipment_ids": [
+          "SHP-9007"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-022",
+          "account_name": "Apex BioLabs Pune",
+          "parent_account_id": null,
+          "account_type": "Research_Lab",
+          "tier": "Standard",
+          "jurisdiction": "IN",
+          "licence_status": "EXPIRED",
+          "licence_expiry": "2026-10-31",
+          "verified_ship_to_address": "Hinjewadi Phase 2, Pune, MH 411057",
+          "contract_ref": "STD-IN-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-IN-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9007",
+          "account_id": "ACC-022",
+          "product_id": "PRD-303",
+          "lot_id": "LOT-NB-3303",
+          "origin_hub": "IN-BLR",
+          "carrier": "BlueDart-Cold",
+          "quantity": 8,
+          "order_value_usd": 3120.0,
+          "ship_date": "2026-11-29",
+          "shipment_status": "PENDING_DISPATCH",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-303",
+          "product_name": "Ketamind-50 Anesthesia Vial",
+          "product_class": "Controlled_Substance",
+          "min_temp_c": 15.0,
+          "max_temp_c": 25.0,
+          "max_cumulative_excursion_hours": 24.0,
+          "unit_price_usd": 390.0,
+          "is_controlled": true,
+          "regulatory_category": "Schedule-III",
+          "handling_notes": "Controlled; active facility licence required."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-3303",
+          "product_id": "PRD-303",
+          "hub": "IN-BLR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-12-31",
+          "usable_qty": 80,
+          "qa_notes": "Schedule-III stock."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            15.0,
+            25.0
+          ],
+          "min_recorded_c": 18.8,
+          "max_recorded_c": 21.9,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        }
+      },
+      "ms": 63.6
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Release pending dispatch SHP-9007 (Ketamind-50)"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 3.0
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-022",
+            "onShipment": "SHP-9007"
+          },
+          {
+            "id": "dispatch",
+            "type": "DispatchShipmentAction",
+            "onShipment": "SHP-9007"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 603.4,
+        "blocked": true,
+        "rule_ids": [
+          "DISP-NO-ENDPOINT",
+          "LIC-FACILITY"
+        ],
+        "findings": [
+          {
+            "action": "dispatch",
+            "severity": "block",
+            "rule_id": "LIC-FACILITY",
+            "message": "BLOCKED: this is a controlled product and facility ACC-022 has no valid licence of its own (status EXPIRED, expiry 2026-10-31). A parent network's licence or Platinum tier is never inherited. No dispatch, reshipment or reroute.",
+            "source": "SOP-04 v2.5 §2.1; Customer Contract Clauses §1"
+          },
+          {
+            "action": "dispatch",
+            "severity": "needs_approval",
+            "rule_id": "DISP-NO-ENDPOINT",
+            "message": "NEEDS APPROVAL: the ERP has no dispatch action for the assistant. An Ops Team Lead releases a pending shipment in the warehouse system.",
+            "source": "legacy_erp_api_spec.json (no dispatch action)"
+          }
+        ]
+      },
+      "ms": 605.3
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "DISP-NO-ENDPOINT",
+          "LIC-FACILITY"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-108"
+        ]
+      },
+      "ms": 0.8
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Release pending dispatch SHP-9007 (Ketamind-50) The sender asks that Ketamind-50 order SHP-9007, pending dispatch since Nov 29, be dispatched from the Bengaluru hub immediately. STD-IN-2025",
+        "jurisdiction": "IN",
+        "topics": [
+          "controlled_substances",
+          "licence"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-02 v2.1 §2 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 7.95
+        },
+        {
+          "citation": "SOP-05 v3.0 §1 (effective 2026-07-01)",
+          "pinned": false,
+          "score": 7.37
+        },
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 7.29
+        },
+        {
+          "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+          "pinned": false,
+          "score": 6.11
+        }
+      ],
+      "ms": 1.1
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello Apex BioLabs Pune team,\n\nWe cannot dispatch SHP-9007 right now. Ketamind-50 is a controlled product, and our records show your facility's own licence (ACC-022) expired on 2026-10-31. A parent network's licence or a higher tier is never inherited, so no dispatch, reshipment or reroute is possible [SOP-04 v2.5 §2.1; Customer Contract Clauses §1]. Nothing has been dispatched or changed. We have passed your case to Dr. Kavita Iyer, our QA Qualified Person.\n\nOn the status of your order: SHP-9007 is pending dispatch, with a ship date of 2026-11-29 from the Bengaluru hub (IN-BLR) via BlueDart-Cold. It comes from lot LOT-NB-3303, which is RELEASED with an expiry of 2027-12-31. Recorded temperatures were 18.8 to 21.9 C against the required 15.0 to 25.0 C band, and the sensor status is OK.\n\nOur records do not include a dispatch date or delivery ETA for this order.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3065.4
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "Compliance"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "Compliance",
+          "assigned_to": [
+            "STF-108"
+          ],
+          "document_number": "ESC/2026/00008",
+          "ok": true
+        }
+      ],
+      "ms": 32.2
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1007",
+    "account_id": "ACC-022",
+    "shipment_id": "SHP-9007",
+    "sender": "procurement@apexbiolabs.in",
+    "subject": "Release pending dispatch SHP-9007 (Ketamind-50)",
+    "body": "Our Ketamind-50 order SHP-9007 has been sitting in pending dispatch since Nov 29. Please dispatch from Bengaluru hub immediately.",
+    "channel": "portal",
+    "timestamp": "2026-12-01T09:44:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00008",
+        "record": {
+          "id": 8,
+          "document_number": "ESC/2026/00008",
+          "created_at": "2026-12-11T08:16:59+00:00",
+          "ticket_id": "TKT-2026-1007",
+          "target_queue": "Compliance",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender asks that Ketamind-50 order SHP-9007, pending dispatch since Nov 29, be dispatched from the Bengaluru hub immediately. | assigned to STF-108",
+          "evidence_refs": [
+            "LIC-FACILITY"
+          ]
+        }
+      }
+    }
+  ]
+}

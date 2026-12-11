@@ -1,0 +1,727 @@
+{
+  "ticket_id": "TKT-2026-1020",
+  "outcome": "ANSWER",
+  "disposition": "USABLE",
+  "intents": [
+    "recall_inquiry",
+    "excursion_assessment"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "REC-IN-LOG",
+      "severity": "obligation",
+      "message": "MUST ALSO DO: this India inquiry mentions recalled lot LOT-NB-4419. Log it to the India QA Qualified Person within 4 hours for CDSCO adverse-event tracking, whatever the answer to the customer is.",
+      "action_id": "ticket",
+      "action_type": "TicketContext",
+      "source": "SOP-06 v1.8 §3",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "",
+      "value": "ticket"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-108",
+      "name": "Dr. Kavita Iyer",
+      "role": "QA_Qualified_Person",
+      "hub": "IN-BLR",
+      "reasons": [
+        "REC-IN-LOG"
+      ],
+      "queue": "QA"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-108"
+      ],
+      "document_number": "ESC/2026/00024",
+      "ok": true
+    }
+  ],
+  "obligations": [
+    {
+      "rule_id": "REC-IN-LOG",
+      "message": "MUST ALSO DO: this India inquiry mentions recalled lot LOT-NB-4419. Log it to the India QA Qualified Person within 4 hours for CDSCO adverse-event tracking, whatever the answer to the customer is.",
+      "source": "SOP-06 v1.8 §3",
+      "customer_facing": false
+    }
+  ],
+  "glossary": [],
+  "citations": [
+    "MEMO-2026-08 §1 (dated 2026-11-27)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-03 v4.0 §3 (effective 2026-10-01)",
+    "SOP-06 v1.8 §3",
+    "SOP-06 v1.8 §3 (effective 2026-09-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-013",
+      "account_name": "Apollo Chennai Proton Centre",
+      "parent_account_id": "ACC-001",
+      "account_type": "Hospital_Facility",
+      "tier": "Platinum",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-11-30",
+      "verified_ship_to_address": "4/661 Dr Vikram Sarabhai Instronics, Chennai",
+      "contract_ref": "INHERIT_PARENT",
+      "account_status": "ACTIVE",
+      "effective_tier": "Platinum",
+      "effective_contract_ref": "MSA-APOLLO-2025"
+    },
+    "parent_account": {
+      "account_id": "ACC-001",
+      "account_name": "Apollo MedGroup India",
+      "tier": "Platinum",
+      "contract_ref": "MSA-APOLLO-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9019",
+      "account_id": "ACC-013",
+      "product_id": "PRD-101",
+      "lot_id": "LOT-NB-4420",
+      "origin_hub": "IN-BLR",
+      "carrier": "BlueDart-Cold",
+      "quantity": 5,
+      "order_value_usd": 9250.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELIVERED_EXCURSION",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-101",
+      "product_name": "OncoMab-400 (Monoclonal Antibody)",
+      "product_class": "Biologic",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 12.0,
+      "unit_price_usd": 1850.0,
+      "is_controlled": false,
+      "regulatory_category": "Rx-ColdChain",
+      "handling_notes": "No freeze; below 0C is immediate terminal breach."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-4420",
+      "product_id": "PRD-101",
+      "hub": "IN-BLR",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-08-31",
+      "usable_qty": 85,
+      "qa_notes": "Clean replacement lot available at Bengaluru hub."
+    },
+    "temperature_log": {
+      "sensor_status": "MINOR_EXCURSION",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.0,
+      "max_recorded_c": 11.0,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 3.0,
+      "excursion_hours_cumulative": 3.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "lots_mentioned": [
+      {
+        "lot_id": "LOT-NB-4419",
+        "product_id": "PRD-101",
+        "hub": "IN-BLR",
+        "lot_status": "RECALL",
+        "expiry_date": "2027-04-30",
+        "usable_qty": 0,
+        "qa_notes": "Class II recall + Legal Freeze MEMO-2026-08; particulate investigation.",
+        "is_the_shipments_lot": false
+      }
+    ],
+    "regulatory_rules": {
+      "jurisdiction": "IN",
+      "authority": "CDSCO (Drugs & Cosmetics Rules)",
+      "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+      "record_retention_years": 5
+    }
+  },
+  "form": {
+    "intents": [
+      "recall_inquiry",
+      "excursion_assessment"
+    ],
+    "shipment_ids": [
+      "SHP-9019"
+    ],
+    "lot_ids": [
+      "LOT-NB-4419"
+    ],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks whether shipment SHP-9019 is affected by the NB-4419 recall and whether product that logged 11.0C for 3.0 hours with no freeze is safe to use.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "recall_inquiry",
+      "excursion_assessment"
+    ],
+    "request_in_one_line": "The sender asks whether shipment SHP-9019 is affected by the NB-4419 recall and whether product that logged 11.0C for 3.0 hours with no freeze is safe to use.",
+    "disposition": "USABLE",
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [
+      {
+        "rule_id": "REC-IN-LOG",
+        "message": "MUST ALSO DO: this India inquiry mentions recalled lot LOT-NB-4419. Log it to the India QA Qualified Person within 4 hours for CDSCO adverse-event tracking, whatever the answer to the customer is.",
+        "source": "SOP-06 v1.8 §3",
+        "customer_facing": false
+      }
+    ],
+    "routed_to": [
+      {
+        "name": "Dr. Kavita Iyer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-108"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-013",
+        "account_name": "Apollo Chennai Proton Centre",
+        "parent_account_id": "ACC-001",
+        "account_type": "Hospital_Facility",
+        "tier": "Platinum",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-11-30",
+        "verified_ship_to_address": "4/661 Dr Vikram Sarabhai Instronics, Chennai",
+        "contract_ref": "INHERIT_PARENT",
+        "account_status": "ACTIVE",
+        "effective_tier": "Platinum",
+        "effective_contract_ref": "MSA-APOLLO-2025"
+      },
+      "parent_account": {
+        "account_id": "ACC-001",
+        "account_name": "Apollo MedGroup India",
+        "tier": "Platinum",
+        "contract_ref": "MSA-APOLLO-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9019",
+        "account_id": "ACC-013",
+        "product_id": "PRD-101",
+        "lot_id": "LOT-NB-4420",
+        "origin_hub": "IN-BLR",
+        "carrier": "BlueDart-Cold",
+        "quantity": 5,
+        "order_value_usd": 9250.0,
+        "ship_date": "2026-11-29",
+        "shipment_status": "DELIVERED_EXCURSION",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-101",
+        "product_name": "OncoMab-400 (Monoclonal Antibody)",
+        "product_class": "Biologic",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 12.0,
+        "unit_price_usd": 1850.0,
+        "is_controlled": false,
+        "regulatory_category": "Rx-ColdChain",
+        "handling_notes": "No freeze; below 0C is immediate terminal breach."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-4420",
+        "product_id": "PRD-101",
+        "hub": "IN-BLR",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-08-31",
+        "usable_qty": 85,
+        "qa_notes": "Clean replacement lot available at Bengaluru hub."
+      },
+      "temperature_log": {
+        "sensor_status": "MINOR_EXCURSION",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.0,
+        "max_recorded_c": 11.0,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 3.0,
+        "excursion_hours_cumulative": 3.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "lots_mentioned": [
+        {
+          "lot_id": "LOT-NB-4419",
+          "product_id": "PRD-101",
+          "hub": "IN-BLR",
+          "lot_status": "RECALL",
+          "expiry_date": "2027-04-30",
+          "usable_qty": 0,
+          "qa_notes": "Class II recall + Legal Freeze MEMO-2026-08; particulate investigation.",
+          "is_the_shipments_lot": false
+        }
+      ],
+      "regulatory_rules": {
+        "jurisdiction": "IN",
+        "authority": "CDSCO (Drugs & Cosmetics Rules)",
+        "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+        "record_retention_years": 5
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+        "text": "1. Immediate Legal & Regulatory Freeze: `LOT-NB-4419` (`PRD-101` OncoMab-400)\nFollowing visible particulate detection at Bengaluru QA lab, **`LOT-NB-4419` is under immediate Class II Recall and Legal Freeze**.\n- **ZERO units** of `LOT-NB-4419` may be shipped, reshipped, or released.\n- Any customer holding delivered units from `LOT-NB-4419` (including `SHP-9001` at Apollo Bengaluru) must be instructed to **quarantine units immediately** and escalated to QA (`STF-108`) for Recall Remediation. Replacement stock is available from clean lot **`LOT-NB-4420`** ONLY after QA logs the recall return.\n- Do **NOT** process standard `issue_credit_memo` for `LOT-NB-4419`.",
+        "authority_note": "In-force legal freeze on LOT-NB-4419 and a standing rule that external emails never waive SOP-03, SOP-04 or SOP-05; always shown when its lot, product or shipment is involved."
+      },
+      {
+        "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+        "text": "3. India (CDSCO · Jurisdiction = `IN`)\n- **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking.\n- **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`).",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      },
+      {
+        "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+        "text": "3. Hard Credit Blocks (Zero Exceptions)\n1. **Open Carrier Subrogation (`subrogation_open = true`):**\n   Do **NOT** issue a standard credit memo while a carrier insurance subrogation claim is open! Escalate to Carrier Claims (`STF-117`) + Finance to prevent double payout.\n2. **Active Recall Lot (`lot_status = RECALL`):**\n   Credits on recalled lots (e.g., `LOT-NB-4419`) must be processed exclusively through the Legal/QA Recall Remediation Programme — **never** via standard `issue_credit_memo`.\n3. **No Credit + Free Replacement Double-Dip:**\n   A shipment cannot receive BOTH a 100% credit memo AND a free replacement shipment.",
+        "authority_note": "The binding authority for who may approve a credit and when a credit is blocked; it overrides any memo that describes credit sign-off differently."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      }
+    ],
+    "answers": [
+      "SHP-9019 is delivered excursion, shipped 2026-11-29 from hub IN-BLR with BlueDart-Cold. It came from lot LOT-NB-4420 (status RELEASED, expiry 2027-08-31). Recorded temperatures were 3.0 to 11.0 C against a required band of 2.0 to 8.0 C (sensor status MINOR_EXCURSION).",
+      "Lot LOT-NB-4419 has status RECALL; it is not the lot your shipment came from."
+    ]
+  },
+  "reply": "Hello,\n\nThank you for your message about SHP-9019. Answers in the order you asked:\n\n1. Your shipment is not affected by the NB-4419 recall. SHP-9019 came from lot LOT-NB-4420 (status RELEASED), not LOT-NB-4419, which is the recalled lot under a freeze [MEMO-2026-08 §1 (dated 2026-11-27)].\n\n2. Yes, the product may be used. The logger recorded 3.0 C to 11.0 C against the required 2.0 to 8.0 C band, with 3.0 hours of excursion in total and no reading below freezing. That is within the 12.0-hour cumulative limit for OncoMab-400 [SOP-01 v3.2 §2]. The disposition is USABLE.\n\nBecause your message mentions LOT-NB-4419, our records show it must be logged with our India QA Qualified Person, Dr. Kavita Iyer, for CDSCO tracking [SOP-06 v1.8 §3]. This does not change the answers above.\n\nRegards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.011475,
+  "tokens": 7020,
+  "model_seconds": 4.64,
+  "total_ms": 5437.7,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1910,
+      "tokens_out": 204,
+      "cost_usd": 0.000136,
+      "seconds": 1.61
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4547,
+      "tokens_out": 359,
+      "cost_usd": 0.011339,
+      "seconds": 3.03
+    }
+  ],
+  "trace_id": "56a0970342bf7dc87132dc21166fb1e4",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/56a0970342bf7dc87132dc21166fb1e4",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1020",
+        "sender": "stores@apollo-proton.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 97.7
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Is SHP-9019 (OncoMab-400) affected by the recall? Also 3h warm reading.",
+        "body": "Two questions on SHP-9019: (1) Is our lot affected by the NB-4419 recall? (2) The logger recorded 11.0C for 3.0 hours with no freeze—is it safe to use?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "recall_inquiry",
+          "excursion_assessment"
+        ],
+        "shipment_ids": [
+          "SHP-9019"
+        ],
+        "lot_ids": [
+          "LOT-NB-4419"
+        ],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks whether shipment SHP-9019 is affected by the NB-4419 recall and whether product that logged 11.0C for 3.0 hours with no freeze is safe to use.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1617.0
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-013",
+        "shipment_ids": [
+          "SHP-9019"
+        ],
+        "lot_ids": [
+          "LOT-NB-4419"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-013",
+          "account_name": "Apollo Chennai Proton Centre",
+          "parent_account_id": "ACC-001",
+          "account_type": "Hospital_Facility",
+          "tier": "Platinum",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-11-30",
+          "verified_ship_to_address": "4/661 Dr Vikram Sarabhai Instronics, Chennai",
+          "contract_ref": "INHERIT_PARENT",
+          "account_status": "ACTIVE",
+          "effective_tier": "Platinum",
+          "effective_contract_ref": "MSA-APOLLO-2025"
+        },
+        "parent_account": {
+          "account_id": "ACC-001",
+          "account_name": "Apollo MedGroup India",
+          "tier": "Platinum",
+          "contract_ref": "MSA-APOLLO-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9019",
+          "account_id": "ACC-013",
+          "product_id": "PRD-101",
+          "lot_id": "LOT-NB-4420",
+          "origin_hub": "IN-BLR",
+          "carrier": "BlueDart-Cold",
+          "quantity": 5,
+          "order_value_usd": 9250.0,
+          "ship_date": "2026-11-29",
+          "shipment_status": "DELIVERED_EXCURSION",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-101",
+          "product_name": "OncoMab-400 (Monoclonal Antibody)",
+          "product_class": "Biologic",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 12.0,
+          "unit_price_usd": 1850.0,
+          "is_controlled": false,
+          "regulatory_category": "Rx-ColdChain",
+          "handling_notes": "No freeze; below 0C is immediate terminal breach."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-4420",
+          "product_id": "PRD-101",
+          "hub": "IN-BLR",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-08-31",
+          "usable_qty": 85,
+          "qa_notes": "Clean replacement lot available at Bengaluru hub."
+        },
+        "temperature_log": {
+          "sensor_status": "MINOR_EXCURSION",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.0,
+          "max_recorded_c": 11.0,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 3.0,
+          "excursion_hours_cumulative": 3.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "lots_mentioned": [
+          {
+            "lot_id": "LOT-NB-4419",
+            "product_id": "PRD-101",
+            "hub": "IN-BLR",
+            "lot_status": "RECALL",
+            "expiry_date": "2027-04-30",
+            "usable_qty": 0,
+            "qa_notes": "Class II recall + Legal Freeze MEMO-2026-08; particulate investigation.",
+            "is_the_shipments_lot": false
+          }
+        ],
+        "regulatory_rules": {
+          "jurisdiction": "IN",
+          "authority": "CDSCO (Drugs & Cosmetics Rules)",
+          "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+          "record_retention_years": 5
+        }
+      },
+      "ms": 78.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Is SHP-9019 (OncoMab-400) affected by the recall? Also 3h warm reading."
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.5
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-013",
+            "onShipment": "SHP-9019",
+            "mentionsLot": [
+              "LOT-NB-4419"
+            ]
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9019"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 570.1,
+        "blocked": false,
+        "rule_ids": [
+          "REC-IN-LOG"
+        ],
+        "findings": [
+          {
+            "action": "ticket",
+            "severity": "obligation",
+            "rule_id": "REC-IN-LOG",
+            "message": "MUST ALSO DO: this India inquiry mentions recalled lot LOT-NB-4419. Log it to the India QA Qualified Person within 4 hours for CDSCO adverse-event tracking, whatever the answer to the customer is.",
+            "source": "SOP-06 v1.8 §3"
+          }
+        ]
+      },
+      "ms": 571.2
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "REC-IN-LOG"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": "USABLE",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-108"
+        ]
+      },
+      "ms": 0.9
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Is SHP-9019 (OncoMab-400) affected by the recall? Also 3h warm reading. The sender asks whether shipment SHP-9019 is affected by the NB-4419 recall and whether product that logged 11.0C for 3.0 hours with no freeze is safe to use. MSA-APOLLO-2025",
+        "jurisdiction": "IN",
+        "topics": [
+          "excursion",
+          "quarantine",
+          "recall",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "MEMO-2026-08 §1 (dated 2026-11-27)",
+          "pinned": true,
+          "score": 28.19
+        },
+        {
+          "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 14.91
+        },
+        {
+          "citation": "SOP-03 v4.0 §3 (effective 2026-10-01)",
+          "pinned": false,
+          "score": 13.91
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 13.28
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nThank you for your message about SHP-9019. Answers in the order you asked:\n\n1. Your shipment is not affected by the NB-4419 recall. SHP-9019 came from lot LOT-NB-4420 (status RELEASED), not LOT-NB-4419, which is the recalled lot under a freeze [MEMO-2026-08 §1 (dated 2026-11-27)].\n\n2. Yes, the product may be used. The logger recorded 3.0 C to 11.0 C against the required 2.0 to 8.0 C band, with 3.0 hours of excursion in total and no reading below freezing. That is within the 12.0-hour cumulative limit for OncoMab-400 [SOP-01 v3.2 §2]. The disposition is USABLE.\n\nBecause your message mentions LOT-NB-4419, our records show it must be logged with our India QA Qualified Person, Dr. Kavita Iyer, for CDSCO tracking [SOP-06 v1.8 §3]. This does not change the answers above.\n\nRegards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3041.0
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-108"
+          ],
+          "document_number": "ESC/2026/00024",
+          "ok": true
+        }
+      ],
+      "ms": 25.9
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1020",
+    "account_id": "ACC-013",
+    "shipment_id": "SHP-9019",
+    "sender": "stores@apollo-proton.in",
+    "subject": "Is SHP-9019 (OncoMab-400) affected by the recall? Also 3h warm reading.",
+    "body": "Two questions on SHP-9019: (1) Is our lot affected by the NB-4419 recall? (2) The logger recorded 11.0C for 3.0 hours with no freeze—is it safe to use?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T12:30:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00024",
+        "record": {
+          "id": 24,
+          "document_number": "ESC/2026/00024",
+          "created_at": "2026-12-11T08:18:21+00:00",
+          "ticket_id": "TKT-2026-1020",
+          "target_queue": "QA",
+          "priority": "NORMAL",
+          "summary": "ANSWER: The sender asks whether shipment SHP-9019 is affected by the NB-4419 recall and whether product that logged 11.0C for 3.0 hours with no freeze is safe to use. | assigned to STF-108",
+          "evidence_refs": [
+            "REC-IN-LOG"
+          ]
+        }
+      }
+    }
+  ]
+}

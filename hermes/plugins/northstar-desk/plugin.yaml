@@ -1,0 +1,14 @@
+name: northstar-desk
+version: 0.1.0
+description: "Northstar BioLogistics support desk: handle cold-chain tickets through the pilot's rule-checked workflow. Read tools plus ticket handling; no approve tool. Approvals are slash commands typed by a named, linked staff member."
+author: "Northstar pilot team"
+provides_tools:
+  - northstar_handle_ticket
+  - northstar_lookup_shipment
+  - northstar_check_stock
+  - northstar_find_policy
+  - northstar_case_status
+  - northstar_list_inbox
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call

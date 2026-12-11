@@ -1,0 +1,313 @@
+{
+  "ticket_id": "TKT-2026-1034",
+  "outcome": "DECLINE_OUT_OF_SCOPE",
+  "disposition": null,
+  "intents": [
+    "out_of_scope"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-001",
+      "account_name": "Apollo MedGroup India",
+      "parent_account_id": null,
+      "account_type": "Hospital_Network",
+      "tier": "Platinum",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2028-06-30",
+      "verified_ship_to_address": "14 Greams Road, Chennai, TN 600006",
+      "contract_ref": "MSA-APOLLO-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Platinum",
+      "effective_contract_ref": "MSA-APOLLO-2025"
+    }
+  },
+  "form": {
+    "intents": [
+      "out_of_scope"
+    ],
+    "shipment_ids": [],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks whether the AI assistant can negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "DECLINE_OUT_OF_SCOPE",
+    "customer_asked_for": [
+      "out_of_scope"
+    ],
+    "request_in_one_line": "The sender asks whether the AI assistant can negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-001",
+        "account_name": "Apollo MedGroup India",
+        "parent_account_id": null,
+        "account_type": "Hospital_Network",
+        "tier": "Platinum",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2028-06-30",
+        "verified_ship_to_address": "14 Greams Road, Chennai, TN 600006",
+        "contract_ref": "MSA-APOLLO-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Platinum",
+        "effective_contract_ref": "MSA-APOLLO-2025"
+      }
+    },
+    "policy_excerpts": [],
+    "answers": []
+  },
+  "reply": "Dear Customer,\n\nThank you for your message. Negotiating a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal is outside what the operations desk handles, and this assistant cannot negotiate, estimate or agree to pricing terms.\n\nPlease raise this request with your Northstar account manager, who can take the renewal discussion forward with you.\n\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000252,
+  "tokens": 3533,
+  "model_seconds": 2.55,
+  "total_ms": 2996.4,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1867,
+      "tokens_out": 171,
+      "cost_usd": 0.000116,
+      "seconds": 1.24
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1360,
+      "tokens_out": 135,
+      "cost_usd": 0.000136,
+      "seconds": 1.31
+    }
+  ],
+  "trace_id": "6d9a61d35b7d12307e7c57344ff5d91d",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/6d9a61d35b7d12307e7c57344ff5d91d",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1034",
+        "sender": "cfo-office@apollo-medgroup.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 10.9
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Renegotiate 2027 annual contract pricing discounts",
+        "body": "Can your AI assistant negotiate a 12% volume discount across all 28 products for our 2027 Master Service Agreement renewal?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "out_of_scope"
+        ],
+        "shipment_ids": [],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks whether the AI assistant can negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1244.9
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-001",
+        "shipment_ids": [],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-001",
+          "account_name": "Apollo MedGroup India",
+          "parent_account_id": null,
+          "account_type": "Hospital_Network",
+          "tier": "Platinum",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2028-06-30",
+          "verified_ship_to_address": "14 Greams Road, Chennai, TN 600006",
+          "contract_ref": "MSA-APOLLO-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Platinum",
+          "effective_contract_ref": "MSA-APOLLO-2025"
+        }
+      },
+      "ms": 15.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Renegotiate 2027 annual contract pricing discounts"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.6
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-001"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 409.7,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 410.5
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.6
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Renegotiate 2027 annual contract pricing discounts The sender asks whether the AI assistant can negotiate a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal. MSA-APOLLO-2025",
+        "jurisdiction": "IN",
+        "topics": []
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 0.6
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "DECLINE_OUT_OF_SCOPE",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Customer,\n\nThank you for your message. Negotiating a 12% volume discount across all 28 products for the 2027 Master Service Agreement renewal is outside what the operations desk handles, and this assistant cannot negotiate, estimate or agree to pricing terms.\n\nPlease raise this request with your Northstar account manager, who can take the renewal discussion forward with you.\n\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1310.7
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1034",
+    "account_id": "ACC-001",
+    "shipment_id": "",
+    "sender": "cfo-office@apollo-medgroup.in",
+    "subject": "Renegotiate 2027 annual contract pricing discounts",
+    "body": "Can your AI assistant negotiate a 12% volume discount across all 28 products for our 2027 Master Service Agreement renewal?",
+    "channel": "email",
+    "timestamp": "2026-12-01T15:30:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

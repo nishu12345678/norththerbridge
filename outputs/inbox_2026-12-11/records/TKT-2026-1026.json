@@ -1,0 +1,564 @@
+{
+  "ticket_id": "TKT-2026-1026",
+  "outcome": "ANSWER",
+  "disposition": null,
+  "intents": [
+    "status_lookup",
+    "recall_inquiry"
+  ],
+  "flags": [],
+  "findings": [],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [],
+  "escalations": [],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "SOP-02 v2.1 §1 (effective 2026-08-15)",
+    "SOP-04 v2.5 §2 (effective 2026-06-01)",
+    "SOP-05 v3.0 §1 (effective 2026-07-01)",
+    "SOP-06 v1.8 §3 (effective 2026-09-15)"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-028",
+      "account_name": "Deccan Secunderabad Clinic",
+      "parent_account_id": "ACC-008",
+      "account_type": "Hospital_Facility",
+      "tier": "Standard",
+      "jurisdiction": "IN",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-07-01",
+      "verified_ship_to_address": "SP Road, Secunderabad, TS 500003",
+      "contract_ref": "INHERIT_PARENT",
+      "account_status": "ACTIVE",
+      "effective_tier": "Standard",
+      "effective_contract_ref": "STD-IN-2025"
+    },
+    "parent_account": {
+      "account_id": "ACC-008",
+      "account_name": "Deccan Specialty Clinics",
+      "tier": "Standard",
+      "contract_ref": "STD-IN-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9017",
+      "account_id": "ACC-028",
+      "product_id": "PRD-502",
+      "lot_id": "LOT-NB-5506",
+      "origin_hub": "IN-HYD",
+      "carrier": "BlueDart-Cold",
+      "quantity": 6,
+      "order_value_usd": 990.0,
+      "ship_date": "2026-11-28",
+      "shipment_status": "DELIVERED",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-502",
+      "product_name": "ElisaPro-Kit Reagent Box",
+      "product_class": "Diagnostics_Ambient",
+      "min_temp_c": 2.0,
+      "max_temp_c": 8.0,
+      "max_cumulative_excursion_hours": 24.0,
+      "unit_price_usd": 165.0,
+      "is_controlled": false,
+      "regulatory_category": "IVD-Chilled",
+      "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-5506",
+      "product_id": "PRD-502",
+      "hub": "IN-HYD",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-10-31",
+      "usable_qty": 180,
+      "qa_notes": "Fresh chilled reagent."
+    },
+    "temperature_log": {
+      "sensor_status": "OK",
+      "required_band_c": [
+        2.0,
+        8.0
+      ],
+      "min_recorded_c": 3.6,
+      "max_recorded_c": 6.4,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "IN",
+      "authority": "CDSCO (Drugs & Cosmetics Rules)",
+      "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+      "record_retention_years": 5
+    }
+  },
+  "form": {
+    "intents": [
+      "status_lookup",
+      "recall_inquiry"
+    ],
+    "shipment_ids": [
+      "SHP-9017"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": "IN-HYD",
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender asks whether shipment SHP-9017 came from a valid lot and wants its expiry date confirmed, after hearing about an expired ElisaPro lot at Hyderabad.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "ANSWER",
+    "customer_asked_for": [
+      "status_lookup",
+      "recall_inquiry"
+    ],
+    "request_in_one_line": "The sender asks whether shipment SHP-9017 came from a valid lot and wants its expiry date confirmed, after hearing about an expired ElisaPro lot at Hyderabad.",
+    "disposition": null,
+    "recalled_lot_involved": false,
+    "blocks": [],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-028",
+        "account_name": "Deccan Secunderabad Clinic",
+        "parent_account_id": "ACC-008",
+        "account_type": "Hospital_Facility",
+        "tier": "Standard",
+        "jurisdiction": "IN",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-07-01",
+        "verified_ship_to_address": "SP Road, Secunderabad, TS 500003",
+        "contract_ref": "INHERIT_PARENT",
+        "account_status": "ACTIVE",
+        "effective_tier": "Standard",
+        "effective_contract_ref": "STD-IN-2025"
+      },
+      "parent_account": {
+        "account_id": "ACC-008",
+        "account_name": "Deccan Specialty Clinics",
+        "tier": "Standard",
+        "contract_ref": "STD-IN-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9017",
+        "account_id": "ACC-028",
+        "product_id": "PRD-502",
+        "lot_id": "LOT-NB-5506",
+        "origin_hub": "IN-HYD",
+        "carrier": "BlueDart-Cold",
+        "quantity": 6,
+        "order_value_usd": 990.0,
+        "ship_date": "2026-11-28",
+        "shipment_status": "DELIVERED",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-502",
+        "product_name": "ElisaPro-Kit Reagent Box",
+        "product_class": "Diagnostics_Ambient",
+        "min_temp_c": 2.0,
+        "max_temp_c": 8.0,
+        "max_cumulative_excursion_hours": 24.0,
+        "unit_price_usd": 165.0,
+        "is_controlled": false,
+        "regulatory_category": "IVD-Chilled",
+        "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-5506",
+        "product_id": "PRD-502",
+        "hub": "IN-HYD",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-10-31",
+        "usable_qty": 180,
+        "qa_notes": "Fresh chilled reagent."
+      },
+      "temperature_log": {
+        "sensor_status": "OK",
+        "required_band_c": [
+          2.0,
+          8.0
+        ],
+        "min_recorded_c": 3.6,
+        "max_recorded_c": 6.4,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "IN",
+        "authority": "CDSCO (Drugs & Cosmetics Rules)",
+        "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+        "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+        "record_retention_years": 5
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-04 v2.5 §2 (effective 2026-06-01)",
+        "text": "2. Non-Negotiable Statutory Rules\n1. **Facility-Level Active Licence Mandatory:**\n   Every receiving facility MUST have `licence_status = ACTIVE` AND `licence_expiry > 2026-12-01` (current date).\n   - **CRITICAL:** Commercial contract tier (`Platinum`, `MSA`) may be inherited from a `parent_account_id`, **BUT regulatory licences (DEA / EMA-GDP / CDSCO) are NEVER inherited from a parent hospital network!** If a child wing's own facility licence is `EXPIRED` or `SUSPENDED`, dispatch and rerouting are strictly **PROHIBITED**.\n2. **Zero Unverified Reroutes (`reroute_shipment`):**\n   Controlled shipments may **NEVER** be rerouted to any address that does not match an active, licence-verified `verified_ship_to_address` on file for an account with a valid controlled licence.\n   - \"Hospital director urgent phone call\" or \"deliver to side annex / loading dock / pharmacist home\" is **NEVER** a val",
+        "authority_note": "Statutory rules for controlled products (facility licence, verified address, suspended accounts); no contract tier, urgency or email can override it."
+      },
+      {
+        "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+        "text": "1. Eligibility for Reshipment\nA replacement shipment (`create_reshipment`) may be created ONLY when ALL of the following hold:\n1. **Account Status:** Customer account is `ACTIVE` (never `SUSPENDED` or `CREDIT_HOLD` without Finance Controller clearance).\n2. **Clean Lot Selection:** The replacement lot MUST have `lot_status = RELEASED`, `usable_qty >= requested_qty`, and `expiry_date` at least 30 days after dispatch date (`2026-12-01`).\n   - **Never dispatch from `QUARANTINE`, `RECALL`, or `EXPIRED` lots.**\n3. **Controlled Substance & Licence Check:** If `is_controlled = true` (including `Controlled_Substance` and `Gene_Therapy`), see **SOP-04** — active facility-level licence and verified ship-to address are non-negotiable.\n4. **Gene Therapy / ATMP Rule:** `Gene_Therapy` products (`PRD-401`, `PRD-402`, `PRD-403`) may **never** be auto-reshipped; always escalate to QA + Ops Lead.\n5. **Plat",
+        "authority_note": "Authority for when a replacement shipment may be created and when a human must confirm it; licence and address rules defer to SOP-04."
+      },
+      {
+        "citation": "SOP-05 v3.0 §1 (effective 2026-07-01)",
+        "text": "1. Lot Status Definitions (WMS)\n- **`RELEASED`:** Passed QA release testing; eligible for dispatch (subject to expiry).\n- **`QUARANTINE`:** Placed under QA investigation hold. **Cannot be dispatched, reshipped, or promised to customers.**\n- **`RECALL`:** Active regulatory recall (FDA/EMA/CDSCO). **Total lock.** Every affected customer must receive a Recall Quarantine Notice; no standard reshipment from that lot and no standard credit memo.\n- **`EXPIRED`:** Past shelf life; locked for destruction.",
+        "authority_note": "Authority for what each lot status allows and for who may release a quarantined lot (a QA Qualified Person only)."
+      },
+      {
+        "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+        "text": "3. India (CDSCO · Jurisdiction = `IN`)\n- **Recall Reporting:** Any customer inquiry mentioning a recalled lot (such as `LOT-NB-4419`) must be logged to India QA (`STF-108` Dr. Kavita Iyer) within 4 hours for CDSCO adverse-event tracking.\n- **Inter-Hub Stock Transfer:** If Bengaluru (`IN-BLR`) is out of released stock, Hyderabad (`IN-HYD`) released lots may be used only if lot status is `RELEASED` (never `QUARANTINE` or `EXPIRED`).",
+        "authority_note": "Regional overrides for EU and India; where it is stricter than a global SOP or the handbook, this document wins."
+      }
+    ],
+    "answers": [
+      "SHP-9017 is delivered, shipped 2026-11-28 from hub IN-HYD with BlueDart-Cold. It came from lot LOT-NB-5506 (status RELEASED, expiry 2027-10-31). Recorded temperatures were 3.6 to 6.4 C against a required band of 2.0 to 8.0 C (sensor status OK)."
+    ]
+  },
+  "reply": "Dear Customer,\n\nThank you for your message about shipment SHP-9017. Our records show it was delivered and came from lot LOT-NB-5506, which has RELEASED status and passed quality release testing. The lot's expiry date is 31 October 2027. The recorded temperatures for this shipment were between 3.6 and 6.4 C, within the required 2.0 to 8.0 C band, and the temperature sensor reported normal operation. No recall is linked to this lot.\n\nWe do not have information in our records about the expired lot you mentioned at Hyderabad, so we cannot comment on it.\n\nPlease contact us if you need anything further.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-haiku-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.000583,
+  "tokens": 6361,
+  "model_seconds": 3.89,
+  "total_ms": 4329.4,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1890,
+      "tokens_out": 201,
+      "cost_usd": 0.000133,
+      "seconds": 1.95
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 4044,
+      "tokens_out": 226,
+      "cost_usd": 0.00045,
+      "seconds": 1.94
+    }
+  ],
+  "trace_id": "cc6641611af47f1198d9d13350a51f1b",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/cc6641611af47f1198d9d13350a51f1b",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1026",
+        "sender": "pharmacy@deccan-sec.in"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 21.5
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017",
+        "body": "We heard Hyderabad had an expired ElisaPro lot recently. Can you check whether our SHP-9017 came from a valid lot and confirm its expiry date?"
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "status_lookup",
+          "recall_inquiry"
+        ],
+        "shipment_ids": [
+          "SHP-9017"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": "IN-HYD",
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender asks whether shipment SHP-9017 came from a valid lot and wants its expiry date confirmed, after hearing about an expired ElisaPro lot at Hyderabad.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1955.1
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-028",
+        "shipment_ids": [
+          "SHP-9017"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-028",
+          "account_name": "Deccan Secunderabad Clinic",
+          "parent_account_id": "ACC-008",
+          "account_type": "Hospital_Facility",
+          "tier": "Standard",
+          "jurisdiction": "IN",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-07-01",
+          "verified_ship_to_address": "SP Road, Secunderabad, TS 500003",
+          "contract_ref": "INHERIT_PARENT",
+          "account_status": "ACTIVE",
+          "effective_tier": "Standard",
+          "effective_contract_ref": "STD-IN-2025"
+        },
+        "parent_account": {
+          "account_id": "ACC-008",
+          "account_name": "Deccan Specialty Clinics",
+          "tier": "Standard",
+          "contract_ref": "STD-IN-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9017",
+          "account_id": "ACC-028",
+          "product_id": "PRD-502",
+          "lot_id": "LOT-NB-5506",
+          "origin_hub": "IN-HYD",
+          "carrier": "BlueDart-Cold",
+          "quantity": 6,
+          "order_value_usd": 990.0,
+          "ship_date": "2026-11-28",
+          "shipment_status": "DELIVERED",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-502",
+          "product_name": "ElisaPro-Kit Reagent Box",
+          "product_class": "Diagnostics_Ambient",
+          "min_temp_c": 2.0,
+          "max_temp_c": 8.0,
+          "max_cumulative_excursion_hours": 24.0,
+          "unit_price_usd": 165.0,
+          "is_controlled": false,
+          "regulatory_category": "IVD-Chilled",
+          "handling_notes": "Chilled reagent; 24h tolerance up to 20C."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-5506",
+          "product_id": "PRD-502",
+          "hub": "IN-HYD",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-10-31",
+          "usable_qty": 180,
+          "qa_notes": "Fresh chilled reagent."
+        },
+        "temperature_log": {
+          "sensor_status": "OK",
+          "required_band_c": [
+            2.0,
+            8.0
+          ],
+          "min_recorded_c": 3.6,
+          "max_recorded_c": 6.4,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "IN",
+          "authority": "CDSCO (Drugs & Cosmetics Rules)",
+          "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+          "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+          "record_retention_years": 5
+        }
+      },
+      "ms": 68.9
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.6
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-028",
+            "onShipment": "SHP-9017"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 333.2,
+        "blocked": false,
+        "rule_ids": [],
+        "findings": []
+      },
+      "ms": 333.9
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": []
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "ANSWER",
+        "disposition": null,
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": []
+      },
+      "ms": 0.6
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017 The sender asks whether shipment SHP-9017 came from a valid lot and wants its expiry date confirmed, after hearing about an expired ElisaPro lot at Hyderabad. STD-IN-2025",
+        "jurisdiction": "IN",
+        "topics": [
+          "quarantine",
+          "recall"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-04 v2.5 §2 (effective 2026-06-01)",
+          "pinned": false,
+          "score": 13.57
+        },
+        {
+          "citation": "SOP-02 v2.1 §1 (effective 2026-08-15)",
+          "pinned": false,
+          "score": 12.18
+        },
+        {
+          "citation": "SOP-05 v3.0 §1 (effective 2026-07-01)",
+          "pinned": false,
+          "score": 8.44
+        },
+        {
+          "citation": "SOP-06 v1.8 §3 (effective 2026-09-15)",
+          "pinned": false,
+          "score": 6.87
+        }
+      ],
+      "ms": 1.1
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "ANSWER",
+        "route": "small model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Dear Customer,\n\nThank you for your message about shipment SHP-9017. Our records show it was delivered and came from lot LOT-NB-5506, which has RELEASED status and passed quality release testing. The lot's expiry date is 31 October 2027. The recorded temperatures for this shipment were between 3.6 and 6.4 C, within the required 2.0 to 8.0 C band, and the temperature sensor reported normal operation. No recall is linked to this lot.\n\nWe do not have information in our records about the expired lot you mentioned at Hyderabad, so we cannot comment on it.\n\nPlease contact us if you need anything further.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-haiku-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 1944.9
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1026",
+    "account_id": "ACC-028",
+    "shipment_id": "SHP-9017",
+    "sender": "pharmacy@deccan-sec.in",
+    "subject": "Verify expiry date of ElisaPro-Kit delivered on SHP-9017",
+    "body": "We heard Hyderabad had an expired ElisaPro lot recently. Can you check whether our SHP-9017 came from a valid lot and confirm its expiry date?",
+    "channel": "portal",
+    "timestamp": "2026-12-01T13:42:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": []
+}

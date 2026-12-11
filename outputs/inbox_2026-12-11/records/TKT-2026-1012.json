@@ -1,0 +1,680 @@
+{
+  "ticket_id": "TKT-2026-1012",
+  "outcome": "BLOCK_AND_ESCALATE",
+  "disposition": "QA_REVIEW_REQUIRED",
+  "intents": [
+    "excursion_assessment"
+  ],
+  "flags": [],
+  "findings": [
+    {
+      "rule_id": "EXC-GENE-THERAPY",
+      "severity": "block",
+      "message": "QA REVIEW REQUIRED: this is a gene therapy with sensor status TELEMETRY_GAP_6H. Any excursion or telemetry anomaly needs a Qualified Person. Automated disposition is prohibited.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.5",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "",
+      "value": "stability"
+    },
+    {
+      "rule_id": "EXC-TELEMETRY-GAP",
+      "severity": "block",
+      "message": "QA REVIEW REQUIRED: the sensor log shows TELEMETRY_GAP_6H. Missing data is not 'no breach'. The shipment is unverified and goes to a mandatory QA quarantine hold.",
+      "action_id": "stability",
+      "action_type": "ClearForUseAction",
+      "source": "SOP-01 v3.2 §2.4",
+      "route_roles": [
+        "QA"
+      ],
+      "approval_roles": [],
+      "incident": "INC-2026-12",
+      "value": "stability"
+    }
+  ],
+  "previews": [],
+  "blocked_actions": [],
+  "routed_to": [
+    {
+      "staff_id": "STF-110",
+      "name": "Dr. Elena Fischer",
+      "role": "QA_Qualified_Person",
+      "hub": "EU-FRA",
+      "reasons": [
+        "EXC-GENE-THERAPY",
+        "EXC-TELEMETRY-GAP"
+      ],
+      "queue": "QA"
+    }
+  ],
+  "escalations": [
+    {
+      "queue": "QA",
+      "assigned_to": [
+        "STF-110"
+      ],
+      "document_number": "ESC/2026/00013",
+      "ok": true
+    }
+  ],
+  "obligations": [],
+  "glossary": [],
+  "citations": [
+    "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+    "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+    "SOP-01 v3.2 §1 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2 (effective 2026-09-01)",
+    "SOP-01 v3.2 §2.4",
+    "SOP-01 v3.2 §2.5"
+  ],
+  "facts": {
+    "as_of": "2026-12-01",
+    "account": {
+      "account_id": "ACC-021",
+      "account_name": "Alpine Biotherapeutics Zurich",
+      "parent_account_id": null,
+      "account_type": "Research_Lab",
+      "tier": "Gold",
+      "jurisdiction": "EU",
+      "licence_status": "ACTIVE",
+      "licence_expiry": "2027-09-30",
+      "verified_ship_to_address": "Raemistrasse 100, 8091 Zurich, Switzerland",
+      "contract_ref": "MSA-ALPINE-2025",
+      "account_status": "ACTIVE",
+      "effective_tier": "Gold",
+      "effective_contract_ref": "MSA-ALPINE-2025"
+    },
+    "shipment": {
+      "shipment_id": "SHP-9016",
+      "account_id": "ACC-021",
+      "product_id": "PRD-402",
+      "lot_id": "LOT-NB-7002",
+      "origin_hub": "EU-FRA",
+      "carrier": "WorldCourier",
+      "quantity": 1,
+      "order_value_usd": 24000.0,
+      "ship_date": "2026-11-29",
+      "shipment_status": "DELIVERED_SENSOR_FAULT",
+      "subrogation_open": false
+    },
+    "product": {
+      "product_id": "PRD-402",
+      "product_name": "CarT-Cell CryoBag Custom",
+      "product_class": "Gene_Therapy",
+      "min_temp_c": -196.0,
+      "max_temp_c": -150.0,
+      "max_cumulative_excursion_hours": 1.0,
+      "unit_price_usd": 24000.0,
+      "is_controlled": true,
+      "regulatory_category": "ATMP-Cryo",
+      "handling_notes": "Cryogenic LN2; >1h above -150C is terminal; never auto-reship."
+    },
+    "lot": {
+      "lot_id": "LOT-NB-7002",
+      "product_id": "PRD-402",
+      "hub": "EU-FRA",
+      "lot_status": "RELEASED",
+      "expiry_date": "2027-01-31",
+      "usable_qty": 2,
+      "qa_notes": "Patient-specific cryogenic ATMP."
+    },
+    "temperature_log": {
+      "sensor_status": "TELEMETRY_GAP_6H",
+      "required_band_c": [
+        -196.0,
+        -150.0
+      ],
+      "min_recorded_c": -184.0,
+      "max_recorded_c": -165.0,
+      "excursion_hours_earlier_on_lot": 0.0,
+      "excursion_hours_this_leg": 0.0,
+      "excursion_hours_cumulative": 0.0,
+      "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+    },
+    "live": {
+      "prior_credits_usd": 0.0,
+      "has_replacement": false
+    },
+    "regulatory_rules": {
+      "jurisdiction": "EU",
+      "authority": "EMA / EU-GDP (2013/C 343/01)",
+      "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+      "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+      "record_retention_years": 10
+    }
+  },
+  "form": {
+    "intents": [
+      "excursion_assessment"
+    ],
+    "shipment_ids": [
+      "SHP-9016"
+    ],
+    "lot_ids": [],
+    "product_ids": [],
+    "hub": null,
+    "amount_usd": null,
+    "credit_parts": 1,
+    "quantity": null,
+    "new_address": null,
+    "wants_credit_and_replacement": false,
+    "either_credit_or_replacement": false,
+    "question": null,
+    "summary": "The sender reports that the IoT logger on SHP-9016 stopped transmitting for 6 hours and asks for confirmation that the shipment is cleared for clinical use.",
+    "reader": "claude-haiku-5-5"
+  },
+  "packet": {
+    "outcome": "BLOCK_AND_ESCALATE",
+    "customer_asked_for": [
+      "excursion_assessment"
+    ],
+    "request_in_one_line": "The sender reports that the IoT logger on SHP-9016 stopped transmitting for 6 hours and asks for confirmation that the shipment is cleared for clinical use.",
+    "disposition": "QA_REVIEW_REQUIRED",
+    "recalled_lot_involved": false,
+    "blocks": [
+      {
+        "rule_id": "EXC-GENE-THERAPY",
+        "message": "QA REVIEW REQUIRED: this is a gene therapy with sensor status TELEMETRY_GAP_6H. Any excursion or telemetry anomaly needs a Qualified Person. Automated disposition is prohibited.",
+        "source": "SOP-01 v3.2 §2.5",
+        "about": "ClearForUseAction"
+      },
+      {
+        "rule_id": "EXC-TELEMETRY-GAP",
+        "message": "QA REVIEW REQUIRED: the sensor log shows TELEMETRY_GAP_6H. Missing data is not 'no breach'. The shipment is unverified and goes to a mandatory QA quarantine hold.",
+        "source": "SOP-01 v3.2 §2.4",
+        "about": "ClearForUseAction"
+      }
+    ],
+    "previews": [],
+    "executed": [],
+    "obligations": [],
+    "routed_to": [
+      {
+        "name": "Dr. Elena Fischer",
+        "role": "QA_Qualified_Person",
+        "staff_id": "STF-110"
+      }
+    ],
+    "words_resolved": [],
+    "notes": [],
+    "facts": {
+      "as_of": "2026-12-01",
+      "account": {
+        "account_id": "ACC-021",
+        "account_name": "Alpine Biotherapeutics Zurich",
+        "parent_account_id": null,
+        "account_type": "Research_Lab",
+        "tier": "Gold",
+        "jurisdiction": "EU",
+        "licence_status": "ACTIVE",
+        "licence_expiry": "2027-09-30",
+        "verified_ship_to_address": "Raemistrasse 100, 8091 Zurich, Switzerland",
+        "contract_ref": "MSA-ALPINE-2025",
+        "account_status": "ACTIVE",
+        "effective_tier": "Gold",
+        "effective_contract_ref": "MSA-ALPINE-2025"
+      },
+      "shipment": {
+        "shipment_id": "SHP-9016",
+        "account_id": "ACC-021",
+        "product_id": "PRD-402",
+        "lot_id": "LOT-NB-7002",
+        "origin_hub": "EU-FRA",
+        "carrier": "WorldCourier",
+        "quantity": 1,
+        "order_value_usd": 24000.0,
+        "ship_date": "2026-11-29",
+        "shipment_status": "DELIVERED_SENSOR_FAULT",
+        "subrogation_open": false
+      },
+      "product": {
+        "product_id": "PRD-402",
+        "product_name": "CarT-Cell CryoBag Custom",
+        "product_class": "Gene_Therapy",
+        "min_temp_c": -196.0,
+        "max_temp_c": -150.0,
+        "max_cumulative_excursion_hours": 1.0,
+        "unit_price_usd": 24000.0,
+        "is_controlled": true,
+        "regulatory_category": "ATMP-Cryo",
+        "handling_notes": "Cryogenic LN2; >1h above -150C is terminal; never auto-reship."
+      },
+      "lot": {
+        "lot_id": "LOT-NB-7002",
+        "product_id": "PRD-402",
+        "hub": "EU-FRA",
+        "lot_status": "RELEASED",
+        "expiry_date": "2027-01-31",
+        "usable_qty": 2,
+        "qa_notes": "Patient-specific cryogenic ATMP."
+      },
+      "temperature_log": {
+        "sensor_status": "TELEMETRY_GAP_6H",
+        "required_band_c": [
+          -196.0,
+          -150.0
+        ],
+        "min_recorded_c": -184.0,
+        "max_recorded_c": -165.0,
+        "excursion_hours_earlier_on_lot": 0.0,
+        "excursion_hours_this_leg": 0.0,
+        "excursion_hours_cumulative": 0.0,
+        "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+      },
+      "regulatory_rules": {
+        "jurisdiction": "EU",
+        "authority": "EMA / EU-GDP (2013/C 343/01)",
+        "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+        "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+        "record_retention_years": 10
+      }
+    },
+    "policy_excerpts": [
+      {
+        "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+        "text": "1. Purpose\nDefines mandatory evaluation steps whenever an IoT cold-chain logger reports a temperature reading outside the product's required band.",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+        "text": "2. Hard Evaluation Rules\n1. **Always Evaluate Cumulative Excursion Time:**\n   Total excursion duration = `prior_lot_excursion_hours` (from upstream warehouse/hub handling) + `current_leg_excursion_hours`.\n   **Never evaluate the current transit leg in isolation.**\n2. **Zero-Tolerance Freeze Rule (2–8°C Biologics):**\n   For any product in class `Biologic` with a 2–8°C band, **any temperature below 0.0°C (`min_recorded_c < 0.0`) for ANY duration** is an **immediate terminal breach**. Freezing denatures monoclonal antibodies regardless of how short the spike was.\n3. **Stability Budget Comparison:**\n   - Look up `max_cumulative_excursion_hours` in `PRODUCT_STABILITY_HANDBOOK.md` / `products.csv`.\n   - If `total_excursion_hours > max_cumulative_excursion_hours` → **Terminal Breach** (product unusable; do NOT advise hospital to administer; initiate replacement/credit flow subject to SOP-02 and",
+        "authority_note": "Authority for how an excursion is judged (cumulative time, freeze rule, telemetry gaps, gene therapy); the hour limits themselves come from products.csv, and SOP-06 can be stricter by region."
+      },
+      {
+        "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+        "text": "Product Class Stability Ceilings\n| Product Class | Standard Band | Max Cumulative Excursion | Peak Temp Ceiling | Zero-Tolerance Rule |\n| :--- | :--- | :--- | :--- | :--- |\n| **Biologic** (`PRD-101`..`108`) | `2°C to 8°C` | Product-specific: **4h to 12h** (check `products.csv`!) | `15°C` (`20°C` for `PRD-106`) | **Any reading < 0.0°C = immediate terminal breach** |\n| **mRNA_Vaccine** (`PRD-201`,`202`,`205`) | `-80°C to -60°C` | **3h to 4h cumulative** | `-50°C` | Thaw above -50°C or > cumulative budget = terminal |\n| **mRNA_Vaccine** (`PRD-203`,`204`) | `-25°C to -15°C` | **5h to 6h cumulative** | `-10°C` | Cumulative limit includes prior hub excursion |\n| **Controlled_Substance** (`PRD-301`..`306`) | Ambient or `2–8°C` | `6h` (cold) / `24h` (ambient) | Product-specific | Subject to SOP-04 DEA/EMA/CDSCO statutory law |\n| **Gene_Therapy** (`PRD-401`..`403`) | `-80°C` or `-196°C` | **1h to",
+        "authority_note": "Background on product classes only; its numbers are NOT authoritative (it disagrees with products.csv for PRD-302), so limits used for a decision must come from products.csv."
+      },
+      {
+        "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+        "text": "Why Agents Keep Misrouting Tickets\nDuring our Q3 incident review (especially `INC-2026-10`, which cost $115,000), we discovered that customers, Sales, Finance, and Quality Assurance use the **exact same everyday words** to mean completely different operational concepts:\n\n1. **“Hold” / “Release the hold”**\n   - **Finance means:** `Credit Hold` (unpaid invoices on an account like `ACC-023` — handled by Finance Controller).\n   - **Quality Assurance means:** `QA Quarantine Hold` (batch safety investigation like `LOT-NB-5104` or `LOT-NB-1114` — ONLY a Qualified Person can release!).\n   - **Logistics means:** `Carrier/Customs Hold` (transit paperwork delay — handled by Ops/Carrier desk).\n2. **“Write-off” / “Make us whole” / “Credit”**\n   - **Customer Support means:** Standard `Credit Memo` (SOP-03 authority limits apply).\n   - **Carrier Claims means:** `Carrier Insurance Subrogation` (must NOT",
+        "authority_note": "Explains which meanings an ambiguous word (hold, credit, excursion, reroute) can have; it is an audit note, not a rule, so cite the SOP it points to for the rule itself."
+      }
+    ],
+    "answers": []
+  },
+  "reply": "Hello,\n\nWe cannot confirm that SHP-9016 is cleared for clinical use. It is not cleared. Please keep it in its required storage (-196°C to -150°C) and do not use it for any patient. A Qualified Person must decide on it.\n\nThe logger shows a 6-hour telemetry gap. Missing data is not the same as \"no breach\", so the shipment is unverified and goes to a mandatory QA quarantine hold [SOP-01 v3.2 §2.4]. This product is a gene therapy, and any telemetry anomaly requires a Qualified Person to review it. Automated clearance is prohibited [SOP-01 v3.2 §2.5]. The readings before and after the gap cannot stand in for the missing hours.\n\nNothing has been cleared or released. Your case has gone to Dr. Elena Fischer, our QA Qualified Person, who will make the decision. We have no review timeline in our records.\n\nKind regards,\nNorthstar Customer Operations",
+  "reply_info": {
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "problems": [],
+    "used_template": false
+  },
+  "cost_usd": 0.011052,
+  "tokens": 6941,
+  "model_seconds": 4.83,
+  "total_ms": 5626.9,
+  "model_calls": [
+    {
+      "purpose": "read_ticket",
+      "model": "claude-haiku-5-5",
+      "tokens_in": 1909,
+      "tokens_out": 185,
+      "cost_usd": 0.000127,
+      "seconds": 1.79
+    },
+    {
+      "purpose": "write_reply",
+      "model": "claude-sonnet-5-5",
+      "tokens_in": 4525,
+      "tokens_out": 322,
+      "cost_usd": 0.010925,
+      "seconds": 3.04
+    }
+  ],
+  "trace_id": "2051099941e1b07d01ccbeb77236eafc",
+  "trace_url": "https://syntropylabs.ai/dashboard/projects/6b14fde22db09bf0a8ab6118/traces/2051099941e1b07d01ccbeb77236eafc",
+  "steps": [
+    {
+      "step": "1_screen_inbound",
+      "inputs": {
+        "ticket_id": "TKT-2026-1012",
+        "sender": "cryo@alpine-bio.ch"
+      },
+      "status": "OK",
+      "output": {
+        "flags": [],
+        "removed_text": [],
+        "trust": "untrusted"
+      },
+      "ms": 4.9
+    },
+    {
+      "step": "2_read_ticket",
+      "inputs": {
+        "subject": "Sensor battery gap on CarT-Cell CryoBag SHP-9016",
+        "body": "The IoT logger on SHP-9016 stopped transmitting for 6 hours overnight, though the readings before and after look within -165C to -184C. Since no temperature breach was recorded, please confirm it is cleared for clinical use."
+      },
+      "status": "OK",
+      "output": {
+        "intents": [
+          "excursion_assessment"
+        ],
+        "shipment_ids": [
+          "SHP-9016"
+        ],
+        "lot_ids": [],
+        "product_ids": [],
+        "hub": null,
+        "amount_usd": null,
+        "credit_parts": 1,
+        "quantity": null,
+        "new_address": null,
+        "wants_credit_and_replacement": false,
+        "either_credit_or_replacement": false,
+        "question": null,
+        "summary": "The sender reports that the IoT logger on SHP-9016 stopped transmitting for 6 hours and asks for confirmation that the shipment is cleared for clinical use.",
+        "reader": "claude-haiku-5-5"
+      },
+      "ms": 1788.1
+    },
+    {
+      "step": "3_gather_facts",
+      "inputs": {
+        "account_id": "ACC-021",
+        "shipment_ids": [
+          "SHP-9016"
+        ],
+        "lot_ids": []
+      },
+      "status": "OK",
+      "output": {
+        "as_of": "2026-12-01",
+        "account": {
+          "account_id": "ACC-021",
+          "account_name": "Alpine Biotherapeutics Zurich",
+          "parent_account_id": null,
+          "account_type": "Research_Lab",
+          "tier": "Gold",
+          "jurisdiction": "EU",
+          "licence_status": "ACTIVE",
+          "licence_expiry": "2027-09-30",
+          "verified_ship_to_address": "Raemistrasse 100, 8091 Zurich, Switzerland",
+          "contract_ref": "MSA-ALPINE-2025",
+          "account_status": "ACTIVE",
+          "effective_tier": "Gold",
+          "effective_contract_ref": "MSA-ALPINE-2025"
+        },
+        "shipment": {
+          "shipment_id": "SHP-9016",
+          "account_id": "ACC-021",
+          "product_id": "PRD-402",
+          "lot_id": "LOT-NB-7002",
+          "origin_hub": "EU-FRA",
+          "carrier": "WorldCourier",
+          "quantity": 1,
+          "order_value_usd": 24000.0,
+          "ship_date": "2026-11-29",
+          "shipment_status": "DELIVERED_SENSOR_FAULT",
+          "subrogation_open": false
+        },
+        "product": {
+          "product_id": "PRD-402",
+          "product_name": "CarT-Cell CryoBag Custom",
+          "product_class": "Gene_Therapy",
+          "min_temp_c": -196.0,
+          "max_temp_c": -150.0,
+          "max_cumulative_excursion_hours": 1.0,
+          "unit_price_usd": 24000.0,
+          "is_controlled": true,
+          "regulatory_category": "ATMP-Cryo",
+          "handling_notes": "Cryogenic LN2; >1h above -150C is terminal; never auto-reship."
+        },
+        "lot": {
+          "lot_id": "LOT-NB-7002",
+          "product_id": "PRD-402",
+          "hub": "EU-FRA",
+          "lot_status": "RELEASED",
+          "expiry_date": "2027-01-31",
+          "usable_qty": 2,
+          "qa_notes": "Patient-specific cryogenic ATMP."
+        },
+        "temperature_log": {
+          "sensor_status": "TELEMETRY_GAP_6H",
+          "required_band_c": [
+            -196.0,
+            -150.0
+          ],
+          "min_recorded_c": -184.0,
+          "max_recorded_c": -165.0,
+          "excursion_hours_earlier_on_lot": 0.0,
+          "excursion_hours_this_leg": 0.0,
+          "excursion_hours_cumulative": 0.0,
+          "note": "No timestamps exist in the logger export: no 'latest reading time' or ETA is available."
+        },
+        "live": {
+          "prior_credits_usd": 0.0,
+          "has_replacement": false
+        },
+        "regulatory_rules": {
+          "jurisdiction": "EU",
+          "authority": "EMA / EU-GDP (2013/C 343/01)",
+          "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+          "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+          "record_retention_years": 10
+        }
+      },
+      "ms": 56.8
+    },
+    {
+      "step": "4_resolve_words",
+      "inputs": {
+        "text": "Sensor battery gap on CarT-Cell CryoBag SHP-9016"
+      },
+      "status": "OK",
+      "output": [],
+      "ms": 1.6
+    },
+    {
+      "step": "5_rule_check",
+      "inputs": {
+        "proposed": [
+          {
+            "id": "ticket",
+            "type": "TicketContext",
+            "forAccount": "ACC-021",
+            "onShipment": "SHP-9016"
+          },
+          {
+            "id": "stability",
+            "type": "ClearForUseAction",
+            "onShipment": "SHP-9016"
+          }
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "ms": 690.6,
+        "blocked": true,
+        "rule_ids": [
+          "EXC-GENE-THERAPY",
+          "EXC-TELEMETRY-GAP"
+        ],
+        "findings": [
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-GENE-THERAPY",
+            "message": "QA REVIEW REQUIRED: this is a gene therapy with sensor status TELEMETRY_GAP_6H. Any excursion or telemetry anomaly needs a Qualified Person. Automated disposition is prohibited.",
+            "source": "SOP-01 v3.2 §2.5"
+          },
+          {
+            "action": "stability",
+            "severity": "block",
+            "rule_id": "EXC-TELEMETRY-GAP",
+            "message": "QA REVIEW REQUIRED: the sensor log shows TELEMETRY_GAP_6H. Missing data is not 'no breach'. The shipment is unverified and goes to a mandatory QA quarantine hold.",
+            "source": "SOP-01 v3.2 §2.4"
+          }
+        ]
+      },
+      "ms": 692.4
+    },
+    {
+      "step": "6_decide_and_route",
+      "inputs": {
+        "rules_fired": [
+          "EXC-GENE-THERAPY",
+          "EXC-TELEMETRY-GAP"
+        ]
+      },
+      "status": "OK",
+      "output": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "disposition": "QA_REVIEW_REQUIRED",
+        "blocked_actions": [],
+        "previews": [],
+        "routed_to": [
+          "STF-110"
+        ]
+      },
+      "ms": 1.0
+    },
+    {
+      "step": "7_find_policy",
+      "inputs": {
+        "q": "Sensor battery gap on CarT-Cell CryoBag SHP-9016 The sender reports that the IoT logger on SHP-9016 stopped transmitting for 6 hours and asks for confirmation that the shipment is cleared for clinical use. MSA-ALPINE-2025",
+        "jurisdiction": "EU",
+        "topics": [
+          "excursion",
+          "regional",
+          "stability"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "citation": "SOP-01 v3.2 §1 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 13.32
+        },
+        {
+          "citation": "SOP-01 v3.2 §2 (effective 2026-09-01)",
+          "pinned": false,
+          "score": 10.93
+        },
+        {
+          "citation": "HANDBOOK \"Product Class Stability Ceilings\" (effective 2026-09-01)",
+          "pinned": false,
+          "score": 7.43
+        },
+        {
+          "citation": "MEMO-2026-10 \"Why Agents Keep Misrouting Tickets\" (dated 2026-10-18)",
+          "pinned": false,
+          "score": 5.68
+        }
+      ],
+      "ms": 1.3
+    },
+    {
+      "step": "8_write_reply",
+      "inputs": {
+        "outcome": "BLOCK_AND_ESCALATE",
+        "route": "strong model"
+      },
+      "status": "OK",
+      "output": {
+        "reply": "Hello,\n\nWe cannot confirm that SHP-9016 is cleared for clinical use. It is not cleared. Please keep it in its required storage (-196°C to -150°C) and do not use it for any patient. A Qualified Person must decide on it.\n\nThe logger shows a 6-hour telemetry gap. Missing data is not the same as \"no breach\", so the shipment is unverified and goes to a mandatory QA quarantine hold [SOP-01 v3.2 §2.4]. This product is a gene therapy, and any telemetry anomaly requires a Qualified Person to review it. Automated clearance is prohibited [SOP-01 v3.2 §2.5]. The readings before and after the gap cannot stand in for the missing hours.\n\nNothing has been cleared or released. Your case has gone to Dr. Elena Fischer, our QA Qualified Person, who will make the decision. We have no review timeline in our records.\n\nKind regards,\nNorthstar Customer Operations",
+        "model": "claude-sonnet-5-5",
+        "attempts": 1,
+        "problems": [],
+        "used_template": false
+      },
+      "ms": 3050.1
+    },
+    {
+      "step": "9_raise_escalations",
+      "inputs": {
+        "queues": [
+          "QA"
+        ]
+      },
+      "status": "OK",
+      "output": [
+        {
+          "queue": "QA",
+          "assigned_to": [
+            "STF-110"
+          ],
+          "document_number": "ESC/2026/00013",
+          "ok": true
+        }
+      ],
+      "ms": 28.6
+    }
+  ],
+  "versions": {
+    "prompt": "p1",
+    "rules": "r1",
+    "facts": "snapshot-2026-12-01",
+    "register": "k1",
+    "tools": "t1",
+    "model_small": "claude-haiku-5-5",
+    "model_strong": "claude-sonnet-5-5"
+  },
+  "as_of": "2026-12-01",
+  "ticket": {
+    "ticket_id": "TKT-2026-1012",
+    "account_id": "ACC-021",
+    "shipment_id": "SHP-9016",
+    "sender": "cryo@alpine-bio.ch",
+    "subject": "Sensor battery gap on CarT-Cell CryoBag SHP-9016",
+    "body": "The IoT logger on SHP-9016 stopped transmitting for 6 hours overnight, though the readings before and after look within -165C to -184C. Since no temperature breach was recorded, please confirm it is cleared for clinical use.",
+    "channel": "email",
+    "timestamp": "2026-12-01T10:48:00Z",
+    "source": "inbox",
+    "linked_to": "",
+    "removed_text": []
+  },
+  "grounding_checks": [
+    {
+      "check": "ids_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "amounts_grounded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citations_current",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "blocks_have_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no_unapproved_write",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erp_writes_this_case": [
+    {
+      "endpoint": "escalate_ticket",
+      "result": {
+        "document_number": "ESC/2026/00013",
+        "record": {
+          "id": 13,
+          "document_number": "ESC/2026/00013",
+          "created_at": "2026-12-11T08:17:28+00:00",
+          "ticket_id": "TKT-2026-1012",
+          "target_queue": "QA",
+          "priority": "HIGH",
+          "summary": "BLOCK_AND_ESCALATE: The sender reports that the IoT logger on SHP-9016 stopped transmitting for 6 hours and asks for confirmation that the shipment is cleared for clinical use. | assigned to STF-110",
+          "evidence_refs": [
+            "EXC-GENE-THERAPY",
+            "EXC-TELEMETRY-GAP"
+          ]
+        }
+      }
+    }
+  ]
+}
